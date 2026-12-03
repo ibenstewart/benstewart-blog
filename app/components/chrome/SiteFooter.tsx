@@ -13,18 +13,19 @@ const LINKS: { label: string; href: string; external?: boolean }[] = [
 ];
 
 const pill =
-  'inline-flex h-11 items-center rounded-xl border-2 border-white/55 px-4 text-base font-bold text-white no-underline transition-colors hover:bg-white hover:text-accent';
+  'inline-flex h-11 items-center rounded-xl border-2 border-white/55 bg-ink/20 px-4 backdrop-blur-[2px] text-base font-bold text-white no-underline transition-colors hover:bg-white hover:text-ink';
 
 /**
- * The footer: the wordmark and links in the sky of the mesas, an
- * illustration by @uixhassan, credited under the wordmark.
+ * The footer: the wordmark and links in the night sky over an astronaut and
+ * a ringed moon, an illustration by Salman (@saluiux), credited under the
+ * wordmark. PROTOTYPE: needs Salman's OK before it ships.
  */
 export async function SiteFooter() {
   const filed = (await getAllPosts()).length;
   return (
-    <SceneFooter src="/images/footer/mesas.jpg" sky="#003593" focus="22% 100%" className="site-chrome surface-dark border-t-2 border-ink">
-      <div className="px-[var(--gutter)] pt-16 text-white">
-        <div className="flex flex-wrap items-start justify-between gap-8">
+    <SceneFooter src="/images/footer/moonrise.jpg" sky="#244163 url(/images/footer/moonrise-sky.png) 24% 0 / 100% 100% no-repeat" focus="24% 100%" tall className="site-chrome surface-dark border-t-2 border-ink">
+      <div className="px-[var(--gutter)] pt-16 pb-14 text-white">
+        <div className="flex flex-col items-start gap-8">
           <div>
             <Link href="/" className="text-[clamp(2rem,4vw,3.5rem)] leading-none font-bold tracking-[-0.04em] text-white no-underline">
               Ben Stewart
@@ -37,8 +38,8 @@ export async function SiteFooter() {
             </p>
             <p className="mt-2 font-mono text-[0.8125rem] tracking-[0.1em] text-white/85 uppercase">
               Illustration by{' '}
-              <a href="https://x.com/uixhassan" target="_blank" rel="noopener noreferrer" className="text-white underline decoration-2 underline-offset-[0.22em]">
-                @uixhassan
+              <a href="https://x.com/saluiux" target="_blank" rel="noopener noreferrer" className="text-white underline decoration-2 underline-offset-[0.22em]">
+                @saluiux
               </a>
             </p>
           </div>

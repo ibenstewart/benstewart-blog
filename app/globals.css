@@ -7,25 +7,28 @@
 @custom-variant mob (@media (max-width: 760px));
 @custom-variant tight (@media (max-width: 380px));
 
-/* Light theme only. Field manual palette (docs/design/field-manual/DESIGN.md 3.1):
+/* PROTOTYPE "Moonrise": the palette is lifted from Salman's (@saluiux) astronaut
+   footer: cloud cream paper, night-sky navy ink, horizon teal for the one accent
+   and cloud peach for the highlighter.
+   Light theme only. Field manual palette (docs/design/field-manual/DESIGN.md 3.1):
    paper, ink and one blue, with a highlighter yellow for the things to read first.
    The old Glasgow Civic names stay so existing utilities keep working. */
 :root {
   color-scheme: light;
 
-  --paper: #F6F5F0;
-  --card: #FFFFFF;
-  --raise: #EEECE5;
-  --ink: #0E0F12;
-  --muted: #2B2E34;
-  --faint: #5C5F66;
-  --hair: #DAD9D3;
-  --accent: #003593;
-  --accent-deep: #00266B;
-  --hi: #FFD84A;
-  --blond: #FFF1BF;
-  --blond-line: #E9E1C4;
-  --red: #A63A22;
+  --paper: #FBF3E6;
+  --card: #FFFBF4;
+  --raise: #F4E6D2;
+  --ink: #14233A;
+  --muted: #2E3B4E;
+  --faint: #5A6474;
+  --hair: #E8D9C3;
+  --accent: #1D5C68;
+  --accent-deep: #133F48;
+  --hi: #F9C49B;
+  --blond: #FDE6D0;
+  --blond-line: #F0D3B6;
+  --red: #A8441C;
 
   --sh-identifier: var(--ink);
   --sh-keyword: #004A93;
@@ -786,4 +789,20 @@
      target size (WCAG 2.5.8); the two lines now match the 48px avatar. */
   --tweet-header-line-height: 1.5rem;
   border-radius: 20px;
+}
+
+/* PROTOTYPE Moonrise: a tall scene footer lays its content over the picture's
+   empty sky on wide screens, so nothing sits above the moon; on a phone it
+   stacks above the picture as before. */
+@layer components {
+  .scene-over {
+    position: absolute;
+    inset: 0 0 auto 0;
+  }
+  @media (max-width: 760px) {
+    .scene-over {
+      position: relative;
+      inset: auto;
+    }
+  }
 }
