@@ -1,0 +1,91 @@
+export const metadata = {
+  title: "Software Factories: Find Where the Work Waits Before You Build One",
+  date: "2026-12-10",
+  themes: ["ai", "breaks"],
+  quote: "Speed up a bit of the system that isn't the bottleneck and nothing extra comes out the end.",
+  subtitle: "Writing code got a lot quicker. It was rarely the slow part.",
+  description: "Loads of people are building AI software factories without knowing why. Goldratt worked out the answer in 1984: find where the work waits, then build the factory around it.",
+  draft: true,
+  robots: { index: false, follow: false },
+  alternates: {
+    canonical: 'https://www.benstewart.ai/posts/find-where-the-work-waits'
+  },
+  openGraph: {
+    type: "article",
+    siteName: "Ben Stewart",
+    publishedTime: "2026-12-10",
+    authors: ["https://www.benstewart.ai/bio"],
+    title: "Software Factories: Find Where the Work Waits Before You Build One",
+    description: "Loads of people are building AI software factories without knowing why. Goldratt worked out the answer in 1984: find where the work waits, then build the factory around it.",
+    url: "https://www.benstewart.ai/posts/find-where-the-work-waits",
+    images: [{ url: "/images/posts/find-where-the-work-waits-og.png", width: 1200, height: 630 }],
+  }
+};
+
+<PostHeader title="Find where the work waits" slug="find-where-the-work-waits" />
+
+<PostSchema
+  title="Software Factories: Find Where the Work Waits Before You Build One"
+  description="Loads of people are building AI software factories without knowing why. Goldratt worked out the answer in 1984: find where the work waits, then build the factory around it."
+  date="2026-12-10"
+  slug="find-where-the-work-waits"
+  image="https://www.benstewart.ai/images/posts/find-where-the-work-waits-og.png"
+/>
+
+It's Monday morning and you open the review queue before your coffee has had a chance to go cold. The agents have had a busy weekend. The queue is full of pull requests, tidy and tested, and better described than anything you'd have written on a Friday afternoon.
+
+Nobody on the team wrote any of them, yet somebody on the team has to read every one.
+
+By Wednesday the pile is bigger. A couple of changes went in after a quick skim, mostly because the queue was making everyone feel guilty. The rest are going stale, each one holding a question that only one or two people can answer. Did we actually want the filter there? Who agreed to change how refunds work?
+
+The factory did exactly what it was built to do, and nothing extra came out the end.
+
+That Monday hasn't happened to me. I reckon it's about to happen at a lot of companies though, because loads of people are building software factories right now without actually knowing why they're building them.
+
+For me it's pretty simple. Find where the work waits, then redesign the factory around it.
+
+## The factory
+
+If you haven't come across the term, a software factory is a set of AI agents wired together so that a ticket or a spec goes in one end and code, tests and a pull request come out the other, with very little typing from a person along the way. Some people want to go further and run a "dark factory", where [no human writes the code and no human reviews it either](https://simonwillison.net/2026/Feb/7/software-factory). There's a lot of money and attention going into the idea this year.
+
+I use these tools every day and I'm not here to tell you they don't work. They work very well, which is sort of the problem.
+
+## None of this is new
+
+It's literally The Goal. Eliyahu Goldratt wrote it in 1984, a novel about a manager trying to save a failing manufacturing plant, and he nailed this one.
+
+<PullQuote author="Eliyahu Goldratt">An hour saved at a non-bottleneck is a mirage.</PullQuote>
+
+Speed up a bit of the system that isn't the bottleneck and nothing extra comes out the end. You just get a bigger pile in front of the bit that is.
+
+If you've never read it, the easiest way in is a scout hike in the middle of the book. The plant manager ends up leading his son's troop, single file, and the line keeps stretching out. One kid, Herbie, is slower than the rest and carrying a heavy pack, and everyone behind him spends the day running to catch up. Making the fast kids faster does nothing, because the troop only gets there when Herbie does. So he puts Herbie at the front, shares out the weight in his pack, and the whole troop starts moving together.
+
+The gap that keeps opening up behind Herbie is the pile in front of review. Same problem, forty years apart.
+
+## Code building is not the slow part
+
+That's what I've seen AI do. Writing code got a lot quicker. Writing code was rarely the slow part, though.
+
+Earlier this year we ran a 12-week experiment with small, AI-first teams, and one team said it better than I could in their retro: "Code building is not the slow part."
+
+The work was sat waiting. On decisions. On review. On someone knowing what good looks like.
+
+Review is where you notice it, because that's where the pile physically builds up. Faros [looked at 22,000 developers](https://faros.ai/blog/ai-acceleration-whiplash-takeaways) and found that as teams used more AI, median time in review went up by 441%, and pull requests merged with nobody reviewing them at all went up by almost a third. The pile grows, and some of it gets waved through to make it smaller.
+
+Most of what sits in review is waiting for something other than a code check. It's waiting for a decision nobody has made yet, or for the one person who knows whether this is actually what the customer needs. An engineer with an agent can build almost anything now. Knowing whether it's right is a different skill, and if nobody close by has it, the work waits. If we don't know what good looks like, shipping feels risky even when building feels fast.
+
+## Find where the work waits
+
+So before you buy a platform or spin up another agent, follow a few real changes from idea to customer and time where each one sits. That's your bottleneck. Build the factory around that.
+
+<Callout type="tip" label="Try this">
+Pick a handful of changes that shipped recently. For each one, write down when the idea came up, when someone decided to do it, when the code was ready, when it was reviewed and when a customer could use it. Then look at the gaps instead of the work.
+</Callout>
+
+Once you've found it, Goldratt's advice is to make sure the bottleneck never sits idle or works on the wrong thing, and to pace everything else to it. Only after that do you spend money making it bigger. Then you look again, because the bottleneck moves as soon as you fix it.
+
+For a lot of teams that will mean fewer agents writing code and more effort getting decisions made earlier, so that whoever knows what good looks like is in the room before anything gets built rather than at the end of a queue.
+
+Otherwise you've built a very expensive machine for piling shit up in front of review.
+
+<PostNav slug="find-where-the-work-waits" related={["meeting-rooms-are-now-free", "ai-made-writing-free"]} />
