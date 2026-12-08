@@ -3,8 +3,8 @@ export const metadata = {
   date: "2026-12-10",
   themes: ["ai", "breaks"],
   quote: "Speed up a bit of the system that isn't the bottleneck and nothing extra comes out the end.",
-  subtitle: "Writing code got a lot quicker. It was rarely the slow part.",
-  description: "Loads of people are building AI software factories without knowing why. Goldratt worked out the answer in 1984: find where the work waits, then build the factory around it.",
+  subtitle: "Find where the work waits, then redesign the factory around it.",
+  description: "Loads of people are building AI software factories without knowing why. Code was rarely the bottleneck. Goldratt's theory of constraints says find where the work waits first.",
   draft: true,
   robots: { index: false, follow: false },
   alternates: {
@@ -16,21 +16,36 @@ export const metadata = {
     publishedTime: "2026-12-10",
     authors: ["https://www.benstewart.ai/bio"],
     title: "Software Factories: Find Where the Work Waits Before You Build One",
-    description: "Loads of people are building AI software factories without knowing why. Goldratt worked out the answer in 1984: find where the work waits, then build the factory around it.",
+    description: "Loads of people are building AI software factories without knowing why. Code was rarely the bottleneck. Goldratt's theory of constraints says find where the work waits first.",
     url: "https://www.benstewart.ai/posts/find-where-the-work-waits",
     images: [{ url: "/images/posts/find-where-the-work-waits-og.png", width: 1200, height: 630 }],
   }
 };
 
-<PostHeader title="Find where the work waits" slug="find-where-the-work-waits" />
+<PostHeader title="Code was never the slow part" slug="find-where-the-work-waits" />
 
 <PostSchema
   title="Software Factories: Find Where the Work Waits Before You Build One"
-  description="Loads of people are building AI software factories without knowing why. Goldratt worked out the answer in 1984: find where the work waits, then build the factory around it."
+  description="Loads of people are building AI software factories without knowing why. Code was rarely the bottleneck. Goldratt's theory of constraints says find where the work waits first."
   date="2026-12-10"
   slug="find-where-the-work-waits"
   image="https://www.benstewart.ai/images/posts/find-where-the-work-waits-og.png"
 />
+
+<FAQJsonLd faqs={[
+  {
+    question: "What is a software factory?",
+    answer: "A set of AI agents wired together so that a ticket or a spec goes in one end and code, tests and a pull request come out the other, with very little typing from a person along the way."
+  },
+  {
+    question: "Does AI coding make software delivery faster?",
+    answer: "Writing code got a lot quicker, but it was rarely the slow part. Work waits on decisions, on review and on someone knowing what good looks like, so faster code generation mostly grows the pile in front of review."
+  },
+  {
+    question: "How do you find the bottleneck in software delivery?",
+    answer: "Follow a few real changes from idea to customer and time where each one sits: when the idea came up, when someone decided to do it, when the code was ready, when it was reviewed and when a customer could use it. Then look at the gaps instead of the work."
+  }
+]} />
 
 <Figure hero src="/images/posts/find-where-the-work-waits-3.png" alt="A factory with lit orange windows sends pull requests up a conveyor belt, where they tumble onto a huge heap labelled where the work waits. Beside the heap is a small booth marked Review, with one person standing in a doorway barely wide enough for them, and a traffic cone out front." />
 
