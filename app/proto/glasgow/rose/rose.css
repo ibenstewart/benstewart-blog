@@ -53,3 +53,4 @@ html:has(.g-rose) { background: #fff; }
 .g-rose .g-pn a:last-child { text-align: right; }
 @media (max-width: 960px) { .g-rose .r-chapters { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 760px) { .g-rose .r-hero { grid-template-columns: 1fr; } .g-rose .r-chair { display: none; } .g-rose .r-chapters { grid-template-columns: 1fr; } .g-rose .g-top nav { gap: 14px; } .g-rose .g-pn { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .g-rose .g-name { white-space: nowrap; font-size: 17px; letter-spacing: 0.1em; } .g-rose .g-top nav { font-size: 12px; } }

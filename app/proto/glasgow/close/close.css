@@ -57,3 +57,4 @@ html:has(.g-close) { background: #fff; }
 .g-close .g-pn a span { font-family: var(--g-close); text-transform: uppercase; letter-spacing: 0.1em; color: var(--ox); font-size: 13px; font-weight: 700; }
 .g-close .g-pn a:last-child { text-align: right; }
 @media (max-width: 760px) { .g-close .k-chapters, .g-close .g-pn { grid-template-columns: 1fr; } .g-close .g-top nav { gap: 14px; } }
+@media (max-width: 760px) { .g-close .g-name { white-space: nowrap; font-size: 19px; } .g-close .g-top nav { font-size: 13px; } }

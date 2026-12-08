@@ -64,3 +64,4 @@ html:has(.g-cone) { background: #fff; }
 .g-cone .g-pn a:hover { color: var(--cone-deep); }
 @media (max-width: 960px) { .g-cone .c-chapters { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 760px) { .g-cone .c-chapters, .g-cone .g-pn { grid-template-columns: 1fr; } .g-cone .g-top nav { gap: 14px; } }
+@media (max-width: 760px) { .g-cone .c-hero h1 { font-size: 84px; } .g-cone .c-cone { top: -52px; width: 54px; } }
