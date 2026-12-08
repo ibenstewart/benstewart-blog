@@ -7,7 +7,7 @@ import './cone.css';
 /** H: The cone. Glasgow's habit of not taking the statue too seriously. */
 export default async function Layout({ children }: { children: React.ReactNode }) {
   const { font } = await coneSettings();
-  const type = { '--g-cone': font.v, '--cw': font.w, '--cs': font.s } as React.CSSProperties;
+  const type = { '--g-cone': font.v, '--cw': font.w, '--cs': font.s, '--cap': font.cap } as React.CSSProperties;
   return (
     <div className={`proto g-cone ${coneFontVars} ${franklin.variable}`} style={type}>
       <header className="g-top">

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Cone } from '../Art';
+import { Cone, ConeA } from '../Art';
 
 const LINE = "I run engineering teams working out AI in real time. Field reports on what's working, what's breaking and what the data says, in plain English.";
 
@@ -9,7 +9,7 @@ export function ConeHeader({ variant }: { variant: string }) {
     return (
       <section className="c-hero c-apex">
         <div className="c-hero-in">
-          <h1 aria-label="Ben Stewart">Ben Stew<span className="c-a"><Cone size={100} tilt={0} /></span>rt</h1>
+          <h1 aria-label="Ben Stewart">Ben Stew<ConeA className="c-a" />rt</h1>
           <p className="c-line">{LINE}</p>
           <WhyCone />
         </div>

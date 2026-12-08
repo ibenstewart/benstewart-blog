@@ -71,8 +71,7 @@ html:has(.g-cone) { background: #fff; }
 .g-cone .c-apex, .g-cone .c-knocked { background: #fff; color: var(--ink); border-bottom: 4px solid var(--ink); }
 .g-cone .c-apex .c-line, .g-cone .c-knocked .c-line, .g-cone .c-quiet .c-line { color: var(--grey); }
 .g-cone .c-apex h1, .g-cone .c-knocked h1, .g-cone .c-band h1 { font-size: clamp(72px, 12.5vw, 184px); line-height: 0.9; white-space: nowrap; }
-.g-cone .c-a { display: inline-block; width: 0.62em; vertical-align: baseline; margin: 0 0.01em; }
-.g-cone .c-a svg { width: 100%; height: auto; display: block; transform: translateY(0.07em); }
+.g-cone .c-a { display: inline-block; height: calc(var(--cap, 0.86) * 1em); width: auto; aspect-ratio: 64 / 100; vertical-align: baseline; margin: 0 0.035em 0 0.02em; }
 .g-cone .c-band { background: var(--cone); color: var(--ink); padding-bottom: 0; }
 .g-cone .c-band .c-line { color: #2a1206; }
 .g-cone .c-band .c-why a { text-decoration-color: var(--ink); }

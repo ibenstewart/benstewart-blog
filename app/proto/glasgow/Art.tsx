@@ -93,3 +93,18 @@ export function Symbol({ kind, size = 44 }: { kind: string; size?: number }) {
 
 /** Which symbol stands for which chapter. */
 export const CHAPTER_SYMBOL: Record<string, string> = { people: 'tree', words: 'bell', breaks: 'fish', ai: 'bird', self: 'ring' };
+
+/**
+ * The cone drawn as a capital A: a tight viewBox with no overflow, so CSS can
+ * size it to exactly the cap height (1cap) and sit it on the baseline.
+ */
+export function ConeA({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 64 100" className={className} aria-hidden="true" preserveAspectRatio="none">
+      <rect x="0" y="92" width="64" height="8" fill="#1d1d1d" />
+      <path d="M27 2 Q32 -1 37 2 L56 92 H8 Z" fill="#FF5A1F" />
+      <path d="M21.4 30 H42.6 L46 46 H18 Z" fill="#fff" />
+      <path d="M15.5 58 H48.5 L51.6 72 H12.4 Z" fill="#fff" />
+    </svg>
+  );
+}
