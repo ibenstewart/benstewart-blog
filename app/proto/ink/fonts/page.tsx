@@ -10,12 +10,15 @@ export default async function InkFonts() {
     <main className="fo-wrap">
       <section className="fo-title">
         <p className="fo-sc">Type</p>
-        <h1>Six typefaces</h1>
+        <h1>Typefaces</h1>
         <p>The same opening in each. Pick one to read the whole prototype in it; it stays until you pick another.</p>
       </section>
+      {([[2, 'Round two: serifs with more character'], [1, 'Round one: serifs']] as const).map(([round, label]) => (
+      <section key={round}>
+      <h2 className="fo-sc in-round">{label}</h2>
       <div className="in-specs">
-        {FONTS.map((f) => (
-          <section key={f.id} className="in-spec" style={{ '--tt': f.text, '--td': f.display, '--ts': `${f.size}px`, '--c': '#1D4ED8' } as React.CSSProperties}>
+        {FONTS.filter((f) => f.round === round).map((f) => (
+          <section key={f.id} className="in-spec" style={{ '--tt': f.text, '--td': f.display, '--ts': `${f.size}px`, '--tw': f.tw ?? 500, '--tr': f.tr ?? '-0.02em', '--twd': f.wdth ?? '100%', '--c': '#1D4ED8' } as React.CSSProperties}>
             <header>
               <h2>{f.name}</h2>
               <p>{f.note}</p>
@@ -34,6 +37,8 @@ export default async function InkFonts() {
           </section>
         ))}
       </div>
+      </section>
+      ))}
       <p className="fo-all"><Link href="/proto/ink">Back to the contents</Link></p>
       <Banner current="ink" path="/fonts" />
     </main>

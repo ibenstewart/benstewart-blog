@@ -128,3 +128,6 @@ html:has(.d-ink) { background: #fff; }
 .d-ink .s-first::first-letter { float: left; font-size: 3.5em; line-height: 0.82; padding: 0.06em 0.08em 0 0; color: var(--c); }
 .d-ink .s-key { margin-top: 1em; padding-top: 0.7em; border-top: 1px solid var(--rule); font-family: var(--td); font-size: 1.25em; line-height: 1.25; font-weight: 600; color: var(--ink); }
 @media (max-width: 900px) { .d-ink .in-specs { grid-template-columns: minmax(0, 1fr); } }
+.d-ink .s-title { font-weight: var(--tw); letter-spacing: var(--tr); font-stretch: var(--twd); }
+.d-ink .in-round { text-align: center; margin-top: 80px; color: var(--c); font-size: 20px; }
+.d-ink .fo-title h1, .d-ink .fo-entry h1, .d-ink .in-band h1, .d-ink .fo-chlist h2 { font-weight: var(--f-tw); letter-spacing: var(--f-tr); font-stretch: var(--f-wdth); }

@@ -7,7 +7,7 @@ import { fontById, fontVars } from './fonts';
 /** F: Folio in colour. Folio with a colour per chapter, plus short notes. */
 export default async function Layout({ children }: { children: React.ReactNode }) {
   const font = fontById((await cookies()).get('ink-font')?.value);
-  const type = { '--f-news': font.text, '--f-disp': font.display, '--f-size': `${font.size}px` } as React.CSSProperties;
+  const type = { '--f-news': font.text, '--f-disp': font.display, '--f-size': `${font.size}px`, '--f-tw': font.tw ?? 500, '--f-tr': font.tr ?? '-0.02em', '--f-wdth': font.wdth ?? '100%' } as React.CSSProperties;
   return (
     <div className={`proto d-ink ${fontVars}`} style={type}>
       <header className="fo-top">
