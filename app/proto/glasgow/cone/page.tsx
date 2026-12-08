@@ -1,19 +1,16 @@
 import Link from 'next/link';
 import { byChapter, protoEntries } from '../../data';
-import { Cone } from '../Art';
+import { ConeHeader } from './Header';
+import { coneSettings } from './options';
 import { GBanner } from '../GBanner';
 
 export default async function ConeHome() {
   const entries = await protoEntries();
   const [latest] = entries;
+  const { header } = await coneSettings();
   return (
     <main>
-      <section className="c-hero">
-        <div className="c-hero-in">
-          <h1 aria-label="Ben Stewart"><span className="c-cone"><Cone size={110} tilt={-9} /></span>Ben<br />Stewart</h1>
-          <p className="c-line">I run engineering teams working out AI in real time. Field reports on what&apos;s working, what&apos;s breaking and what the data says, in plain English.</p>
-        </div>
-      </section>
+      <ConeHeader variant={header.id} />
       <div className="g-main">
         <Link href={`/proto/glasgow/cone/${latest.slug}`} className="c-latest">
           <span className="c-tag">Latest</span>
