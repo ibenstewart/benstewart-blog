@@ -49,19 +49,17 @@ export const metadata = {
 
 <Figure hero src="/images/posts/find-where-the-work-waits-3.png" alt="A factory with lit orange windows sends pull requests up a conveyor belt, where they tumble onto a huge heap labelled where the work waits. Beside the heap is a small booth marked Review, with one person standing in a doorway barely wide enough for them, and a traffic cone out front." />
 
-It's Monday morning and you open the review queue before your coffee has had a chance to go cold. The agents have had a busy weekend. The queue is full of pull requests, tidy and tested, and better described than anything you'd have written on a Friday afternoon.
+Picture a Monday morning. You open the review queue before your coffee has had a chance to go cold, and the agents have had a busy weekend. The queue is full of pull requests, tidy and tested, and better described than anything you'd have written on a Friday afternoon.
 
 Nobody on the team wrote any of them, yet somebody on the team has to read every one.
 
-By Wednesday the pile is bigger. A couple of changes went in after a quick skim, mostly because the queue was making everyone feel guilty. The rest are going stale, each one holding a question that only one or two people can answer. Did we actually want the filter there? Who agreed to change how refunds work?
+By Wednesday the pile is bigger. A couple went in after a quick skim. The rest are going stale, each one holding a question only one or two people can answer. Did we actually want the filter there? Who agreed to change how refunds work?
 
-The factory did exactly what it was built to do, and nothing extra came out the end.
+The factory did exactly what it was built to do. Nothing reached a customer any faster.
 
-That Monday hasn't happened to me. I reckon it's about to happen at a lot of companies though, because loads of people are building software factories right now without actually knowing why they're building them.
+I reckon a lot of companies are about to have that Monday, because loads of people are building software factories right now without knowing why. Find where the work waits first, then redesign the factory around it.
 
-For me it's pretty simple. Find where the work waits, then redesign the factory around it.
-
-I put a short version of this on LinkedIn last week and people had a lot to say, so this is the longer version, with some of their questions at the end.
+I put a short version of this on LinkedIn last week and people had a lot to say, so this is the longer version.
 
 ## The factory
 
@@ -71,7 +69,7 @@ I use these tools every day and I'm not here to tell you they don't work. They w
 
 ## None of this is new
 
-It's literally The Goal. Eliyahu Goldratt wrote it in 1984, a novel about a manager trying to save a failing manufacturing plant, and he nailed this one.
+Goldratt worked this out in 1984. The Goal is a novel about a manager trying to save a failing manufacturing plant, and he nailed this one.
 
 <PullQuote author="Eliyahu Goldratt">An hour saved at a non-bottleneck is a mirage.</PullQuote>
 
@@ -81,11 +79,11 @@ If you've never read it, the easiest way in is a scout hike in the middle of the
 
 <Figure src="/images/posts/find-where-the-work-waits-4.png" alt="Two rows of scouts walking single file. Before: four fast kids stride ahead, a wide gap opens behind them, and Herbie follows under a towering orange pack with three more scouts bunched up behind him. After: Herbie walks at the front with a small pack, and the seven scouts behind him each carry a piece of his load, close together." caption="Herbie's hike. The gap in the line is the pile." />
 
-The gap that keeps opening up in front of Herbie is the pile in front of review.
+In a software team, Herbie is whoever has to say yes. Putting Herbie at the front means getting the decisions made before anything is built, and sharing out his pack means more people knowing what good looks like, so it isn't all sat on one or two.
 
-## Code building is not the slow part
+## The slow part
 
-That's what I've seen AI do. Writing code got a lot quicker, but writing code was rarely the slow part.
+Writing code got a lot quicker with AI. It was rarely the slow part.
 
 Earlier this year we ran a 12-week experiment with small, AI-first teams, and one team said it better than I could in their retro: "Code building is not the slow part."
 
@@ -93,11 +91,15 @@ The work was sat waiting on decisions, on review and on someone knowing what goo
 
 Review is where you notice it, because that's where the pile physically builds up. Faros [looked at 22,000 developers](https://faros.ai/blog/ai-acceleration-whiplash-takeaways) and found that as teams used more AI, median time in review went up by 441%, and pull requests merged with nobody reviewing them at all went up by almost a third. The pile grows, and some of it gets waved through to make it smaller.
 
-Most of what sits in review is waiting for something other than a code check. It's waiting for a decision nobody has made yet, or for the one person who knows whether this is actually what the customer needs. An engineer with an agent can build almost anything now. Knowing whether it's right is a different skill, and if nobody close by has it, the work waits. If we don't know what good looks like, shipping feels risky even when building feels fast.
+Most of what sits in review is waiting for something other than a code check. It's waiting for a decision nobody has made yet, or for the one person who knows whether this is actually what the customer needs. An engineer with an agent can build almost anything now. Knowing whether it's right is a different skill, and if nobody close by has it, the work waits.
+
+## Why not just skip review?
+
+That's the dark factory's answer, and the Faros numbers say plenty of teams are already doing it quietly. Taking the reviewer out doesn't take the question out, though. Somebody still has to decide whether the thing was worth building and whether it's what the customer needed. Skip review and that question gets answered by a customer instead, after it's shipped. If you've already written down what good looks like and the checks can prove it, fine, let the machine through. Most teams haven't, which is why the work was waiting in the first place.
 
 ## Find where the work waits
 
-So before you buy a platform or spin up another agent, follow a few real changes from idea to customer and time where each one sits. Wherever it sits longest is your bottleneck, so build the factory around that.
+So before you buy a platform or spin up another agent, follow a few real changes from idea to customer and time where each one sits. Wherever it sits longest is your bottleneck.
 
 <Callout type="tip" label="Try this">
 Pick a handful of changes that shipped recently. For each one, write down when the idea came up, when someone decided to do it, when the code was ready, when it was reviewed and when a customer could use it. Then look at the gaps instead of the work.
@@ -113,14 +115,14 @@ For a lot of teams that will mean fewer agents writing code and more effort gett
 
 ## What people asked
 
-**Did the AI-first teams change how they review, or just review more?** Like most organisations, the focus for some will be automating some of the review stage, such as pull requests. Someone else made the cheaper point. A pull request can wait a day for its first look even when the review itself takes ten minutes, and a team habit of reviewing open pull requests before starting anything new often does more than faster code generation.
+**Did the AI-first teams change how they review, or just review more?** Some are looking at automating bits of review, pull requests first, like everyone else. That helps with the code check, though it doesn't help with the decision. The cheaper fix came from the comments. A pull request can wait a day for its first look even when the review itself takes ten minutes, and a team habit of reviewing open pull requests before starting anything new often does more than faster code generation.
 
-**What does "someone knowing what good looks like" actually mean?** The best answer came from the comments too. Often it means the answer was never written down, so the reviewer has nothing to review against except what's in someone's head. That wait looks different from review itself, and it's the one more agents won't fix.
+**What does "someone knowing what good looks like" actually mean?** Often it means the answer was never written down, so the reviewer has nothing to review against except what's in someone's head. That wait looks different from review itself, and it's the one more agents won't fix.
 
-**Why is everyone building one, then?** One reply had that covered: "Because that's where the money is, VC money."
+**Why is everyone building one, then?** One reply said VC money, and that's part of it. The other part is that building is the bit you can buy. You can't buy someone who knows what good looks like for your customers, so the money goes on the part that already had the least wrong with it.
 
-The line that sums it up came from someone running agents on their own: "The build was never the slow part in my own stack either, the yes was."
+Someone running agents on their own put it best: "The build was never the slow part in my own stack either, the yes was."
 
-So follow the work before you build the factory. Otherwise you've built a very expensive machine for piling shit up in front of review.
+Find where the work waits before you build the factory. Otherwise you've built a very expensive machine for piling shit up in front of review.
 
 <PostNav slug="find-where-the-work-waits" related={["meeting-rooms-are-now-free", "ai-made-writing-free"]} />
