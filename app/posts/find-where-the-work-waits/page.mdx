@@ -46,6 +46,8 @@ That Monday hasn't happened to me. I reckon it's about to happen at a lot of com
 
 For me it's pretty simple. Find where the work waits, then redesign the factory around it.
 
+I put a short version of this on LinkedIn last week and people had a lot to say, so this is the longer version, with some of their questions at the end.
+
 ## The factory
 
 If you haven't come across the term, a software factory is a set of AI agents wired together so that a ticket or a spec goes in one end and code, tests and a pull request come out the other, with very little typing from a person along the way. Some people want to go further and run a "dark factory", where [no human writes the code and no human reviews it either](https://simonwillison.net/2026/Feb/7/software-factory). There's a lot of money and attention going into the idea this year.
@@ -84,6 +86,8 @@ So before you buy a platform or spin up another agent, follow a few real changes
 
 <Callout type="tip" label="Try this">
 Pick a handful of changes that shipped recently. For each one, write down when the idea came up, when someone decided to do it, when the code was ready, when it was reviewed and when a customer could use it. Then look at the gaps instead of the work.
+
+One person in the comments suggested adding a column, and I'd take it: for the time spent waiting on review, what was the reviewer given to review against?
 </Callout>
 
 <Figure src="/images/posts/find-where-the-work-waits-2.png" alt="A bar showing one change from idea to customer. Most of it is hatched waiting: for a decision, for review and to release. Building is a thin orange strip and review itself a thin black one." caption="An example of what you might find. The orange strip is the bit AI sped up." />
@@ -92,6 +96,16 @@ Once you've found it, Goldratt's advice is to make sure the bottleneck never sit
 
 For a lot of teams that will mean fewer agents writing code and more effort getting decisions made earlier, so that whoever knows what good looks like is in the room before anything gets built rather than at the end of a queue.
 
-Otherwise you've built a very expensive machine for piling shit up in front of review.
+## What people asked
+
+**Did the AI-first teams change how they review, or just review more?** Like most organisations, the focus for some will be automating some of the review stage, such as pull requests. Someone else made the cheaper point. A pull request can wait a day for its first look even when the review itself takes ten minutes, and a team habit of reviewing open pull requests before starting anything new often does more than faster code generation.
+
+**What does "someone knowing what good looks like" actually mean?** The best answer came from the comments too. Often it means the answer was never written down, so the reviewer has nothing to review against except what's in someone's head. That wait looks different from review itself, and it's the one more agents won't fix.
+
+**Why is everyone building one, then?** One reply had that covered: "Because that's where the money is, VC money."
+
+The line that sums it up came from someone running agents on their own: "The build was never the slow part in my own stack either, the yes was."
+
+So follow the work before you build the factory. Otherwise you've built a very expensive machine for piling shit up in front of review.
 
 <PostNav slug="find-where-the-work-waits" related={["meeting-rooms-are-now-free", "ai-made-writing-free"]} />
