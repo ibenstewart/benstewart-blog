@@ -1,18 +1,21 @@
-import { Newsreader } from 'next/font/google';
+import { cookies } from 'next/headers';
 import Link from 'next/link';
 import './ink.css';
 
-const news = Newsreader({ subsets: ['latin'], weight: 'variable', axes: ['opsz'], style: ['normal', 'italic'], variable: '--f-news' });
+import { fontById, fontVars } from './fonts';
 
 /** F: Folio in colour. Folio with a colour per chapter, plus short notes. */
-export default function Layout({ children }: { children: React.ReactNode }) {
+export default async function Layout({ children }: { children: React.ReactNode }) {
+  const font = fontById((await cookies()).get('ink-font')?.value);
+  const type = { '--f-news': font.text, '--f-disp': font.display, '--f-size': `${font.size}px` } as React.CSSProperties;
   return (
-    <div className={`proto d-ink ${news.variable}`}>
+    <div className={`proto d-ink ${fontVars}`} style={type}>
       <header className="fo-top">
         <Link href="/proto/ink" className="fo-name">Ben Stewart</Link>
         <nav aria-label="Main">
           <Link href="/proto/ink#contents">Contents</Link>
           <Link href="/proto/ink/notes">Notes</Link>
+          <Link href="/proto/ink/fonts">Type</Link>
           <a href="/speaking">Talks</a>
           <a href="/bio">About</a>
         </nav>

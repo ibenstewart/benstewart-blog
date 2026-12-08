@@ -110,3 +110,21 @@ html:has(.d-ink) { background: #fff; }
 .d-ink .in-from { margin-top: 6px; font-size: 16px; color: var(--grey); }
 .d-ink .in-from a { color: var(--c); text-decoration: underline; text-underline-offset: 0.18em; }
 @media (max-width: 760px) { .d-ink .in-notes li { grid-template-columns: 1fr; gap: 4px; } }
+/* Typeface switching: text face, display face, base size come from the layout */
+.d-ink { font-size: var(--f-size, 21px); }
+.d-ink .fo-name, .d-ink .fo-title h1, .d-ink .fo-entry h1, .d-ink .x-prose h2, .d-ink .x-prose h3, .d-ink .fo-chap h3, .d-ink .fo-chlist h2, .d-ink .in-band h1 { font-family: var(--f-disp), Georgia, serif; }
+.d-ink .in-specs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 70px; }
+.d-ink .in-spec { border: 1px solid var(--rule); border-radius: 6px; padding: 26px 30px 30px; display: grid; grid-template-rows: auto 1fr; }
+.d-ink .in-spec header { font-family: system-ui, sans-serif; font-size: 14px; line-height: 1.45; color: var(--grey); padding-bottom: 16px; border-bottom: 1px solid var(--rule); }
+.d-ink .in-spec h2 { font-family: system-ui, sans-serif; font-size: 17px; font-weight: 650; color: var(--ink); }
+.d-ink .in-spec header p { margin-top: 4px; }
+.d-ink .in-pick { display: inline-block; margin-top: 10px; font-weight: 600; color: #1D4ED8; text-decoration: underline; text-underline-offset: 0.2em; }
+.d-ink .in-pick.is-on { color: var(--ink); }
+.d-ink .in-sample { padding-top: 22px; font-family: var(--tt); font-size: var(--ts); line-height: 1.55; color: #2a2927; }
+.d-ink .s-sc { font-variant-caps: all-small-caps; letter-spacing: 0.08em; font-size: 0.82em; color: var(--grey); }
+.d-ink .s-title { font-family: var(--td); font-size: 2.3em; line-height: 1.02; font-weight: 500; letter-spacing: -0.02em; color: var(--ink); margin-top: 6px; }
+.d-ink .s-sub { font-family: var(--tt); font-style: italic; font-size: 1.1em; color: var(--grey); margin-top: 8px; }
+.d-ink .s-body { margin-top: 0.9em; }
+.d-ink .s-first::first-letter { float: left; font-size: 3.5em; line-height: 0.82; padding: 0.06em 0.08em 0 0; color: var(--c); }
+.d-ink .s-key { margin-top: 1em; padding-top: 0.7em; border-top: 1px solid var(--rule); font-family: var(--td); font-size: 1.25em; line-height: 1.25; font-weight: 600; color: var(--ink); }
+@media (max-width: 900px) { .d-ink .in-specs { grid-template-columns: minmax(0, 1fr); } }
