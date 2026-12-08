@@ -120,19 +120,6 @@ const calloutLabels: Record<Required<CalloutProps>['type'], string> = {
   story: 'Story',
 };
 
-// Prose type scale (DESIGN.md 3.3). Containers that set their own body type
-// re-style descendant paragraphs, because the p mapping's classes win over
-// anything inherited (plan KTD13).
-const proseText =
-  'text-[1.1875rem] leading-[1.62] tracking-[-0.003em] text-muted mob:text-[1.125rem] mob:leading-[1.6]';
-
-const calloutLabelColour: Record<Required<CalloutProps>['type'], string> = {
-  insight: 'text-accent',
-  warning: 'text-red',
-  tip: 'text-[#1C7A62]',
-  story: 'text-faint',
-};
-
 type FenceProps = { className?: string; children?: ReactNode };
 
 /** Plain text of a heading's children, for its id. */
@@ -143,72 +130,49 @@ function textOf(node: ReactNode): string {
   return '';
 }
 
-/** "The wrong question" -> "the-wrong-question", for section links and the contents rail. */
+/** "The wrong question" -> "the-wrong-question", for section links. */
 export const headingId = (children: ReactNode) =>
   textOf(children).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
+// Every look here lives in globals.css (docs/design/cone/DESIGN.md 5). None of
+// these may wrap children in a <p> (docs/solutions/ui-bugs/
+// mdx-component-p-wrapper-invalid-nesting.md).
 const components = {
-  h1: (props: HeadingProps) => (
-    <h1
-      className="text-[clamp(2.375rem,5.3vw,4.75rem)] leading-[1.02] font-bold tracking-[-0.035em] text-ink"
-      {...props}
-    />
-  ),
-  // Sections are numbered from the entry number by CSS (.prose-h2::before).
+  h1: (props: HeadingProps) => <h1 className="display text-[clamp(3rem,8vw,5.5rem)]" {...props} />,
   h2: ({ children, ...props }: HeadingProps) => (
-    <h2
-      id={headingId(children)}
-      className="prose-h2 scroll-mt-8 text-[clamp(1.75rem,3vw,2.375rem)] leading-[1.05] font-bold tracking-[-0.03em] text-ink mob:text-[1.625rem]"
-      {...props}
-    >
+    <h2 id={headingId(children)} className="prose-h2" {...props}>
       {children}
     </h2>
   ),
-  h3: (props: HeadingProps) => (
-    <h3
-      className="prose-h3 scroll-mt-8 text-[1.375rem] leading-[1.25] font-bold tracking-[-0.015em] text-ink"
-      {...props}
-    />
+  h3: ({ children, ...props }: HeadingProps) => (
+    <h3 id={headingId(children)} className="prose-h3" {...props}>
+      {children}
+    </h3>
   ),
-  h4: (props: HeadingProps) => (
-    <h4 className="text-[1.0625rem] leading-[1.4] font-bold text-ink" {...props} />
-  ),
-  p: (props: ParagraphProps) => <p className={`${proseText} text-pretty`} {...props} />,
-  ol: (props: ListProps) => (
-    <ol role="list" className={`prose-ol ${proseText}`} {...props} />
-  ),
-  ul: (props: ListProps) => (
-    <ul role="list" className={`prose-ul ${proseText}`} {...props} />
-  ),
-  li: (props: ListItemProps) => <li className="text-pretty" {...props} />,
+  h4: (props: HeadingProps) => <h4 className="text-[1.0625rem] leading-[1.4] font-bold" {...props} />,
+  p: (props: ParagraphProps) => <p className="prose-text" {...props} />,
+  ol: (props: ListProps) => <ol role="list" className="prose-ol prose-text" {...props} />,
+  ul: (props: ListProps) => <ul role="list" className="prose-ul prose-text" {...props} />,
+  li: (props: ListItemProps) => <li {...props} />,
   em: (props: ComponentPropsWithoutRef<'em'>) => <em className="italic" {...props} />,
-  strong: (props: ComponentPropsWithoutRef<'strong'>) => (
-    <strong className="font-bold text-ink" {...props} />
-  ),
+  strong: (props: ComponentPropsWithoutRef<'strong'>) => <strong className="font-bold" {...props} />,
   a: ({ href, children, ...props }: AnchorProps) => {
-    const className = textLinkClass;
     if (href?.startsWith('/')) {
       return (
-        <Link href={href} className={className} {...props}>
+        <Link href={href} className={textLinkClass} {...props}>
           {children}
         </Link>
       );
     }
     if (href?.startsWith('#')) {
       return (
-        <a href={href} className={className} {...props}>
+        <a href={href} className={textLinkClass} {...props}>
           {children}
         </a>
       );
     }
     return (
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={className}
-        {...props}
-      >
+      <a href={href} target="_blank" rel="noopener noreferrer" className={textLinkClass} {...props}>
         {children}
       </a>
     );
@@ -216,15 +180,11 @@ const components = {
   // Markdown images arrive inside a <p>, so this is a span-based pseudo-figure.
   img: ({ alt, ...props }: ImgProps) => (
     <span className="block text-center">
-      <img className="mx-auto h-auto max-w-[min(100%,640px)] rounded-2xl" alt={alt} {...props} />
-      {alt && (
-        <span className="mt-3 block text-[0.9375rem] leading-[1.45] text-faint">
-          {alt}
-        </span>
-      )}
+      <img className="mx-auto h-auto max-w-[min(100%,680px)]" alt={alt} loading="lazy" decoding="async" {...props} />
+      {alt && <span className="md-img-caption block">{alt}</span>}
     </span>
   ),
-  // Fenced code: highlight only fences that name a language (plan KTD9).
+  // Fenced code: highlight only fences that name a language.
   pre: ({ children }: ComponentPropsWithoutRef<'pre'>) => {
     const fence = React.isValidElement<FenceProps>(children) ? children.props : {};
     const src = typeof fence.children === 'string' ? fence.children : null;
@@ -241,19 +201,13 @@ const components = {
   },
   // Inline code only; styled in globals.css, never highlighted.
   code: (props: ComponentPropsWithoutRef<'code'>) => <code {...props} />,
-  Table: ({
-    data,
-    caption,
-  }: {
-    data: { headers: string[]; rows: string[][] };
-    caption?: string;
-  }) => (
-    <table className="text-[0.9375rem] text-ink">
-      {caption && <caption className="pb-2 text-left text-muted">{caption}</caption>}
+  Table: ({ data, caption }: { data: { headers: string[]; rows: string[][] }; caption?: string }) => (
+    <table>
+      {caption && <caption className="pb-2 text-left text-grey">{caption}</caption>}
       <thead>
         <tr>
           {data.headers.map((header, index) => (
-            <th key={index} scope="col" className="border border-hair px-3 py-2 text-left font-bold">
+            <th key={index} scope="col" className="border-b-4 border-ink px-3 py-2 text-left font-bold">
               {header}
             </th>
           ))}
@@ -263,7 +217,7 @@ const components = {
         {data.rows.map((row, index) => (
           <tr key={index}>
             {row.map((cell, cellIndex) => (
-              <td key={cellIndex} className="border border-hair px-3 py-2">
+              <td key={cellIndex} className="border-b border-rule px-3 py-2">
                 {cell}
               </td>
             ))}
@@ -272,27 +226,18 @@ const components = {
       </tbody>
     </table>
   ),
-  blockquote: (props: BlockquoteProps) => (
-    <blockquote
-      className="prose-quote text-[1.3125rem] leading-[1.55] text-ink [&_p]:text-[1.3125rem] [&_p]:leading-[1.55] [&_p]:text-ink"
-      {...props}
-    />
-  ),
+  blockquote: (props: BlockquoteProps) => <blockquote className="prose-quote" {...props} />,
   hr: () => <hr className="prose-hr" />,
-  // Custom components. None may wrap children in a <p> (docs/solutions/ui-bugs/
-  // mdx-component-p-wrapper-invalid-nesting.md).
   Callout: ({ children, type = 'insight', label }: CalloutProps) => (
-    <aside className="callout rounded-[20px] border-2 border-ink bg-card px-7 py-6 mob:px-[22px] mob:py-5">
-      <p className={`label ${calloutLabelColour[type]}`}>{label ?? calloutLabels[type]}</p>
-      <div className="mt-3 text-[1.0625rem] leading-[1.6] text-muted [&_p]:text-[1.0625rem] [&_p]:leading-[1.6] [&_li]:text-[1.0625rem] [&>*+*]:mt-[0.8em]">{children}</div>
+    <aside className="callout" data-type={type}>
+      <p className="label">{label ?? calloutLabels[type]}</p>
+      <div className="body">{children}</div>
     </aside>
   ),
   PullQuote: ({ children, author }: PullQuoteProps) => (
-    <figure className="pull-quote border-t-2 border-ink pt-5">
-      <blockquote className="text-[clamp(1.75rem,3.4vw,2.5rem)] leading-[1.08] font-bold tracking-[-0.03em] text-pretty text-ink [&_p]:text-[clamp(1.75rem,3.4vw,2.5rem)] [&_p]:leading-[1.08] [&_p]:font-bold [&_p]:tracking-[-0.03em] [&_p]:text-ink [&>*+*]:mt-[0.6em]">
-        {children}
-      </blockquote>
-      {author && <figcaption className="label mt-3 text-faint">{author}</figcaption>}
+    <figure className="pull-quote">
+      <blockquote>{children}</blockquote>
+      {author && <figcaption className="label text-grey">{author}</figcaption>}
     </figure>
   ),
   Divider: ({ style = 'dots' }: DividerProps) => {
@@ -300,45 +245,28 @@ const components = {
     return <hr className="prose-hr" />;
   },
   KeyPoint: ({ children }: KeyPointProps) => (
-    <aside className="key-point rounded-[20px] bg-hi px-7 py-6 text-ink mob:px-[22px]">
-      <p className="label text-ink">Key point</p>
-      <div className="mt-3 text-[clamp(1.375rem,2.4vw,1.75rem)] leading-[1.2] font-bold tracking-[-0.02em] [&_p]:text-[clamp(1.375rem,2.4vw,1.75rem)] [&_p]:leading-[1.2] [&_p]:font-bold [&_p]:tracking-[-0.02em] [&_p]:text-ink [&>*+*]:mt-[0.6em]">
-        {children}
-      </div>
+    <aside className="key-point">
+      <p className="label">Key point</p>
+      <div className="body">{children}</div>
     </aside>
   ),
   Scenario: ({ speaker, children }: ScenarioProps) => (
-    <div className={`scenario grid ${speaker === 'Me' ? 'justify-items-end' : 'justify-items-start'}`}>
-      <span className="label mb-1.5 text-faint">{speaker}</span>
-      <div
-        className={`max-w-[520px] rounded-[18px] border-2 px-4 py-3 text-[1.125rem] leading-[1.5] [&>*+*]:mt-[0.6em] [&_p]:text-[1.125rem] [&_p]:leading-[1.5] ${
-          speaker === 'Me'
-            ? 'rounded-br-[4px] border-accent bg-accent text-white [&_p]:text-white [&_strong]:text-white'
-            : 'rounded-bl-[4px] border-ink bg-card text-ink [&_p]:text-ink'
-        }`}
-      >
-        {children}
-      </div>
+    <div className="scenario" data-me={speaker === 'Me' ? '' : undefined}>
+      <span className="label">{speaker}</span>
+      <div className="bubble">{children}</div>
     </div>
   ),
   TLDR: ({ children }: TLDRProps) => (
-    <section aria-label="In short" className="tldr surface-dark col-wide mx-auto w-full max-w-[736px] rounded-[24px] bg-ink px-10 pt-8 pb-9 text-white mob:rounded-[20px] mob:px-[24px] mob:pt-7 mob:pb-8">
-      <h2 className="label text-hi">In short</h2>
-      <div className="mt-3.5 text-[1.25rem] leading-[1.5] font-medium text-white mob:text-[1.125rem] [&_li]:text-white [&_p]:text-[1.25rem] [&_p]:leading-[1.5] [&_p]:font-medium [&_p]:text-white mob:[&_p]:text-[1.125rem] [&_strong]:text-hi [&_a]:text-white [&>*+*]:mt-[0.8em]">
-        {children}
-      </div>
+    <section aria-labelledby="in-short" className="tldr">
+      <h2 id="in-short" className="label">In short</h2>
+      <div className="body">{children}</div>
     </section>
   ),
   Collapsible: ({ title, children }: CollapsibleProps) => (
     <details className="collapsible group">
-      <summary className="flex cursor-pointer list-none items-center gap-2.5 text-[1.0625rem] font-medium text-ink transition-colors select-none hover:text-accent [&::-webkit-details-marker]:hidden">
-        <svg
-          viewBox="0 0 16 16"
-          aria-hidden="true"
-          focusable="false"
-          className="h-3.5 w-3.5 shrink-0 text-accent transition-transform group-open:rotate-90"
-        >
-          <path d="M5.5 2.5 11 8l-5.5 5.5" fill="none" stroke="currentColor" strokeWidth="2" />
+      <summary className="flex cursor-pointer list-none items-center gap-2.5 text-[1.0625rem] font-bold text-ink transition-colors select-none hover:text-cone-deep [&::-webkit-details-marker]:hidden">
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" className="h-3.5 w-3.5 shrink-0 text-cone-deep transition-transform group-open:rotate-90">
+          <path d="M5.5 2.5 11 8l-5.5 5.5" fill="none" stroke="currentColor" strokeWidth="2.5" />
         </svg>
         {title}
       </summary>
@@ -346,21 +274,19 @@ const components = {
     </details>
   ),
   Timeline: ({ children }: TimelineProps) => (
-    <div className="my-8 relative">
-      <div className="absolute left-[7px] top-2 bottom-2 w-0.5 bg-hair" />
+    <div className="relative my-8">
+      <div className="absolute top-2 bottom-2 left-[7px] w-1 bg-rule" />
       <div className="space-y-6">{children}</div>
     </div>
   ),
   Event: ({ year, title, children }: EventProps) => (
     <div className="relative pl-8">
-      <div className="absolute left-0 top-1.5 h-4 w-4 rounded-full border-[3px] border-faint bg-paper" />
+      <div className="absolute top-1.5 left-0 h-[18px] w-[18px] border-4 border-cone bg-paper" />
       <div className="flex flex-row items-baseline gap-3 mob:flex-col mob:items-start mob:gap-1">
-        <span className="font-sans text-[13px] text-faint tabular-nums">{year}</span>
-        <span className="font-sans font-medium text-ink">{title}</span>
+        <span className="label tabular-nums">{year}</span>
+        <span className="font-bold text-ink">{title}</span>
       </div>
-      {children && (
-        <div className="mt-1 font-sans text-muted text-base">{children}</div>
-      )}
+      {children && <div className="mt-1 text-base text-body">{children}</div>}
     </div>
   ),
   Figure: ({ src, alt, caption, credit, width, hero, screenshot }: FigureProps) => {
@@ -377,18 +303,14 @@ const components = {
           src={src}
           alt={alt}
           loading="lazy"
-          className={`mx-auto h-auto rounded-2xl ${screenshot ? 'border-2 border-ink' : ''}`}
-          style={{ maxWidth: width ? `min(100%, ${width})` : screenshot ? '100%' : 'min(100%, 640px)' }}
+          decoding="async"
+          className={`mx-auto h-auto ${screenshot ? 'shot' : ''}`}
+          style={{ maxWidth: width ? `min(100%, ${width})` : screenshot ? '100%' : 'min(100%, 680px)' }}
         />
         {caption && (
-          <figcaption className="mt-3 text-[0.9375rem] leading-[1.45] text-faint">
+          <figcaption>
             {caption}
-            {credit && (
-              <span className="font-mono text-[0.8125rem] tracking-[0.04em] text-faint">
-                {' · '}
-                {credit}
-              </span>
-            )}
+            {credit && <span>{` · ${credit}`}</span>}
           </figcaption>
         )}
       </figure>

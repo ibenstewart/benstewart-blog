@@ -4,6 +4,9 @@ import { SITE_DESCRIPTION, SITE_URL } from '@/lib/site';
 
 const MAX_ITEMS = 50;
 
+// Built once at deploy from the files in app/posts; nothing here changes per request.
+export const dynamic = 'force-static';
+
 export async function GET() {
   const posts = (await getAllPosts()).filter(
     (post) => post.date !== null && post.description !== null

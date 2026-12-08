@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <title>Share card template</title>
 <!--
-  1200x630 Field manual share card. Light colours are set explicitly on
-  purpose: no prefers-color-scheme rules, so a dark-mode Mac renders the same.
+  1200x630 share card in the cone design (docs/design/cone/DESIGN.md 7).
+  Light colours set explicitly, so a dark-mode Mac renders the same.
 
-  Entry card:  template.html?t=<title>&n=<entry number>&c=<chapter label>&col=<theme colour>&q=<pull line>
+  Entry card:  template.html?t=<title>&c=<chapter>&q=<pull line>
   Site card:   template.html            (no parameters: the default card for pages)
 
   Every value is URL-encoded. `npm run og-cards` fills them in from the posts
@@ -15,69 +15,47 @@
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=Schibsted+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@700&family=Libre+Franklin:wght@500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    color-scheme: light;
-    --paper: #F6F5F0;
-    --ink: #0E0F12;
-    --faint: #5C5F66;
-    --accent: #003593;
-    --hi: #FFD84A;
-    --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
-  }
+  :root { color-scheme: light; --ink: #1E2226; --grey: #63676C; --cone: #FF5A1F; --deep: #C93D0A; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { width: 1200px; height: 630px; overflow: hidden; background: var(--paper); color: var(--ink); }
-  body { position: relative; font-family: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; background: #fff; color: var(--ink); }
+  body { position: relative; font-family: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif; }
+  .display { font-family: 'Antonio', 'Arial Narrow', sans-serif; font-weight: 700; text-transform: uppercase; }
 
-  .bar {
-    position: absolute; inset: 0 0 auto 0; height: 92px; padding: 0 64px;
-    display: flex; align-items: center; justify-content: space-between;
-    border-bottom: 3px solid var(--ink);
-  }
-  .brand { font-size: 32px; font-weight: 700; letter-spacing: -0.03em; display: flex; align-items: center; gap: 14px; }
-  .pill { font-family: var(--mono); font-size: 15px; font-weight: 500; letter-spacing: 0.1em; background: var(--ink); color: var(--paper); border-radius: 6px; padding: 5px 10px; }
-  .site { font-family: var(--mono); font-size: 20px; font-weight: 500; color: var(--faint); letter-spacing: 0.02em; }
+  .bar { position: absolute; inset: 0 0 auto 0; height: 100px; padding: 0 64px; display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 12px; font-size: 34px; line-height: 1; letter-spacing: 0.01em; }
+  .brand svg { width: 30px; height: auto; margin-top: -6px; }
+  .site { font-size: 22px; font-weight: 600; color: var(--grey); }
 
-  .body { position: absolute; left: 64px; right: 64px; top: 95px; bottom: 22px; display: flex; align-items: center; }
-  .row { display: flex; gap: 40px; align-items: flex-start; width: 100%; }
-  .badge {
-    flex: none; align-self: flex-start;
-    font-family: var(--mono); font-weight: 700; font-size: 72px; line-height: 1; letter-spacing: -0.03em;
-    background: var(--ink); color: var(--hi); border-radius: 24px; padding: 24px 28px;
-  }
-  .main { min-width: 0; flex: 1; display: flex; flex-direction: column; }
-  .chapter { font-family: var(--mono); font-size: 20px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); display: flex; align-items: center; gap: 12px; }
-  .dot { width: 16px; height: 16px; border-radius: 50%; background: var(--accent); }
-  .title {
-    margin-top: 18px;
-    font-weight: 700; font-size: 96px; line-height: 0.96; letter-spacing: -0.045em; text-wrap: balance;
-  }
-  .quote { margin-top: 28px; max-width: 900px; font-size: 34px; font-weight: 500; line-height: 1.32; letter-spacing: -0.01em; }
-  .quote span {
-    background: linear-gradient(var(--hi), var(--hi)) 0 88% / 100% 42% no-repeat;
-    -webkit-box-decoration-break: clone; box-decoration-break: clone;
-  }
-  .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 22px; background: var(--accent); }
+  .body { position: absolute; left: 64px; right: 64px; top: 100px; bottom: 34px; display: flex; flex-direction: column; justify-content: center; }
+  .chapter { font-size: 26px; letter-spacing: 0.05em; color: var(--deep); }
+  .title { margin-top: 12px; font-size: 112px; line-height: 0.9; text-wrap: balance; }
+  .quote { margin-top: 26px; max-width: 980px; font-size: 32px; font-weight: 500; line-height: 1.3; color: var(--grey); }
+  .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 34px; border-top: 6px solid var(--ink); background: repeating-linear-gradient(90deg, var(--cone) 0 60px, #fff 60px 90px); }
 
-  /* The site card: no number, a bigger line, the strapline highlighted. */
-  body.site-card .badge, body.site-card .chapter { display: none; }
-  body.site-card .title { font-size: 112px; margin-top: 0; }
-  body.site-card .quote { font-size: 38px; }
+  /* The site card: the name with the cone as its A, and the line. */
+  .name { display: none; font-size: 200px; line-height: 0.9; white-space: nowrap; }
+  .name svg { display: inline-block; height: 0.86em; width: auto; vertical-align: baseline; margin: 0 0.035em 0 0.02em; }
+  body.site-card .name { display: block; }
+  body.site-card .chapter, body.site-card .title { display: none; }
+  body.site-card .brand { visibility: hidden; }
+  body.site-card .quote { font-size: 36px; max-width: 900px; margin-top: 34px; }
 </style>
 </head>
 <body>
 <div class="bar">
-  <div class="brand">Ben Stewart <span class="pill">FIELD MANUAL</span></div>
+  <div class="brand display">
+    <svg viewBox="0 0 100 120" aria-hidden="true"><g transform="rotate(-10 50 110)"><rect x="6" y="104" width="88" height="12" rx="3" fill="#1d1d1d"/><path d="M42 6 Q50 0 58 6 L84 104 H16 Z" fill="#FF5A1F"/><path d="M34.5 36 H65.5 L70.2 54 H29.8 Z" fill="#fff"/><path d="M26 68 H74 L78 84 H22 Z" fill="#fff"/></g></svg>
+    Ben Stewart
+  </div>
   <div class="site">benstewart.ai</div>
 </div>
-<div class="body"><div class="row">
-  <div class="badge" id="badge"></div>
-  <div class="main">
-    <div class="chapter"><span class="dot" id="dot"></span><span id="chapter"></span></div>
-    <div class="title" id="title">Field reports from the AI transition.</div>
-    <p class="quote" id="quote"><span>Leading engineering teams through AI, sorted by the problem in front of you.</span></p>
-  </div>
+<div class="body"><div class="stack">
+  <div class="name display">Ben Stew<svg viewBox="0 0 64 100" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="92" width="64" height="8" fill="#1d1d1d"/><path d="M27 2 Q32 -1 37 2 L56 92 H8 Z" fill="#FF5A1F"/><path d="M21.4 30 H42.6 L46 46 H18 Z" fill="#fff"/><path d="M15.5 58 H48.5 L51.6 72 H12.4 Z" fill="#fff"/></svg>rt</div>
+  <div class="chapter display" id="chapter"></div>
+  <div class="title display" id="title"></div>
+  <p class="quote" id="quote">I run engineering teams working out AI in real time. Field reports on what's working, what's breaking and what the data says, in plain English.</p>
 </div></div>
 <div class="foot"></div>
 <script>
@@ -88,25 +66,22 @@
     document.body.className = 'site-card';
   } else {
     title.textContent = q.get('t');
-    document.getElementById('badge').textContent = q.get('n') || '';
-    if (!q.get('n')) document.getElementById('badge').style.display = 'none';
     document.getElementById('chapter').textContent = q.get('c') || '';
-    if (q.get('col')) document.getElementById('dot').style.background = q.get('col');
-    if (q.get('q')) quote.firstElementChild.textContent = q.get('q');
+    if (q.get('q')) quote.textContent = q.get('q');
     else quote.style.display = 'none';
   }
-  // Once the fonts are in, shrink a long title, then a long pull line, until
-  // both fit above the blue foot. The renderer waits for data-ready.
+  // Once the fonts are in, shrink a long title, then a long pull line, until both fit.
+  var room = 630 - 100 - 34 - 20;
   function fits() {
-    var lines = Math.round(title.offsetHeight / (parseFloat(getComputedStyle(title).fontSize) * 0.96));
-    return lines <= 3 && document.querySelector('.row').offsetHeight <= 630 - 95 - 22 - 96;
+    var lines = Math.round(title.offsetHeight / (parseFloat(getComputedStyle(title).fontSize) * 0.9));
+    return lines <= 3 && document.querySelector('.stack').offsetHeight <= room;
   }
   document.fonts.ready.then(function () {
     if (document.body.className !== 'site-card') {
-      var size = 96;
-      while (!fits() && size > 56) { size -= 2; title.style.fontSize = size + 'px'; }
-      var qs = 34;
-      while (!fits() && qs > 24) { qs -= 1; quote.style.fontSize = qs + 'px'; }
+      var size = 112;
+      while (!fits() && size > 60) { size -= 2; title.style.fontSize = size + 'px'; }
+      var qs = 32;
+      while (!fits() && qs > 22) { qs -= 1; quote.style.fontSize = qs + 'px'; }
     }
     document.body.dataset.ready = '1';
   });

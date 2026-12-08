@@ -28,7 +28,7 @@ export function Quadrant({ x, y, cells }: QuadrantProps) {
     <div className="quadrant col-wide mx-auto w-full max-w-[816px]">
       <div
         aria-hidden="true"
-        className="ml-12 grid grid-cols-2 gap-3 pb-3 text-[0.8125rem] font-bold tracking-[0.08em] text-faint uppercase mob:hidden"
+        className="ml-12 grid grid-cols-2 gap-3 pb-3 text-[0.8125rem] font-bold tracking-[0.08em] text-grey uppercase mob:hidden"
       >
         <span>{x[0]}</span>
         <span>{x[1]}</span>
@@ -42,24 +42,24 @@ export function Quadrant({ x, y, cells }: QuadrantProps) {
               {col === 0 && (
                 <span
                   aria-hidden="true"
-                  className="flex items-center justify-center text-[0.8125rem] font-bold tracking-[0.08em] whitespace-nowrap text-faint uppercase [writing-mode:vertical-rl] rotate-180 mob:hidden"
+                  className="flex items-center justify-center text-[0.8125rem] font-bold tracking-[0.08em] whitespace-nowrap text-grey uppercase [writing-mode:vertical-rl] rotate-180 mob:hidden"
                 >
                   {y[row]}
                 </span>
               )}
               <div
-                className={`flex min-h-[208px] flex-col rounded-[20px] px-7 pt-6 pb-7 mob:min-h-0 mob:px-[22px] mob:pt-5 mob:pb-6 ${
-                  cell.off ? 'border border-dashed border-faint bg-paper' : 'bg-raise'
+                className={`flex min-h-[208px] flex-col px-7 pt-6 pb-7 mob:min-h-0 mob:px-[22px] mob:pt-5 mob:pb-6 ${
+                  cell.off ? 'border border-dashed border-grey bg-paper' : 'bg-raise'
                 }`}
               >
-                <p className="sr-only text-[0.8125rem] font-bold tracking-[0.08em] text-faint uppercase mob:not-sr-only mob:mb-3">
+                <p className="sr-only text-[0.8125rem] font-bold tracking-[0.08em] text-grey uppercase mob:not-sr-only mob:mb-3">
                   {y[row]} · {x[col]}
                 </p>
                 <p className="flex items-baseline gap-2.5">
-                  <span className="text-[0.9375rem] font-medium text-faint">Level</span>
+                  <span className="text-[0.9375rem] font-medium text-grey">Level</span>
                   <span
-                    className={`text-[2.75rem] leading-[0.9] font-bold tracking-[-0.04em] tabular-nums ${
-                      cell.off ? 'text-faint line-through decoration-2' : 'text-accent'
+                    className={`font-display text-[3rem] leading-[0.9] font-bold tabular-nums ${
+                      cell.off ? 'text-grey line-through decoration-2' : 'text-cone-deep'
                     }`}
                   >
                     {cell.level}
@@ -68,7 +68,7 @@ export function Quadrant({ x, y, cells }: QuadrantProps) {
                 <p className="mt-auto pt-6 text-[1.1875rem] leading-[1.3] font-bold tracking-[-0.012em] text-ink mob:pt-4">
                   {cell.title}
                 </p>
-                <p className="mt-1.5 text-[1rem] leading-[1.45] text-muted">{cell.example}</p>
+                <p className="mt-1.5 text-[1rem] leading-[1.45] text-body">{cell.example}</p>
               </div>
             </div>
           );

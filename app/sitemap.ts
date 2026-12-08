@@ -1,6 +1,7 @@
 import { promises as fs } from 'fs';
 import path from 'path';
 import { isDraft } from '../lib/mdx-parsing.mjs';
+import { getNotes } from '../lib/notes';
 
 const SITE_URL = 'https://www.benstewart.ai';
 
@@ -75,7 +76,12 @@ export default async function sitemap() {
     };
   });
 
-  const routes = Object.entries(ROUTE_HINTS).map(([route, hints]) => ({
+  // Notes only go in once the X archive has been imported (see lib/notes.ts).
+  const hints: [string, (typeof ROUTE_HINTS)[string]][] = [
+    ...Object.entries(ROUTE_HINTS),
+    ...(getNotes().length ? [['/notes', { changeFrequency: 'weekly' as ChangeFrequency, priority: 0.5 }] as [string, (typeof ROUTE_HINTS)[string]]] : []),
+  ];
+  const routes = hints.map(([route, hints]) => ({
     url: `${SITE_URL}${route}`,
     lastModified: new Date().toISOString(),
     changeFrequency: hints.changeFrequency,
