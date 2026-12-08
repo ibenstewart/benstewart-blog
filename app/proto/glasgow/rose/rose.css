@@ -1,0 +1,55 @@
+/* G: The rose. White, black, rose, leaf green, a little lilac. Federo for lettering, Libre Franklin for text. */
+html:has(.g-rose) { background: #fff; }
+.g-rose { --ink: #121212; --grey: #666; --rule: #e7e3e8; --rose: #B8325E; --leaf: #3F7A4A; --lilac: #F1EAF4; background: #fff; color: var(--ink); font-family: var(--g-text), system-ui, sans-serif; font-size: 18px; line-height: 1.6; }
+.g-rose .g-top, .g-rose .g-main, .g-rose .g-foot { max-width: 1120px; margin-inline: auto; padding-inline: clamp(20px, 5vw, 56px); }
+.g-rose .g-top { display: flex; justify-content: space-between; align-items: center; padding-top: 26px; }
+.g-rose .g-name { display: inline-flex; align-items: center; gap: 12px; font-family: var(--g-rose); font-size: 22px; letter-spacing: 0.14em; text-transform: uppercase; }
+.g-rose .g-top nav { display: flex; gap: 26px; font-family: var(--g-rose); letter-spacing: 0.12em; text-transform: uppercase; font-size: 14px; }
+.g-rose .g-top nav a:hover { color: var(--rose); }
+.g-rose .g-kick { font-family: var(--g-rose); text-transform: uppercase; letter-spacing: 0.2em; font-size: 14px; color: var(--rose); }
+.g-rose .r-hero { display: grid; grid-template-columns: 120px 1fr; gap: clamp(32px, 6vw, 90px); margin-top: clamp(60px, 9vw, 120px); align-items: start; }
+.g-rose .r-chair { display: grid; justify-items: center; gap: 0; }
+.g-rose .r-rail { width: 4px; height: 170px; background: var(--ink); margin-top: 12px; }
+.g-rose .r-chair svg:last-child { margin-top: -4px; }
+.g-rose .r-hero h1 { margin-top: 18px; font-family: var(--g-rose); font-size: clamp(40px, 5.6vw, 76px); line-height: 1.08; letter-spacing: 0.02em; text-transform: uppercase; max-width: 15ch; }
+.g-rose .g-sub { margin-top: 22px; font-size: 21px; color: var(--grey); max-width: 40ch; }
+.g-rose .r-chapters { margin-top: clamp(80px, 10vw, 130px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 48px; }
+.g-rose .r-chap h2 { display: flex; align-items: center; gap: 12px; font-family: var(--g-rose); text-transform: uppercase; letter-spacing: 0.12em; font-size: 17px; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+.g-rose .r-chap li a { display: block; padding: 9px 0; border-bottom: 1px solid var(--rule); font-size: 18px; line-height: 1.3; }
+.g-rose .r-chap li a:hover { color: var(--rose); }
+.g-rose .g-foot { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 140px; padding-top: 28px; padding-bottom: 44px; border-top: 2px solid var(--ink); font-family: var(--g-rose); text-transform: uppercase; letter-spacing: 0.12em; font-size: 13px; }
+.g-rose .g-foot a:hover { color: var(--rose); }
+/* entry */
+.g-rose .g-entry { max-width: 680px; margin: clamp(60px, 9vw, 110px) auto 0; }
+.g-rose .g-head { text-align: center; padding-bottom: 40px; margin-bottom: 44px; border-bottom: 2px solid var(--ink); }
+.g-rose .r-mark { display: inline-block; margin-bottom: 18px; }
+.g-rose .g-head h1 { margin-top: 14px; font-family: var(--g-rose); font-size: clamp(38px, 5.4vw, 60px); line-height: 1.08; letter-spacing: 0.03em; text-transform: uppercase; text-wrap: balance; }
+.g-rose .g-head .g-sub { margin-inline: auto; }
+.g-rose .g-meta { margin-top: 16px; font-size: 14px; color: var(--grey); }
+.g-rose .x-prose { color: #2c2c2c; }
+.g-rose .x-prose h2 { margin-top: 2.2em; font-family: var(--g-rose); text-transform: uppercase; letter-spacing: 0.08em; font-size: 24px; line-height: 1.2; color: var(--ink); }
+.g-rose .x-prose h3 { margin-top: 1.6em; font-size: 19px; font-weight: 700; }
+.g-rose .x-prose strong { font-weight: 650; color: var(--ink); }
+.g-rose .x-prose a { text-decoration: underline; text-decoration-color: var(--rose); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.g-rose .x-prose hr { border: 0; height: 8px; margin-block: 2.6em; background: linear-gradient(var(--rose), var(--rose)) 50% 0 / 8px 8px no-repeat, linear-gradient(var(--ink), var(--ink)) calc(50% - 16px) 0 / 8px 8px no-repeat, linear-gradient(var(--ink), var(--ink)) calc(50% + 16px) 0 / 8px 8px no-repeat; }
+.g-rose .x-prose blockquote { border-left: 4px solid var(--ink); padding-left: 20px; }
+.g-rose .x-label { font-family: var(--g-rose); text-transform: uppercase; letter-spacing: 0.16em; font-size: 13px; color: var(--rose); }
+.g-rose .x-prose h2.x-label { margin-top: 0; font-size: 13px; letter-spacing: 0.16em; color: var(--rose); }
+.g-rose .x-key { margin-block: 1.8em; background: var(--lilac); padding: 28px 32px; border-left: 8px solid var(--rose); }
+.g-rose .x-key .x-body, .g-rose .x-key .x-body p { font-size: 25px; line-height: 1.25; font-weight: 650; color: var(--ink); }
+.g-rose .x-callout { border: 2px solid var(--ink); padding: 18px 22px; font-size: 17px; }
+.g-rose .x-callout p { font-size: 17px; } .g-rose .x-callout p.x-label { font-size: 13px; }
+.g-rose .x-pull blockquote { border: 0; padding: 0; font-family: var(--g-rose); text-transform: uppercase; font-size: 30px; line-height: 1.15; letter-spacing: 0.03em; color: var(--rose); }
+.g-rose .x-tldr { margin-top: 3em; padding: 28px 32px; background: var(--ink); color: #fff; }
+.g-rose .x-tldr .x-body, .g-rose .x-tldr p, .g-rose .x-tldr strong { color: #fff; font-size: 19px; }
+.g-rose .x-tldr .x-label, .g-rose .x-prose .x-tldr h2.x-label { color: #f2a7c1; }
+.g-rose .x-scn .x-label { color: var(--grey); }
+.g-rose .x-bubble { background: var(--lilac); padding: 12px 16px; }
+.g-rose .x-scn[data-me] .x-bubble { background: var(--rose); color: #fff; }
+.g-rose .x-fig figcaption { font-size: 14px; color: var(--grey); }
+.g-rose .g-pn { max-width: 680px; margin: 80px auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; border-top: 2px solid var(--ink); padding-top: 20px; }
+.g-rose .g-pn a { display: grid; gap: 4px; font-size: 19px; font-weight: 650; line-height: 1.25; }
+.g-rose .g-pn a span { font-family: var(--g-rose); text-transform: uppercase; letter-spacing: 0.16em; font-size: 12px; color: var(--rose); font-weight: 400; }
+.g-rose .g-pn a:last-child { text-align: right; }
+@media (max-width: 960px) { .g-rose .r-chapters { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) { .g-rose .r-hero { grid-template-columns: 1fr; } .g-rose .r-chair { display: none; } .g-rose .r-chapters { grid-template-columns: 1fr; } .g-rose .g-top nav { gap: 14px; } .g-rose .g-pn { grid-template-columns: 1fr; } }

@@ -1,0 +1,59 @@
+/* I: The wally close. White walls, bottle-green glazed tiles, an oxblood frieze, brass nameplates. Archivo Narrow + Libre Franklin. */
+html:has(.g-close) { background: #fff; }
+.g-close { --ink: #18221e; --grey: #5f6763; --rule: #e3e6e3; --glaze: #1E5B47; --glaze-dk: #123b2e; --ox: #7A2430; --tile: #EFE9D8; --brass: #A8873A; background: #fff; color: var(--ink); font-family: var(--g-text), system-ui, sans-serif; font-size: 18px; line-height: 1.6; }
+.g-close .g-top-in, .g-close .g-main, .g-close .g-foot-in { max-width: 1120px; margin-inline: auto; padding-inline: clamp(20px, 5vw, 56px); }
+.g-close .g-top-in { display: flex; justify-content: space-between; align-items: center; padding-block: 22px; }
+.g-close .g-name { font-family: var(--g-close); font-weight: 700; font-size: 24px; text-transform: uppercase; letter-spacing: 0.06em; }
+.g-close .g-top nav { display: flex; gap: 24px; font-family: var(--g-close); text-transform: uppercase; letter-spacing: 0.08em; font-size: 15px; font-weight: 600; }
+.g-close .g-top nav a:hover { color: var(--ox); }
+/* the tiles: a frieze of small alternating squares over a band of glazed rectangles */
+.g-close .k-frieze { height: 14px; background: linear-gradient(90deg, var(--ox) 50%, var(--tile) 50%) 0 0 / 28px 7px, linear-gradient(90deg, var(--tile) 50%, var(--ox) 50%) 0 7px / 28px 7px; background-repeat: repeat-x; border-block: 3px solid var(--glaze-dk); }
+.g-close .k-tiles { height: 46px; background-color: var(--glaze); background-image: linear-gradient(90deg, rgba(0,0,0,.28) 2px, transparent 2px), linear-gradient(180deg, rgba(0,0,0,.28) 2px, transparent 2px), linear-gradient(170deg, rgba(255,255,255,.22), rgba(255,255,255,0) 40%); background-size: 64px 23px, 64px 23px, 64px 23px; }
+.g-close .k-tall { height: auto; min-height: 180px; padding-block: 44px; }
+.g-close .k-plate { display: inline-block; font-family: var(--g-close); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; color: #2b210b; background: linear-gradient(180deg, #e4c879, var(--brass) 60%, #8a6c25); padding: 6px 16px 5px; border-radius: 5px; box-shadow: inset 0 0 0 2px rgba(255,255,255,.35), 0 1px 0 rgba(0,0,0,.25); }
+.g-close .k-hero { margin-top: clamp(64px, 9vw, 120px); max-width: 860px; }
+.g-close .k-hero h1 { font-family: var(--g-close); font-weight: 700; font-size: clamp(44px, 6.4vw, 86px); line-height: 0.98; letter-spacing: -0.01em; color: var(--glaze-dk); }
+.g-close .g-sub { margin-top: 20px; font-size: 21px; line-height: 1.4; color: var(--grey); max-width: 42ch; }
+.g-close .k-chapters { margin-top: clamp(80px, 10vw, 120px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 64px; }
+.g-close .k-chapters h2 { font-size: 16px; }
+.g-close .k-chapters ol { margin-top: 14px; }
+.g-close .k-chapters li { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--rule); }
+.g-close .k-chapters li a { font-size: 19px; line-height: 1.3; font-weight: 500; }
+.g-close .k-chapters li a:hover { color: var(--ox); }
+.g-close .k-chapters li span { font-size: 14px; color: var(--grey); white-space: nowrap; }
+.g-close .g-foot { margin-top: 140px; }
+.g-close .g-foot-in { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.g-close .k-fl a { margin-left: 18px; color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+/* entry */
+.g-close .g-entry { max-width: 680px; margin: clamp(56px, 8vw, 100px) auto 0; }
+.g-close .g-head { padding-bottom: 36px; margin-bottom: 44px; border-bottom: 3px solid var(--glaze); }
+.g-close .g-kick { font-family: var(--g-close); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; color: var(--ox); font-size: 15px; }
+.g-close .g-head h1 { margin-top: 10px; font-family: var(--g-close); font-weight: 700; font-size: clamp(46px, 6.6vw, 76px); line-height: 0.98; color: var(--glaze-dk); text-wrap: balance; }
+.g-close .g-meta { margin-top: 16px; font-size: 14px; color: var(--grey); }
+.g-close .x-prose { color: #2b312e; }
+.g-close .x-prose h2 { margin-top: 2em; font-family: var(--g-close); font-weight: 700; font-size: 34px; line-height: 1.05; color: var(--glaze-dk); }
+.g-close .x-prose h3 { margin-top: 1.6em; font-size: 19px; font-weight: 700; }
+.g-close .x-prose strong { font-weight: 700; color: var(--ink); }
+.g-close .x-prose a { text-decoration: underline; text-decoration-color: var(--ox); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.g-close .x-prose hr { border: 0; height: 14px; margin-block: 2.6em; background: linear-gradient(90deg, var(--ox) 50%, var(--tile) 50%) 0 0 / 28px 7px, linear-gradient(90deg, var(--tile) 50%, var(--ox) 50%) 0 7px / 28px 7px; background-repeat: repeat-x; }
+.g-close .x-prose blockquote { border-left: 4px solid var(--glaze); padding-left: 20px; }
+.g-close .x-label { font-family: var(--g-close); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; font-size: 14px; color: var(--ox); }
+.g-close .x-prose h2.x-label { margin-top: 0; font-size: 14px; color: var(--tile); }
+.g-close .x-key { margin-block: 1.8em; background: var(--glaze); color: #fff; padding: 28px 32px; border-radius: 4px; box-shadow: inset 0 0 0 3px var(--glaze-dk); }
+.g-close .x-key .x-label { color: var(--tile); }
+.g-close .x-key .x-body, .g-close .x-key .x-body p, .g-close .x-key strong { font-size: 25px; line-height: 1.22; font-weight: 700; color: #fff; }
+.g-close .x-callout { border: 2px solid var(--ox); padding: 18px 22px; font-size: 17px; border-radius: 4px; }
+.g-close .x-callout p { font-size: 17px; } .g-close .x-callout p.x-label { font-size: 14px; }
+.g-close .x-pull blockquote { border: 0; padding: 0; font-family: var(--g-close); font-weight: 700; font-size: 38px; line-height: 1.02; color: var(--ox); }
+.g-close .x-tldr { margin-top: 3em; padding: 28px 32px; background: var(--glaze-dk); border-radius: 4px; }
+.g-close .x-tldr .x-body, .g-close .x-tldr p, .g-close .x-tldr strong, .g-close .x-tldr li { color: #fff; font-size: 19px; }
+.g-close .x-scn .x-label { color: var(--grey); }
+.g-close .x-bubble { background: #eef2ef; padding: 12px 16px; border-radius: 14px 14px 14px 4px; }
+.g-close .x-scn[data-me] .x-bubble { background: var(--glaze); color: #fff; border-radius: 14px 14px 4px 14px; }
+.g-close .x-scn[data-me] .x-bubble strong { color: #fff; }
+.g-close .x-fig figcaption { font-size: 14px; color: var(--grey); }
+.g-close .g-pn { max-width: 680px; margin: 80px auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.g-close .g-pn a { display: grid; gap: 4px; border-top: 3px solid var(--glaze); padding-top: 14px; font-size: 19px; font-weight: 650; line-height: 1.25; }
+.g-close .g-pn a span { font-family: var(--g-close); text-transform: uppercase; letter-spacing: 0.1em; color: var(--ox); font-size: 13px; font-weight: 700; }
+.g-close .g-pn a:last-child { text-align: right; }
+@media (max-width: 760px) { .g-close .k-chapters, .g-close .g-pn { grid-template-columns: 1fr; } .g-close .g-top nav { gap: 14px; } }
