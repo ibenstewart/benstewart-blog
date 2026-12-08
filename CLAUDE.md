@@ -9,8 +9,8 @@ Personal blog for Ben Stewart - engineer turned leader at Skyscanner. Writing ab
 - **Framework:** Next.js 15 with App Router
 - **Styling:** Tailwind CSS v4
 - **Content:** MDX files in `app/posts/[slug]/page.mdx`
-- **Fonts:** Schibsted Grotesk (everything you read), IBM Plex Mono (labels, entry numbers, badges, code), both via next/font Google Fonts
-- **Design system:** Field manual, spec in `docs/design/field-manual/DESIGN.md` (Glasgow Civic is superseded)
+- **Fonts:** Libre Franklin (everything you read) and Antonio 700 (headlines and labels, upper case), both via next/font Google Fonts. Code uses the system mono
+- **Design system:** The cone, spec in `docs/design/cone/DESIGN.md` (Field manual and Glasgow Civic are superseded)
 - **Deployment:** Vercel (auto-deploys from GitHub)
 - **Repo:** https://github.com/ibenstewart/benstewart-blog
 
@@ -66,13 +66,13 @@ Content goes here...
 <PostNav slug="[slug]" related={["other-slug", "another-slug"]} />
 ```
 
-**Note:** Every post ends with `<PostNav slug="[slug]" />`. It renders the end of the entry automatically and keeps it short: Mark as read (with a one-line link to the toolkit if the entry has a tool), one next step (the next entry on the reading order the reader came from, otherwise the next entry in its chapter), newer and older by date, and a two-line author note. The `related` prop is optional; pass 2-3 slugs of hand-picked related posts and they show beside the next step as plain "Also worth a read" links.
+**Note:** Every post ends with `<PostNav slug="[slug]" />`. It renders the end of the entry: the `related` entries as "Also worth a read" links (optional; pass 2-3 slugs), newer and older by date, and a two-line author note.
 
 **Note:** `themes` is one to five of `people` (Leading people), `words` (Saying it well), `breaks` (When it breaks), `ai` (Working with AI) and `self` (Looking after yourself). The **first** theme is the post's chapter and decides its entry number. `quote` is a line lifted from the post itself, in Ben's own words: copy it from the body, trimming a sentence short at most. Never paraphrase, never write a new line for it, and never use someone else's quote (the post may quote Eisenhower; the `quote` field may not).
 
 **Note:** A post's `openGraph` replaces the root layout's rather than merging with it, so each post carries `type: "article"`, `siteName` and `publishedTime` (the same date as `date`) itself; the validator checks for them. Top-level pages use `pageMetadata()` from `lib/site.ts` for the same reason.
 
-**Note:** The share image is the post's Field manual card, `/images/posts/[slug]-og.png`, made by `npm run og-cards -- [slug]`. Use the relative path in `openGraph.images` and the **absolute** URL in the `<PostSchema>` `image` prop (JSON-LD requires it).
+**Note:** The share image is the post's cone card, `/images/posts/[slug]-og.png`, made by `npm run og-cards -- [slug]`. Use the relative path in `openGraph.images` and the **absolute** URL in the `<PostSchema>` `image` prop (JSON-LD requires it).
 
 **Important:** The `title`, `description`, and `date` in `<PostSchema>` must match the values in the `metadata` export. The validation script checks for drift between them.
 
@@ -87,11 +87,11 @@ Available components in `mdx-components.tsx`:
 | `<Stats>` | `<Stats items={[{ value: "24", label: "sessions" }]} />` | Row of big accent numerals with labels under a 2px ink rule; 4 across, 2 on mobile |
 | `<PullQuote>` | `<PullQuote author="Name">Quote</PullQuote>` | Big bold ink line over a 2px ink rule, with a mono attribution |
 | `<Scenario>` | `<Scenario speaker="Name">Dialog</Scenario>` | Chat bubbles; `speaker="Me"` sits on the right in blue, everyone else on the left in white |
-| `<TLDR>` | `<TLDR>Summary</TLDR>` | Ink panel labelled "In short" (an h2, so it shows in the contents rail's heading order) |
+| `<TLDR>` | `<TLDR>Summary</TLDR>` | Ink panel labelled "In short" (an h2) |
 | `<Timeline>` | Wrapper for Event components | Career/timeline container |
 | `<Event>` | `<Event year="2024" title="Role">Description</Event>` | Timeline entry |
-| `<PostNav>` | `<PostNav slug="[slug]" related={["slug-a"]} />` | The end of every entry: Mark as read, one next step, Also worth a read links, newer/older and the author note |
-| `<PostHeader>` | `<PostHeader title="Post Title" slug="[slug]" />` | Opens the entry, full width: chapter breadcrumb, entry number badge, title, the `subtitle` under the highlighter, a mono meta line (minutes, filed date, words, Mark as read) and "Use this when" chips for the situations it's on. Everything but the title is resolved from `lib/posts.ts` and `lib/manual.ts` by slug. Also numbers the entry's sections and renders the contents rail. Replaces the old `# Title` H1 |
+| `<PostNav>` | `<PostNav slug="[slug]" related={["slug-a"]} />` | The end of every entry: Also worth a read, newer/older and the author note |
+| `<PostHeader>` | `<PostHeader title="Post Title" slug="[slug]" />` | Opens the entry: chapter link, title, the `subtitle` as a standfirst, filed date and minutes. Everything but the title is resolved from `lib/posts.ts` by slug. Replaces the old `# Title` H1 |
 | `<Figure>` | `<Figure src="/images/posts/[slug]-0.png" alt="..." caption="..." credit="..." width="420px" />` | Image with optional caption and credit; `width` overrides the default max-width (capped at the column). Add `screenshot` for a framed screenshot in the wide column. Add `hero` for a full-width arched hero image (up to 960px, natural ratio, no visible caption, hidden if the image fails to load) |
 | `<Lede>` | `<Lede>Opening paragraph...</Lede>` | Sets the opening paragraph larger, in ink, weight 500 |
 
@@ -110,7 +110,7 @@ Available components in `mdx-components.tsx`:
 1. Create folder: `app/posts/[slug]/`
 2. Create `page.mdx` with metadata export (including `themes`, `quote`, canonical, openGraph, images), a `<PostHeader title="..." slug="[slug]" />` opening the body, a `<PostSchema>` component, and `<PostNav slug="[slug]" />` at the end
 3. Make the share card with `npm run og-cards -- [slug]` (needs Playwright's Chromium once: `npx playwright install chromium`). It renders `docs/og-card/template.html` with the entry number, chapter, title and `quote` into `public/images/posts/[slug]-og.png`. Open it to check; a long title shrinks to fit. Point `openGraph.images` and the `<PostSchema>` `image` prop at it
-4. It joins its chapter on the homepage, `/posts` and the footer count automatically. To put it on a reading order or make it a tool, edit `SITUATIONS` or `TOOLS` in `lib/manual-data.mjs`
+4. It joins its chapter on the homepage and `/posts` automatically (the newest entry is also the Latest box on the homepage)
 5. Run `npm run validate-posts` to confirm all required SEO fields, themes and quote are present, then `npm test` (the entry-number snapshot will show the new number; update it with `npx vitest run -u` if that's the only change)
 6. Commit and push - Vercel auto-deploys
 
@@ -119,20 +119,21 @@ Available components in `mdx-components.tsx`:
 ## Key Files
 - `app/layout.tsx` - Main layout, font, metadata
 - `app/viewport.ts` - Viewport config (safe area support for iPhone)
-- `app/page.tsx` - Homepage: situations, toolkit and chapters (server page with client islands in `app/components/home/`)
-- `app/bio/page.tsx` - Bio (Appendix A): author card with the voxel head, the climb, chapters, short bio. The head is built by `scripts/voxel-head/build-head.py` into `app/bio/voxel-data.ts`
+- `app/page.tsx` - Homepage: the name with the cone as its A, the newest entry, every entry by chapter, and Notes once there are any. No client script
+- `app/bio/page.tsx` - About: photo, facts, Hello, Why the cone (`/bio#cone`, linked from the homepage), the route so far, short bio
 - `app/posts/page.tsx` - All entries by date (generated from the filesystem)
 - `lib/posts.ts` - Shared post index (powers the listing, RSS feed, PostHeader, and PostNav)
-- `lib/manual-data.mjs` - The manual's copy: themes (chapters), situations (reading orders) and tools. Plain ESM so the validator can read it
-- `lib/manual.ts` - Chapters, entry numbers, next in chapter, reading-order position, typed on top of `manual-data.mjs`
-- `app/components/manual/` - The manual's shared parts: PageHead, EntryCard, NextStep, Contents rail, ReadToggle and read state, ToolArt, EntriesList, OrganiserKit (the one short bio)
+- `lib/manual-data.mjs` - Themes (chapters). Also situations (reading orders) and tools, which are no longer shown on the site but are kept and validated in case they come back. Plain ESM so the validator can read it
+- `lib/manual.ts` - Chapters and entry numbers (numbers are no longer shown; the snapshot still guards them), typed on top of `manual-data.mjs`
+- `app/components/cone/Cone.tsx` - The two cone drawings: `Cone` and `ConeA` (the cone as a capital A)
+- `app/notes/` and `lib/notes.ts` - Notes, Ben's own posts from his X archive. `npm run import-x -- path/to/tweets.js` writes `data/notes.json` (script: `scripts/import-x-archive.mjs`). Nothing is fetched from X, nothing is written by hand; until there's a note, Notes is out of the nav, sitemap and search
 - `lib/mdx-parsing.mjs` - Shared escape-aware MDX parsing helpers (metadata block extraction, JSX prop extraction, fence stripping) used by both `lib/posts.ts` and `scripts/validate-posts.mjs`
 - `app/speaking/page.tsx` - Speaking (Appendix B): talks, booking card, videos, podcasts, articles
 - `mdx-components.tsx` - Custom MDX components
-- `app/components/chrome/` - TopBar (with the client `TopNav` and its "you are here" link), SiteFooter and the mesas SceneFooter (the illustration is by @uixhassan and the footer credits him; keep the credit if the picture stays)
+- `app/components/chrome/` - TopBar (with the client `TopNav` and its current-section underline) and SiteFooter
 - `scripts/write/` - The writing desk (`npm run write`): `server.mjs` (the desk's API plus a pass-through to `next dev`), `ui/` (the page), `fields.mjs` (reads and rewrites the head of a post), `house-style.mjs` (the tone guide as checks), `locate.mjs` (page to source and back), `diff.mjs`
 - `docs/og-card/template.html` and `scripts/og-cards.mts` - Share card template and renderer
-- `app/globals.css` - Tokens, the `.page-grid` breakout grid, `.col-bleed`, `.label`, `.hl`, custom breakpoint variants and component CSS
+- `app/globals.css` - Tokens, the `.page-grid` grid, `.wrap`, `.display`, `.label`, `.text-link`, `.btn`, custom breakpoint variants and all component CSS
 - `app/sitemap.ts` - Auto-generated sitemap
 - `docs/solutions/` - Documented solutions to past problems (bugs, workflow gotchas, best practices), organised by category with YAML frontmatter (`module`, `tags`, `problem_type`) - relevant when implementing or debugging in a documented area
 
@@ -146,24 +147,24 @@ Hard-won knowledge from working in this repo. Read before touching posts or meta
 - **Screenshots in a post:** `<Figure screenshot ...>` puts the image in the wide column (about 960px) with a 2px ink frame. Save them as JPEG at 1600px wide.
 - **Hiding a post: `draft: true`.** Add `draft: true` and `robots: { index: false, follow: false }` to a post's metadata export to merge it without publishing it. The page still builds and loads at its URL (handy for checking it on production), but `lib/posts.ts`, both sitemaps and the RSS feed skip it, so it's off `/posts`, the homepage and prev/next. To publish, delete both lines and set the real `date`.
 - **`npm run validate-posts` is the safety net.** It checks one to five known `themes` and a `quote` on every post, that every situation and tool points at a real, published post, SEO fields, PostSchema/metadata drift, OG images existing on disk, and that every post ends with a `<PostNav>` whose slug matches its directory and whose `related` slugs point at real posts. It also enforces that every post has **exactly one** of a `<PostHeader>` or a legacy `# ` H1 (both, or neither, fails the check), that a `<PostHeader>` has a non-empty `title` prop and a `slug` prop matching its directory, and that a `<PostSchema>` slug matches too. Fenced code blocks are stripped before the H1 check, so a `# ` inside a code sample isn't mistaken for a real heading. Run it after any post change.
-- **The copy review page is `/copy-review`.** It lists every theme, situation, tool and pull quote with the entry it points at, for signing off copy. It's noindex and not linked or in the sitemap; keep it that way.
+- **The copy review page is `/copy-review`.** It lists every chapter and pull quote with the entry it belongs to, for signing off copy. It's noindex and not linked or in the sitemap; keep it that way.
 - **Browser tests run against a production build.** `npm run test:e2e` starts `next start` on port 3200 (or set `BASE_URL` to test a preview). Locally, `npx playwright install chromium` once. In dev, a post with an embedded tweet can crash the client if the tweet can't be fetched; that's a Next dev overlay bug, not the site, so check those pages on a build.
 - **Tests follow a temp-dir pattern.** `lib/posts.test.ts` and `app/sitemap.test.ts` write throwaway posts into a `mkdtemp` directory rather than mocking `fs`. Follow that pattern for anything else that reads the posts directory.
 
 ## Style Notes
 - **Light theme only.** No dark mode, no `prefers-color-scheme` rules, no theme toggle (reversed July's dark-mode support on 2 Oct 2026).
 - **Plain numbers, never §.** Entries are `4.8`, sections `4.8.2`, page sections `A.1`.
-- **One name for a post: an entry.** Everything a reader sees on the site calls a post an "entry" ("Every entry, by date", "entries filed", "In this entry"), the whole site "the manual" and a theme a "chapter". "Field reports" is how the writing is described to people who aren't on the site yet (meta descriptions, the short bio, JSON-LD), never a count or a label in the UI. Don't write "posts", "articles" or "blog" in site copy. Code, URLs (`/posts`) and these docs still say post.
-- **Layout:** `<main>` is a breakout grid (`.page-grid`). Post blocks sit in a 640px `content` column by default; components opt out with `.col-wide` (about 960px), `.col-full` (the 1312px container) or `.col-bleed` (edge to edge, for ruled sections; put the content in a `max-w-[1180px]` box with `px-[var(--gutter)]`). A page that starts or ends with a `.col-bleed` drops the grid's top or bottom padding. Grid children use `margin-top` only; the one exception is `.post-head` and `.hero-fig`, which carry a bottom margin so the first block after them can drop its own.
-- **Type:** prose body is 19px Schibsted Grotesk in `muted` grey; headings and `strong` are `ink`. Weights are 400, 500 or 700 only, never arbitrary `font-[...]` weights. There is no serif.
+- **One name for a post: an entry.** Everything a reader sees on the site calls a post an "entry" ("Every entry, by date", "entries filed", "In this entry") and a theme a "chapter". "Field reports" is how the writing is described to people who aren't on the site yet (meta descriptions, the short bio, JSON-LD), never a count or a label in the UI. Don't write "posts", "articles" or "blog" in site copy. Code, URLs (`/posts`) and these docs still say post.
+- **Layout:** `<main>` is a grid (`.page-grid`). Entry blocks sit in a 680px `content` column; `.col-wide` is about 960px. Full pages render one `.col-full` child with a `.wrap` (1160px plus gutters) inside.
+- **Type:** prose body is 19px Libre Franklin in `body`; headlines, section titles and labels are Antonio 700 in upper case (`.display`, `.label`); write them in sentence case so screen readers read words.
 - **Labels:** small mono labels use the `.label` class (mono, 13px, tracked, uppercase by CSS). Write the text in sentence case so screen readers read words, not letters.
-- **Highlighter:** `.hl` puts the yellow band behind a line. One per page, usually the standfirst.
+- **One ornament:** the cone and its stripes. No cards, pills, badges, shadows or rounded corners.
 - **Breakpoints:** use the inclusive custom variants `tab` (1080px), `cards` (960px), `mob` (760px) and `tight` (380px). Do not use `sm`/`md`/`lg` or `max-[...]`.
 - **CSS layering:** custom CSS that targets elements which also carry utilities goes in `@layer components` or `@layer base`; unlayered CSS beats every Tailwind utility in v4.
-- **Motion:** arrows nudge, cards lift, chapter bars grow, toolkit cards flip, tool drawings move on hover or focus only, and a post's hero rises through its arch once. The reading column never moves. The full list and the reduced-motion behaviour are in DESIGN.md 6. Any new animation needs a `prefers-reduced-motion` variant and must never hide content while waiting for script. Give any new arrow inside a link the `nudge` class (plus `nudge-back` when it points left).
-- **Links:** `textLinkClass` in `app/components/TextLink.tsx`: ink text, 2px accent underline at 0.22em offset, highlighter background on hover.
-- **Dark grounds:** put `surface-dark` on anything with an ink or blue background so its focus ring turns yellow.
-- **Colour tokens:** `paper`, `card`, `raise`, `ink`, `muted`, `faint`, `hair`, `accent`, `accent-deep`, `hi` (highlighter yellow), `blond`, `blond-line`, `red`. Never put `faint` text on `blond`. The five theme colours in `lib/manual-data.mjs` are for bars and dots only, never text.
+- **Motion:** colour changes on hover and arrows nudge 4px (`nudge`, plus `nudge-back` when it points left). Nothing else moves. Any new animation needs a `prefers-reduced-motion` variant.
+- **Links:** `.text-link` (`textLinkClass` in `app/components/TextLink.tsx`): ink text, 3px cone underline, `cone-deep` on hover.
+- **Colour tokens:** `paper`, `raise`, `ink`, `body`, `grey`, `rule`, `cone`, `cone-deep`, `pale`. `cone` is a fill only (3:1 on white); orange text is always `cone-deep`. Text on a `cone` fill is `ink`.
+- **Security headers and CSP** live in `next.config.ts`. A new embed, image host or script must be added to the CSP or production will block it.
 - **Code blocks:** fences with a language are syntax-highlighted; unlabelled fences render as plain ink. Every block gets a Copy button.
 - Safe-area padding for the iPhone notch lives on the top bar, footer and `--gutter`.
 

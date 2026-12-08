@@ -57,13 +57,13 @@ describe('mdx-components <a>', () => {
     expect(a).toHaveTextContent('About Ben');
   });
 
-  it('applies the underline class to every link variant', () => {
+  it('applies the prose link class to every link variant', () => {
     const internal = renderLink({ href: '/posts' });
     const anchor = renderLink({ href: '#top' });
     const external = renderLink({ href: 'https://example.com' });
 
     for (const a of [internal, anchor, external]) {
-      expect(a.className).toMatch(/underline/);
+      expect(a).toHaveClass('text-link');
     }
   });
 });

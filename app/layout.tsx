@@ -1,6 +1,6 @@
 import './globals.css';
 import type { Metadata } from 'next';
-import { IBM_Plex_Mono, Schibsted_Grotesk } from 'next/font/google';
+import { Antonio, Libre_Franklin } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
 import { PersonJsonLd, WebsiteJsonLd } from './components/JsonLd';
 import { SiteFooter } from './components/chrome/SiteFooter';
@@ -9,19 +9,19 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '@/lib/site';
 
 export { viewport } from './viewport';
 
-const schibsted = Schibsted_Grotesk({
+// Two variable fonts and nothing else: Libre Franklin for everything you
+// read, Antonio for headlines and labels. Code uses the system mono.
+const franklin = Libre_Franklin({
   subsets: ['latin'],
   weight: 'variable',
   style: ['normal', 'italic'],
-  variable: '--font-schibsted'
+  variable: '--font-franklin',
 });
 
-// The manual's labels, entry numbers and badges are mono, so it's above the
-// fold on every page: preloaded, in the three weights the site uses.
-const plexMono = IBM_Plex_Mono({
+const antonio = Antonio({
   subsets: ['latin'],
-  weight: ['400', '500', '700'],
-  variable: '--font-plex-mono'
+  weight: '700',
+  variable: '--font-antonio',
 });
 
 export const metadata: Metadata = {
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   },
   title: {
     default: SITE_TITLE,
-    template: '%s | Ben Stewart'
+    template: '%s | Ben Stewart',
   },
   description: SITE_DESCRIPTION,
   openGraph: {
@@ -42,11 +42,7 @@ export const metadata: Metadata = {
     siteName: 'Ben Stewart',
     url: '/',
     description: SITE_DESCRIPTION,
-    images: [{
-      url: '/images/og-default.png',
-      width: 1200,
-      height: 630,
-    }],
+    images: [{ url: '/images/og-default.png', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
@@ -54,30 +50,26 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
-  children
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-GB" className={`${schibsted.variable} ${plexMono.variable}`}>
-      <body className="antialiased font-sans">
+    <html lang="en-GB" className={`${franklin.variable} ${antonio.variable}`}>
+      <body>
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-[var(--gutter)] focus:z-50 focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:font-medium focus:text-white focus:no-underline"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-[var(--gutter)] focus:z-50 focus:bg-ink focus:px-5 focus:py-3 focus:font-bold focus:text-white"
         >
           Skip to content
         </a>
         <WebsiteJsonLd />
         <PersonJsonLd />
-        <div className="flex min-h-screen flex-col bg-paper text-ink">
+        <div className="flex min-h-screen flex-col">
           <TopBar />
           <main id="main" className="page-grid flex-1 content-start">
             {children}
           </main>
           <SiteFooter />
-          <Analytics />
         </div>
+        <Analytics />
       </body>
     </html>
   );
