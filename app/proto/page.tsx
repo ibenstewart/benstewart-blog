@@ -6,6 +6,7 @@ const DIRS = [
   { id: 'colour', letter: 'C', name: 'Colour field', line: 'Each chapter owns a saturated colour. The colour is the navigation.' },
   { id: 'night', letter: 'D', name: 'Night desk', line: 'Dark, one electric lime, the latest entry up top and a filterable index. Breaks the light-only rule on purpose.' },
   { id: 'letter', letter: 'E', name: 'Latest first', line: 'The home page is the newest entry, like a letter. Keeps the mesas footer.' },
+  { id: 'ink', letter: 'F', name: 'Folio in colour', line: 'Folio with a deep colour per chapter (chapter pages, drop caps, links) and a Notes section for posts from X.' },
 ];
 
 /** Index of the five design prototypes (noindex, not linked from the site). */

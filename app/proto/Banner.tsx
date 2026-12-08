@@ -6,6 +6,7 @@ const DIRS = [
   ['colour', 'C'],
   ['night', 'D'],
   ['letter', 'E'],
+  ['ink', 'F'],
 ] as const;
 
 /** A small pill on every prototype page for hopping between directions. */

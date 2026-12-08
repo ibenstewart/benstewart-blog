@@ -1,0 +1,112 @@
+/* F: Folio in colour. Folio, with a deep colour per chapter and a Notes section. */
+html:has(.d-ink) { background: #fff; }
+.d-ink {
+  --ink: #1b1b1a; --grey: #6b6a66; --rule: #e4e2dc; --green: #0f6e4c; --c: #0f6e4c;
+  background: #fff; color: var(--ink);
+  font-family: var(--f-news), Georgia, serif; font-size: 21px; line-height: 1.55;
+  font-optical-sizing: auto;
+}
+.d-ink ::selection { background: #cfe9dd; }
+.d-ink .fo-sc { font-variant-caps: all-small-caps; letter-spacing: 0.08em; font-size: 18px; color: var(--grey); }
+.d-ink .fo-sc a:hover { color: var(--c); }
+.d-ink .fo-top { display: flex; justify-content: space-between; align-items: baseline; max-width: 1180px; margin-inline: auto; padding: 26px clamp(20px, 5vw, 56px) 0; }
+.d-ink .fo-name { font-size: 22px; font-weight: 600; }
+.d-ink .fo-top nav { display: flex; gap: 26px; font-variant-caps: all-small-caps; letter-spacing: 0.08em; color: var(--grey); }
+.d-ink .fo-top nav a:hover { color: var(--c); }
+.d-ink .fo-wrap { max-width: 1180px; margin-inline: auto; padding-inline: clamp(20px, 5vw, 56px); }
+
+.d-ink .fo-title { max-width: 760px; margin: clamp(80px, 12vw, 160px) auto 0; text-align: center; }
+.d-ink .fo-title h1 { font-size: clamp(44px, 6.4vw, 84px); line-height: 1; font-weight: 500; letter-spacing: -0.02em; text-wrap: balance; }
+.d-ink .fo-title p { margin-top: 28px; font-size: 22px; color: var(--grey); text-wrap: balance; }
+.d-ink .fo-latest a, .d-ink .fo-all a, .d-ink .fo-end a { color: var(--c); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+
+.d-ink .fo-contents { max-width: 680px; margin: clamp(90px, 12vw, 150px) auto 0; }
+.d-ink .fo-contents > h2 { text-align: center; font-size: 20px; color: var(--c); }
+.d-ink .fo-chap { margin-top: 44px; }
+.d-ink .fo-chap h3 { font-size: 28px; font-weight: 500; font-style: italic; }
+.d-ink .fo-chap h3 a:hover { color: var(--c); }
+.d-ink .fo-chap ol { margin-top: 10px; }
+.d-ink .fo-chap li a { display: flex; align-items: baseline; gap: 10px; padding: 4px 0; }
+.d-ink .fo-t { transition: color .15s; }
+.d-ink .fo-chap li a:hover .fo-t { color: var(--c); }
+.d-ink .fo-dots { flex: 1; border-bottom: 1.5px dotted #c5c2ba; transform: translateY(-5px); }
+.d-ink .fo-m { font-size: 17px; color: var(--grey); font-variant-numeric: oldstyle-nums; }
+.d-ink .fo-all { margin-top: 48px; text-align: center; color: var(--grey); font-size: 19px; }
+
+.d-ink .fo-chlist { max-width: 680px; margin: 80px auto 0; }
+.d-ink .fo-chlist li a { display: block; padding: 26px 0; border-top: 1px solid var(--rule); }
+.d-ink .fo-chlist h2 { font-size: 30px; font-weight: 500; line-height: 1.15; }
+.d-ink .fo-chlist li a:hover h2 { color: var(--c); }
+.d-ink .fo-chlist p { color: var(--grey); margin-top: 6px; }
+
+/* Entry: a text column with margin notes to its right on wide screens */
+.d-ink .fo-entry { max-width: 660px; margin: clamp(70px, 10vw, 130px) auto 0; position: relative; }
+@media (min-width: 1180px) { .d-ink .fo-entry { transform: translateX(-130px); } }
+.d-ink .fo-entry > header { text-align: left; margin-bottom: 56px; }
+.d-ink .fo-entry h1 { margin-top: 12px; font-size: clamp(42px, 5.8vw, 68px); line-height: 1.02; font-weight: 500; letter-spacing: -0.02em; text-wrap: balance; }
+.d-ink .fo-sub { margin-top: 16px; font-size: 25px; line-height: 1.3; font-style: italic; color: var(--grey); }
+.d-ink .fo-when { margin-top: 22px; }
+
+.d-ink .x-prose { color: #2a2927; }
+.d-ink .x-prose > p:first-of-type::first-letter { float: left; font-size: 3.6em; line-height: 0.82; padding: 0.06em 0.08em 0 0; color: var(--c); font-weight: 500; }
+.d-ink .x-prose h2 { margin-top: 2em; font-size: 30px; font-weight: 600; line-height: 1.15; color: var(--ink); }
+.d-ink .x-prose h3 { margin-top: 1.6em; font-size: 22px; font-weight: 600; font-style: italic; }
+.d-ink .x-prose strong { font-weight: 650; color: var(--ink); }
+.d-ink .x-prose a { color: var(--c); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.d-ink .x-prose blockquote { padding-left: 24px; border-left: 1px solid var(--c); font-style: italic; }
+.d-ink .x-prose hr { border: 0; text-align: center; margin-block: 2em; }
+.d-ink .x-prose hr::after { content: '⁂'; color: var(--grey); }
+.d-ink .x-label { font-variant-caps: all-small-caps; letter-spacing: 0.08em; font-size: 17px; color: var(--c); }
+
+/* Margin notes */
+.d-ink .x-callout { font-size: 17px; line-height: 1.45; color: var(--grey); border-top: 1px solid var(--c); padding-top: 8px; }
+@media (min-width: 1180px) {
+  .d-ink .x-prose > .x-callout { float: right; clear: right; width: 240px; margin: 0.3em -290px 1em 0; }
+}
+.d-ink .x-callout .x-body, .d-ink .x-callout p { font-size: 17px; }
+.d-ink .x-key { margin-block: 1.8em; text-align: center; padding: 18px 0; border-block: 1px solid var(--rule); }
+.d-ink .x-key .x-body, .d-ink .x-key .x-body p { font-size: 27px; line-height: 1.3; font-weight: 500; color: var(--ink); text-wrap: balance; }
+.d-ink .x-pull { margin-block: 1.8em; text-align: center; }
+.d-ink .x-pull blockquote { border: 0; padding: 0; font-size: 32px; line-height: 1.2; font-style: italic; color: var(--c); }
+.d-ink .x-pull figcaption { margin-top: 8px; color: var(--grey); }
+.d-ink .x-tldr { margin-top: 3em; padding: 26px 30px; background: #f3f7f4; border-radius: 2px; }
+.d-ink .x-tldr .x-body, .d-ink .x-tldr p { font-size: 20px; }
+.d-ink .x-lede, .d-ink .x-lede p { font-size: 25px; line-height: 1.45; color: var(--ink); }
+.d-ink .x-scn .x-label { color: var(--grey); }
+.d-ink .x-bubble { padding: 10px 16px; border: 1px solid var(--rule); border-radius: 14px; font-size: 19px; }
+.d-ink .x-scn[data-me] .x-bubble { background: var(--c); color: #fff; border-color: var(--c); }
+.d-ink .x-fig figcaption { font-size: 16px; color: var(--grey); font-style: italic; }
+.d-ink .fo-end { margin-top: 64px; text-align: center; color: var(--grey); }
+.d-ink .fo-orn { font-size: 24px; color: var(--c); margin-bottom: 18px; }
+.d-ink .fo-foot { max-width: 680px; margin: 140px auto 0; padding: 30px 20px 48px; text-align: center; font-size: 17px; color: var(--grey); border-top: 1px solid var(--rule); }
+.d-ink .fo-foot a:hover { color: var(--c); }
+.d-ink .x-prose h2.x-label { margin-top: 0; font-size: 18px; font-weight: 400; color: var(--c); }
+@media (max-width: 760px) {
+  .d-ink .fo-name { white-space: nowrap; }
+  .d-ink .fo-top nav { gap: 14px; font-size: 18px; }
+  .d-ink { font-size: 19px; }
+}
+/* F additions: chapter colours and short notes */
+html:has(.d-ink) { background: #fff; }
+.d-ink .x-prose h2.x-label { margin-top: 0; font-size: 18px; font-weight: 400; color: var(--c); }
+.d-ink .fo-chap h3 { color: var(--c); }
+.d-ink .fo-chap h3::before { content: ''; display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--c); margin-right: 12px; transform: translateY(-3px); }
+.d-ink .fo-chap li a:hover .fo-t { color: var(--c); }
+.d-ink .x-prose blockquote { border-left-color: var(--c); }
+.d-ink .x-tldr { background: color-mix(in srgb, var(--c) 7%, white); }
+.d-ink .x-scn[data-me] .x-bubble { background: var(--c); border-color: var(--c); }
+.d-ink .in-band { background: var(--c); color: #fff; text-align: center; padding: clamp(70px, 10vw, 130px) 20px clamp(60px, 8vw, 100px); margin-top: 26px; }
+.d-ink .in-band .fo-sc { color: rgba(255,255,255,0.85); }
+.d-ink .in-band h1 { margin-top: 10px; font-size: clamp(48px, 7vw, 92px); line-height: 1; font-weight: 500; letter-spacing: -0.02em; }
+.d-ink .in-standin { margin-top: 14px; font-size: 15px; color: #8a5a00; background: #fff6e0; display: inline-block; padding: 4px 10px; border-radius: 4px; }
+.d-ink .in-lately { max-width: 680px; margin: 110px auto 0; text-align: center; }
+.d-ink .in-lately > h2 { font-size: 20px; color: var(--c); }
+.d-ink .in-lately ol { margin-top: 18px; text-align: left; }
+.d-ink .in-lately li { padding: 18px 0; border-top: 1px solid var(--rule); font-size: 22px; line-height: 1.4; }
+.d-ink .in-notes { max-width: 680px; margin: 80px auto 0; }
+.d-ink .in-notes li { display: grid; grid-template-columns: 150px 1fr; gap: 24px; padding: 22px 0; border-top: 1px solid var(--rule); }
+.d-ink .in-date { font-size: 16px; padding-top: 4px; }
+.d-ink .in-text { font-size: 22px; line-height: 1.4; }
+.d-ink .in-from { margin-top: 6px; font-size: 16px; color: var(--grey); }
+.d-ink .in-from a { color: var(--c); text-decoration: underline; text-underline-offset: 0.18em; }
+@media (max-width: 760px) { .d-ink .in-notes li { grid-template-columns: 1fr; gap: 4px; } }
