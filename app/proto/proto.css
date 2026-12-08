@@ -1,0 +1,28 @@
+/* Prototypes hide the live site's chrome and grid, and bring their own. */
+body:has(.proto) .site-chrome { display: none !important; }
+body:has(.proto) main#main { display: block; padding: 0; }
+body:has(.proto) > div { background: transparent; }
+.proto { min-height: 100vh; }
+.proto a { text-decoration: none; color: inherit; }
+.proto img { max-width: 100%; height: auto; }
+.proto .x-prose > * + * { margin-top: 1.15em; }
+.proto .x-prose ul, .proto .x-prose ol { padding-left: 1.25em; }
+.proto .x-prose ul { list-style: disc; }
+.proto .x-prose ol { list-style: decimal; }
+.proto .x-prose li + li { margin-top: 0.35em; }
+.proto .x-scn { display: grid; justify-items: start; }
+.proto .x-scn[data-me] { justify-items: end; }
+.proto .x-bubble { max-width: 520px; }
+.proto .x-more summary { cursor: pointer; }
+.proto .x-fig { text-align: center; }
+.proto .x-fig img { margin-inline: auto; }
+.proto .x-fig figcaption { margin-top: 0.75em; }
+.proto .x-body > * + * { margin-top: 0.7em; }
+.proto .x-banner {
+  position: fixed; z-index: 50; right: 12px; bottom: 12px;
+  font: 500 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.02em;
+  background: #111; color: #fff; border-radius: 999px; padding: 9px 14px; display: flex; gap: 10px;
+}
+.proto .x-banner a { color: #fff; opacity: 0.75; }
+.proto .x-banner a:hover { opacity: 1; }
+@media print { .proto .x-banner { display: none; } }

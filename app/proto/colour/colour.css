@@ -1,0 +1,65 @@
+/* C: Colour field. Funnel Display and Funnel Sans; a saturated colour per chapter. */
+html:has(.d-colour) { background: #fff; }
+.d-colour { --ink: #111; --grey: #5f5f5f; background: #fff; color: var(--ink); font-family: var(--f-fs), system-ui, sans-serif; font-size: 19px; line-height: 1.6; }
+.d-colour .co-top, .d-colour .co-inner, .d-colour .co-intro, .d-colour .co-foot { max-width: 1200px; margin-inline: auto; padding-inline: clamp(20px, 5vw, 56px); }
+.d-colour .co-top { display: flex; justify-content: space-between; align-items: baseline; padding-top: 24px; padding-bottom: 24px; }
+.d-colour .co-name { font-family: var(--f-fd); font-weight: 700; font-size: 22px; letter-spacing: -0.02em; }
+.d-colour .co-top nav { display: flex; gap: 26px; font-size: 16px; font-weight: 500; }
+.d-colour .co-top nav a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.d-colour .co-intro { padding-top: clamp(56px, 8vw, 110px); padding-bottom: clamp(56px, 8vw, 110px); font-family: var(--f-fd); font-size: clamp(32px, 4.4vw, 58px); line-height: 1.06; font-weight: 600; letter-spacing: -0.03em; max-width: 1200px; }
+
+.d-colour .co-band { padding-block: clamp(48px, 7vw, 96px); }
+.d-colour .co-band .co-inner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; }
+.d-colour .co-band h2 { font-family: var(--f-fd); font-size: clamp(40px, 5.6vw, 80px); line-height: 0.95; font-weight: 700; letter-spacing: -0.04em; }
+.d-colour .co-band li a { display: block; padding: 10px 0; border-bottom: 1px solid currentColor; border-bottom-color: color-mix(in srgb, currentColor 30%, transparent); font-family: var(--f-fd); font-size: clamp(21px, 2.2vw, 28px); line-height: 1.2; font-weight: 500; letter-spacing: -0.015em; transition: padding .2s ease; }
+.d-colour .co-band li a:hover { padding-left: 10px; }
+@media (prefers-reduced-motion: reduce) { .d-colour .co-band li a { transition: none; } }
+
+.d-colour .co-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 36px; padding-bottom: 44px; font-size: 15px; color: var(--grey); }
+.d-colour .co-foot span a { margin-left: 18px; }
+.d-colour .co-foot a:hover { color: var(--ink); }
+
+/* Entry */
+.d-colour .co-head { background: var(--c); color: var(--cf); padding-block: clamp(56px, 8vw, 110px) clamp(48px, 6vw, 80px); }
+.d-colour .co-head .co-inner { max-width: 1040px; }
+.d-colour .co-kick { font-weight: 600; font-size: 16px; }
+.d-colour .co-kick a { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 2px; }
+.d-colour .co-head h1 { margin-top: 18px; font-family: var(--f-fd); font-size: clamp(46px, 7.4vw, 104px); line-height: 0.95; font-weight: 700; letter-spacing: -0.045em; text-wrap: balance; }
+.d-colour .co-sub { margin-top: 22px; font-size: clamp(21px, 2.2vw, 26px); line-height: 1.3; max-width: 34ch; opacity: 0.9; }
+.d-colour .co-meta { margin-top: 26px; font-size: 15px; font-weight: 500; opacity: 0.85; }
+.d-colour .co-entry { max-width: 680px; margin: clamp(48px, 6vw, 80px) auto 0; padding-inline: 20px; }
+.d-colour .x-prose { color: #2c2c2c; }
+.d-colour .x-prose h2 { margin-top: 2em; font-family: var(--f-fd); font-size: 32px; line-height: 1.1; font-weight: 700; letter-spacing: -0.025em; color: var(--ink); }
+.d-colour .x-prose h3 { margin-top: 1.6em; font-family: var(--f-fd); font-size: 22px; font-weight: 650; color: var(--ink); }
+.d-colour .x-prose strong { font-weight: 650; color: var(--ink); }
+.d-colour .x-prose a { text-decoration: underline; text-decoration-color: var(--c); text-decoration-thickness: 3px; text-underline-offset: 0.18em; }
+.d-colour .x-prose a:hover { background: var(--ct); }
+.d-colour .x-prose blockquote { padding-left: 20px; border-left: 4px solid var(--c); }
+.d-colour .x-prose hr { border: 0; height: 4px; width: 56px; background: var(--c); margin-block: 2.4em; }
+.d-colour .x-label { font-size: 14px; font-weight: 650; letter-spacing: 0.01em; }
+.d-colour .x-prose h2.x-label { margin-top: 0; font-family: var(--f-fs); font-size: 14px; letter-spacing: 0.01em; color: inherit; }
+.d-colour .x-key { margin-block: 1.8em; background: var(--c); color: var(--cf); padding: 28px 32px; border-radius: 4px; }
+.d-colour .x-key .x-body, .d-colour .x-key .x-body p, .d-colour .x-key strong { font-family: var(--f-fd); font-size: clamp(24px, 3vw, 30px); line-height: 1.15; font-weight: 650; letter-spacing: -0.02em; color: inherit; }
+.d-colour .x-callout { background: var(--ct); padding: 20px 24px; border-radius: 4px; font-size: 17px; }
+.d-colour .x-callout p { font-size: 17px; }
+.d-colour .x-pull blockquote { border: 0; padding: 0; font-family: var(--f-fd); font-size: clamp(30px, 4vw, 42px); line-height: 1.05; font-weight: 700; letter-spacing: -0.03em; color: var(--ink); }
+.d-colour .x-pull figcaption { margin-top: 10px; }
+.d-colour .x-tldr { margin-top: 3em; padding: 28px 32px; border: 3px solid var(--ink); border-radius: 4px; }
+.d-colour .x-tldr .x-body, .d-colour .x-tldr p { font-size: 20px; color: var(--ink); }
+.d-colour .x-lede, .d-colour .x-lede p { font-size: 24px; line-height: 1.45; color: var(--ink); }
+.d-colour .x-scn .x-label { color: var(--grey); }
+.d-colour .x-bubble { background: #f1f1f1; padding: 12px 16px; border-radius: 18px 18px 18px 4px; }
+.d-colour .x-scn[data-me] .x-bubble { background: var(--c); color: var(--cf); border-radius: 18px 18px 4px 18px; }
+.d-colour .x-fig figcaption { font-size: 15px; color: var(--grey); }
+.d-colour .co-more { margin-top: 96px; background: var(--ct); padding-block: 48px 56px; }
+.d-colour .co-more h2 { font-family: var(--f-fd); font-size: 18px; font-weight: 650; }
+.d-colour .co-more ul { margin-top: 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.d-colour .co-more a { display: block; font-family: var(--f-fd); font-size: 24px; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; border-top: 3px solid var(--c); padding-top: 12px; }
+.d-colour .co-more a:hover { text-decoration: underline; }
+.d-colour .co-more + .x-banner { }
+@media (max-width: 760px) {
+  .d-colour .co-band .co-inner { grid-template-columns: 1fr; gap: 20px; }
+  .d-colour .co-more ul { grid-template-columns: 1fr; }
+  .d-colour .co-top nav { gap: 16px; }
+}
+.d-colour .x-callout p.x-label { font-size: 14px; }
