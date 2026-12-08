@@ -20,7 +20,7 @@ function publishedSlugs() {
     .sort();
 }
 
-const PAGES = ['/', '/posts', '/bio', '/speaking', '/copy-review'];
+const PAGES = ['/', '/posts', '/bio', '/speaking', '/notes', '/copy-review'];
 const AXE_ENTRIES = [
   'sustainable',
   'waist',
@@ -102,9 +102,9 @@ test.describe('pages', () => {
     });
   }
 
-  test('a missing page is a 404 with the manual around it', async ({ page }) => {
+  test('a missing page is a 404 with the site around it', async ({ page }) => {
     await checkPage(page, '/no-such-entry', 404);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText("This page isn't in the manual.");
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Nothing here. Not even a cone.');
   });
 });
 
@@ -112,7 +112,7 @@ test.describe('entries', () => {
   for (const slug of publishedSlugs()) {
     test(`/posts/${slug} loads cleanly`, async ({ page }) => {
       await checkPage(page, `/posts/${slug}`);
-      await expect(page.locator('.post-head')).toBeVisible();
+      await expect(page.locator('.entry-head')).toBeVisible();
       await expect(page.locator('.entry-end')).toBeVisible();
     });
   }
@@ -129,48 +129,42 @@ test.describe('accessibility', () => {
 });
 
 test.describe('behaviour', () => {
-  test('picking a situation swaps the reading order and announces it', async ({ page }) => {
+  test('the name reads as Ben Stewart, cone and all', async ({ page }) => {
     await page.goto('/');
-    const fire = page.getByRole('button', { name: "Something's on fire" });
-    await fire.click();
-    await expect(fire).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('#reading-order h2')).toContainText("Something's on fire");
-    await expect(page.locator('#reading-order [aria-live="polite"]')).toContainText('Reading order for');
+    await expect(page.getByRole('heading', { level: 1, name: 'Ben Stewart' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Why the cone?' })).toHaveAttribute('href', '/bio#cone');
   });
 
-  test('a situation link preselects that reading order', async ({ page }) => {
-    await page.goto('/?situation=talk#situations');
-    await expect(page.locator('#reading-order h2')).toContainText('I talk too much in meetings');
-  });
-
-  test('ticking an entry survives a reload and shows on the date list', async ({ page }) => {
-    await page.goto('/#chapters');
-    const tick = page.getByRole('button', { name: /^Read: / }).first();
-    const name = (await tick.getAttribute('aria-label'))!.replace(/^Read: /, '');
-    await tick.click();
-    await expect(tick).toHaveAttribute('aria-pressed', 'true');
-    await page.reload();
-    await expect(page.getByRole('button', { name: `Read: ${name}` })).toHaveAttribute('aria-pressed', 'true');
-    await page.goto('/posts');
-    await expect(page.getByText("you've read 1")).toBeVisible();
-  });
-
-  test('pages still work when storage is blocked', async ({ page }) => {
-    await page.addInitScript(() => {
-      Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } });
-    });
-    const errors = watchErrors(page);
-    await page.goto('/');
-    await page.getByRole('button', { name: /^Read: / }).first().click();
+  test('the nav marks the section you are in', async ({ page }) => {
     await page.goto('/posts/sustainable');
-    await page.getByRole('button', { name: 'Mark as read' }).first().click();
-    expect(errors).toEqual([]);
+    await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Entries' })).toHaveAttribute('aria-current', 'page');
+  });
+
+  test('Notes stays out of the nav and search until the archive is in', async ({ page }) => {
+    const notes = JSON.parse(readFileSync(path.join(process.cwd(), 'data', 'notes.json'), 'utf-8'));
+    test.skip(notes.length > 0, 'archive imported');
+    await page.goto('/');
+    await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Notes' })).toHaveCount(0);
+    await page.goto('/notes');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+  });
+
+  test('every page sends the security headers', async ({ request }) => {
+    for (const p of ['/', '/posts/sustainable', '/feed.xml']) {
+      const res = await request.get(p);
+      const h = res.headers();
+      expect(h['strict-transport-security'], p).toContain('max-age=');
+      expect(h['x-content-type-options'], p).toBe('nosniff');
+      expect(h['referrer-policy'], p).toBe('strict-origin-when-cross-origin');
+      expect(h['content-security-policy'], p).toContain("frame-ancestors 'none'");
+      expect(h['permissions-policy'], p).toContain('camera=()');
+    }
   });
 
   test('nothing scrolls sideways at 320px', async ({ page, isMobile }) => {
     test.skip(isMobile, 'desktop project only');
     await page.setViewportSize({ width: 320, height: 640 });
-    for (const path of ['/', '/posts', '/bio', '/speaking', '/posts/what-level-does-this-task-deserve']) {
+    for (const path of ['/', '/posts', '/bio', '/speaking', '/notes', '/posts/what-level-does-this-task-deserve']) {
       await page.goto(path);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       expect(overflow, `${path} at 320px`).toBeLessThanOrEqual(0);

@@ -1,5 +1,9 @@
 import { getAllPosts } from '@/lib/posts';
 import { SITE_DESCRIPTION, SITE_URL } from '@/lib/site';
+import { getNotes } from '@/lib/notes';
+
+// Built once at deploy from the files in app/posts; nothing here changes per request.
+export const dynamic = 'force-static';
 
 export async function GET() {
   const posts = await getAllPosts();
@@ -8,15 +12,15 @@ export async function GET() {
 
 ## About This Site
 
-Ben Stewart's blog, laid out as a field manual for leading engineering teams through AI. ${SITE_DESCRIPTION}
+Ben Stewart's blog: field reports on leading engineering teams through AI. ${SITE_DESCRIPTION}
 
 ## Main Pages
 
-- [Home](${SITE_URL}/) - Reading orders by situation, six named tools and five chapters
+- [Home](${SITE_URL}/) - The newest entry and every entry by chapter
 - [Posts](${SITE_URL}/posts) - Every post by date, newest first
-- [Bio](${SITE_URL}/bio) - Career timeline and a short bio for organisers
+- [Bio](${SITE_URL}/bio) - About Ben, why the cone, career timeline and a short bio for organisers
 - [Speaking](${SITE_URL}/speaking) - Talks, podcasts, videos and articles
-
+${getNotes().length ? `- [Notes](${SITE_URL}/notes) - Shorter thoughts from X, newest first\n` : ''}
 ## Blog Posts
 
 ${posts.map((post) => `- [${post.title}](${SITE_URL}/posts/${post.slug})${post.date ? ` (${post.date})` : ''}${post.description ? ` - ${post.description}` : ''}`).join('\n')}

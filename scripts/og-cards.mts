@@ -5,7 +5,7 @@
  *   npm run og-cards                 every card
  *   npm run og-cards -- <slug> ...   just these posts
  *
- * Each card shows the entry number, the chapter, the display title and the
+ * Each card shows the chapter, the display title and the
  * post's pull line (`quote`, or the subtitle), all from lib/posts.ts and
  * lib/manual.ts, so a card always matches the entry page. Output goes to
  * public/images/posts/<slug>-og.png; a post's metadata should point
@@ -28,15 +28,13 @@ const only = process.argv.slice(2);
 const posts = await getAllPosts(undefined, { includeDrafts: true });
 const cards: { out: string; query: Record<string, string> }[] = [];
 for (const chapter of chapters(posts)) {
-  for (const { post, number } of chapter.entries) {
+  for (const { post } of chapter.entries) {
     if (only.length && !only.includes(post.slug)) continue;
     cards.push({
       out: `public/images/posts/${post.slug}-og.png`,
       query: {
         t: post.title,
-        n: number,
-        c: `Chapter ${chapter.number} · ${chapter.theme.name}`,
-        col: chapter.theme.colour,
+        c: chapter.theme.name,
         q: post.quote ?? post.subtitle ?? '',
       },
     });

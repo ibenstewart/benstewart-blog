@@ -8,11 +8,11 @@ type StatsProps = {
  */
 export function Stats({ items }: StatsProps) {
   return (
-    <dl className="stats grid grid-cols-4 gap-6 border-t-2 border-ink pt-5 mob:grid-cols-2 mob:gap-x-5 mob:gap-y-6">
+    <dl className="stats grid grid-cols-4 gap-6 border-t-4 border-ink pt-5 mob:grid-cols-2 mob:gap-x-5 mob:gap-y-6">
       {items.map((item) => (
         <div key={item.label} className="flex flex-col-reverse justify-end">
-          <dt className="mt-1.5 text-[0.9375rem] leading-[1.35] font-medium text-balance text-muted">{item.label}</dt>
-          <dd className="text-[2.75rem] leading-[1] font-bold tracking-[-0.04em] text-accent tabular-nums mob:text-[2.25rem]">
+          <dt className="mt-1.5 text-[0.9375rem] leading-[1.35] font-medium text-balance text-body">{item.label}</dt>
+          <dd className="font-display text-[3rem] leading-[1] font-bold text-cone-deep tabular-nums mob:text-[2.25rem]">
             {item.value}
           </dd>
         </div>

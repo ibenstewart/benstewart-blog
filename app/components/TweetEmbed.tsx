@@ -22,10 +22,10 @@ export function TweetEmbed({ id, url, label = 'View the post on X' }: TweetEmbed
         id={id}
         components={{
           TweetNotFound: () => (
-            <p className="w-full rounded-[20px] border border-hair px-7 py-6 text-center text-[1.0625rem] font-medium">
+            <p className="w-full border border-rule px-7 py-6 text-center text-[1.0625rem] font-medium">
               <a
                 href={url}
-                className="text-ink underline decoration-accent decoration-2 underline-offset-[0.22em] hover:text-accent"
+                className="text-ink underline decoration-cone decoration-2 underline-offset-[0.22em] hover:text-cone-deep"
               >
                 {label}
               </a>

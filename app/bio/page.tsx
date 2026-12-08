@@ -1,15 +1,10 @@
 import type { Metadata } from 'next';
-import { pageMetadata } from '@/lib/site';
 import Link from 'next/link';
+import { pageMetadata } from '@/lib/site';
 import { getAllPosts } from '@/lib/posts';
-import { chapters } from '@/lib/manual';
 import { ProfilePageJsonLd } from '@/app/components/JsonLd';
-import { OrganiserKit } from '@/app/components/manual/OrganiserKit';
-import { PageHead, PageSection } from '@/app/components/manual/PageHead';
-import { textLinkClass } from '@/app/components/TextLink';
-import { RouteChart, type Waypoint } from './RouteChart';
-import { VoxelHead } from './VoxelHead';
-import { VOXEL } from './voxel-data';
+import { ShortBio } from '@/app/components/ShortBio';
+import { Cone } from '@/app/components/cone/Cone';
 
 const bioDescription = 'Ben Stewart, VP of Engineering at Skyscanner. Field reports on leading engineering teams through AI.';
 
@@ -20,142 +15,101 @@ export const metadata: Metadata = pageMetadata({
   absolute: true,
 });
 
-/** The timeline, oldest first. `level` only places each role on the climb. */
+type Waypoint = { year: number; title: string; org: string; note: string };
+
+/** The route so far, oldest first. */
 const ROUTE: Waypoint[] = [
-  { year: 2006, title: 'Software Developer', org: 'Arnold Clark', note: 'Began career writing code. SQL, .NET, and a lot of learning.', level: 1 },
-  { year: 2008, title: 'Engineer', org: 'Glasgow Science Centre', note: 'SCIENCE!', level: 1.05 },
-  { year: 2010, title: 'Engineer', org: 'City Technologies', note: 'Built software and ran systems for large telephone and energy companies.', level: 1.35 },
-  { year: 2012, title: 'Team Lead', org: 'CityFM', note: 'Took on people responsibilities for the very first time.', level: 2.2 },
-  { year: 2014, title: 'Engineering Manager', org: 'CityFM', note: 'Took on more teams and made them faster.', level: 3 },
-  { year: 2016, title: 'Head of Software Engineering', org: 'CityFM', note: 'Ran teams in the UK, US and Malaysia for blue-chip clients including Asda, Marks & Spencer and Walmart.', level: 3.9 },
-  { year: 2019, title: 'Senior Engineering Manager', org: 'Skyscanner', note: 'Joined to build manager culture and teams across several countries.', level: 4.3 },
-  { year: 2020, title: 'Director of Engineering', org: 'Skyscanner', note: 'Scaled the organisation and how it delivered.', level: 4.9 },
-  { year: 2024, title: 'Senior Director', org: 'Skyscanner', note: 'Leading engineering across several product areas.', level: 6 },
-  { year: 2026, title: 'VP of Engineering', org: 'Skyscanner', note: 'Running a 250-engineer org through the AI transition.', level: 7 },
+  { year: 2006, title: 'Software Developer', org: 'Arnold Clark', note: 'Began career writing code. SQL, .NET, and a lot of learning.' },
+  { year: 2008, title: 'Engineer', org: 'Glasgow Science Centre', note: 'SCIENCE!' },
+  { year: 2010, title: 'Engineer', org: 'City Technologies', note: 'Built software and ran systems for large telephone and energy companies.' },
+  { year: 2012, title: 'Team Lead', org: 'CityFM', note: 'Took on people responsibilities for the very first time.' },
+  { year: 2014, title: 'Engineering Manager', org: 'CityFM', note: 'Took on more teams and made them faster.' },
+  { year: 2016, title: 'Head of Software Engineering', org: 'CityFM', note: 'Ran teams in the UK, US and Malaysia for blue-chip clients including Asda, Marks & Spencer and Walmart.' },
+  { year: 2019, title: 'Senior Engineering Manager', org: 'Skyscanner', note: 'Joined to build manager culture and teams across several countries.' },
+  { year: 2020, title: 'Director of Engineering', org: 'Skyscanner', note: 'Scaled the organisation and how it delivered.' },
+  { year: 2024, title: 'Senior Director', org: 'Skyscanner', note: 'Leading engineering across several product areas.' },
+  { year: 2026, title: 'VP of Engineering', org: 'Skyscanner', note: 'Running a 250-engineer org through the AI transition.' },
 ];
 
-const cardLink = 'group block rounded-3xl p-7 no-underline transition-transform duration-200 hover:-translate-y-1 mob:p-5';
-
 export default async function BioPage() {
-  const posts = await getAllPosts();
-  const chs = chapters(posts);
-
-  const authorCard = (
-    <aside aria-label="Author card" className="overflow-hidden rounded-3xl border-2 border-ink bg-card mob:grid mob:grid-cols-[144px_minmax(0,1fr)]">
-      <div
-        className="vox-grid bg-accent mob:flex mob:items-end"
-        style={{ backgroundSize: `100% calc(100% / ${VOXEL.h} * 4), calc(100% / ${VOXEL.w} * 4) 100%` }}
-      >
-        <VoxelHead className="w-full" />
-      </div>
-      <dl className="grid gap-3 p-5 font-mono text-[0.8125rem] tracking-[0.06em] mob:gap-2 mob:p-3.5 mob:text-[0.75rem]">
-        {[
-          ['Name', 'Ben Stewart'],
-          ['Role', 'VP of Engineering, Skyscanner'],
-          ['Base', 'Glasgow'],
-          ['Writing code since', '2006'],
-          ['Entries filed', String(posts.length)],
-        ].map(([k, v]) => (
-          <div key={k} className="grid grid-cols-[1fr_auto] gap-3 border-b border-hair pb-2.5 last:border-0 last:pb-0 mob:grid-cols-1 mob:gap-0 mob:pb-1.5">
-            <dt className="uppercase text-faint">{k}</dt>
-            <dd className="text-right font-medium text-ink mob:text-left">{v}</dd>
-          </div>
-        ))}
-      </dl>
-    </aside>
-  );
+  const count = (await getAllPosts()).length;
+  const facts: [string, string][] = [
+    ['20', 'years in'],
+    ['250', 'engineers'],
+    [String(count), 'entries filed'],
+    ['1', 'dog'],
+  ];
 
   return (
-    <>
-      <PageHead
-        label="Appendix A · About the author"
-        title="Engineer turned leader."
-        standfirst="I run engineering teams that are working out AI in real time, and I write about it here while it's still messy."
-        aside={authorCard}
-      >
-        <ProfilePageJsonLd />
-        <div className="mt-7 grid max-w-[62ch] gap-4 text-[1.1875rem] leading-[1.6] text-faint">
-          <p>At home I have a wife, a daughter and a dog that I met in that exact order. I build things and help teams build better.</p>
-          <p>Currently at Skyscanner, working on how technology, product, and people come together to make travel simpler.</p>
-        </div>
-        <ul role="list" className="mt-9 grid grid-cols-4 gap-3 cards:grid-cols-2">
-          {[
-            ['20', 'years in'],
-            ['250', 'engineers'],
-            [String(posts.length), 'entries filed'],
-            ['1', 'dog'],
-          ].map(([n, l]) => (
-            <li key={l} className="rounded-2xl border-2 border-ink px-4 py-4">
-              <span className="block font-mono text-[clamp(1.875rem,3vw,2.625rem)] leading-none font-bold tracking-[-0.03em] text-ink">{n}</span>
-              <span className="label mt-2 block text-faint">{l}</span>
-            </li>
-          ))}
-        </ul>
-      </PageHead>
-
-      <PageSection id="route" label="A.1 · The route so far" title="Twenty years, mostly uphill.">
-        <p className="mt-5 max-w-[56ch] text-[1.1875rem] leading-[1.6] text-faint">
-          I started out writing SQL at Arnold Clark in 2006. Now I run a 250-engineer org at Skyscanner. The flat bit at the start is three engineering jobs; the climb starts when I got my first team.
-        </p>
-        <div className="mt-10 overflow-hidden rounded-3xl border-2 border-ink bg-accent tab:hidden">
-          <RouteChart route={ROUTE} />
-        </div>
-        <ol role="list" className="mt-12 grid grid-cols-2 gap-x-10 gap-y-2 mob:grid-cols-1">
-          {[...ROUTE].reverse().map((s, i) => (
-            <li key={s.year} className={`grid grid-cols-[64px_minmax(0,1fr)] gap-4 border-t-2 py-5 ${i < 2 ? 'border-ink' : 'border-hair'}`}>
-              <span className="pt-1 font-mono text-[0.9375rem] font-medium text-accent">{s.year}</span>
-              <span>
-                <span className="block text-[1.3125rem] leading-[1.15] font-bold tracking-[-0.015em] text-ink">{s.title}</span>
-                <span className="label mt-1 block text-faint">{s.org}</span>
-                <span className="mt-2 block text-[1.0625rem] leading-[1.5] text-faint">{s.note}</span>
-              </span>
-            </li>
-          ))}
-        </ol>
-      </PageSection>
-
-      <PageSection id="covers" label="A.2 · The chapters" title="What I write about.">
-        <p className="mt-5 max-w-[62ch] text-[1.1875rem] leading-[1.6] text-faint">
-          Mostly what happens when you run engineering teams through AI. Which tasks I hand over and which I keep, what it cost when I got that wrong, and the old processes teams keep running underneath the new tools. The view behind most of it is that AI adoption is a leadership problem before it&apos;s a tooling one. The older entries are about leadership from before AI turned up, and plenty of it still applies.
-        </p>
-        <ul role="list" className="mt-10 grid grid-cols-5 gap-4 tab:grid-cols-3 cards:grid-cols-2 mob:grid-cols-1">
-          {chs.map(({ theme, number, entries }) => (
-            <li key={theme.id}>
-              <Link href={`/#ch-${theme.id}`} className="group flex h-full flex-col rounded-3xl border-2 border-ink bg-card p-5 text-ink no-underline transition-transform duration-200 hover:-translate-y-1">
-                <span aria-hidden className="h-1.5 w-10 rounded-full" style={{ background: theme.colour }} />
-                <span className="label mt-4 text-faint">Chapter {number}</span>
-                <span className="mt-1 text-[1.375rem] leading-[1.05] font-bold tracking-[-0.02em]">{theme.name}</span>
-                <span className="mt-auto pt-6 font-mono text-[0.875rem] font-medium">
-                  {entries.length} {entries.length === 1 ? 'entry' : 'entries'} <span aria-hidden className="nudge inline-block">→</span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-8 text-[1.0625rem]">
-          <Link href="/posts" className={`font-bold ${textLinkClass}`}>Or read them in order: every entry, newest first</Link>
-        </p>
-      </PageSection>
-
-      <PageSection id="short-bio" label="A.3 · For organisers and hosts" title="Short bio, copy as is." last>
-        <div className="grid grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] items-end gap-10 tab:grid-cols-1">
-          <OrganiserKit />
-          <div className="grid gap-4">
-            <Link href="/speaking" className={`${cardLink} surface-dark bg-accent text-white`}>
-              <span className="label block text-white/80">Host a podcast or run an event?</span>
-              <span className="mt-3 block text-[1.75rem] leading-[1.1] font-bold tracking-[-0.02em]">
-                Here&apos;s what I talk about <span aria-hidden className="nudge inline-block text-hi">→</span>
-              </span>
-            </Link>
-            <a href="mailto:ben@benstewart.ai" className={`${cardLink} surface-dark bg-ink text-paper`}>
-              <span className="label block text-paper/80">Anything else</span>
-              <span className="mt-3 block text-[1.75rem] leading-[1.1] font-bold tracking-[-0.02em] break-words">
-                ben@benstewart.ai <span aria-hidden className="nudge inline-block text-hi">→</span>
-              </span>
-            </a>
+    <div className="col-full">
+      <ProfilePageJsonLd />
+      <div className="wrap">
+        <section className="bio-head">
+          <div>
+            <p className="label">About</p>
+            <h1 className="display">Engineer turned leader.</h1>
+            <p className="stand">I run engineering teams that are working out AI in real time, and I write about it here while it&apos;s still messy.</p>
           </div>
-        </div>
-      </PageSection>
-    </>
+          <div className="bio-photo">
+            <img src="/images/ben-stewart.jpg" alt="Ben Stewart" width={280} height={350} fetchPriority="high" />
+            <span className="hat" aria-hidden="true"><Cone tilt={8} /></span>
+          </div>
+        </section>
+
+        <dl className="bio-facts">
+          {facts.map(([n, what]) => (
+            <div key={what}>
+              <dt>{what}</dt>
+              <dd>{n}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <section className="bio-sec" aria-labelledby="hello">
+          <h2 id="hello" className="display">Hello</h2>
+          <div className="bio-prose prose-text">
+            <p>At home I have a wife, a daughter and a dog that I met in that exact order. I build things and help teams build better.</p>
+            <p>Currently at Skyscanner, working on how technology, product, and people come together to make travel simpler.</p>
+          </div>
+        </section>
+
+        <section className="bio-sec" id="cone" aria-labelledby="cone-title">
+          <h2 id="cone-title" className="display">Why the cone</h2>
+          <div className="bio-prose bio-why prose-text">
+            <p>Outside the Gallery of Modern Art in Glasgow there&apos;s a statue of the Duke of Wellington on his horse. Since at least the 1980s, someone has put a traffic cone on his head. The council takes it off; by morning there&apos;s another one.</p>
+            <p>In 2013 the council planned to double the height of the plinth to stop it. Over 10,000 people signed a petition against the plan, and the plan was dropped. The cone stayed.</p>
+            <p>I like it because it&apos;s how good teams treat authority. Nobody is too important to be laughed at, and respect you have to protect with a taller plinth isn&apos;t worth much. If your team can&apos;t put a cone on your head now and again, something&apos;s wrong.</p>
+            <p className="bio-src">
+              Sources:{' '}
+              <a href="https://en.wikipedia.org/wiki/Equestrian_statue_of_the_Duke_of_Wellington,_Glasgow" rel="noopener noreferrer" target="_blank">Wikipedia</a>,{' '}
+              <a href="https://www.csmonitor.com/World/Global-News/2013/1117/Glasgow-citizens-stop-city-from-taking-traffic-cone-off-statue-s-head" rel="noopener noreferrer" target="_blank">Christian Science Monitor, 2013</a>.
+            </p>
+          </div>
+        </section>
+
+        <section className="bio-sec" aria-labelledby="route-title">
+          <h2 id="route-title" className="display">The route so far</h2>
+          <ol role="list" className="route">
+            {[...ROUTE].reverse().map((w) => (
+              <li key={`${w.year}-${w.title}`}>
+                <span className="y">{w.year}</span>
+                <div>
+                  <strong>{w.title}, {w.org}</strong>
+                  <span>{w.note}</span>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="bio-sec" aria-labelledby="short-title">
+          <h2 id="short-title" className="display">Short bio</h2>
+          <ShortBio>
+            <Link href="/speaking" className="btn">Talks and podcasts</Link>
+            <a href="mailto:ben@benstewart.ai" className="btn">Email me</a>
+          </ShortBio>
+        </section>
+      </div>
+    </div>
   );
 }
