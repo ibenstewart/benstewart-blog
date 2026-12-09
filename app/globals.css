@@ -261,6 +261,32 @@
     height: auto;
     margin-top: -4px;
   }
+  /* Home page: the heading already says the name, so it folds behind the cone
+     and slides out on hover or focus. Clipped, never hidden, so the link keeps
+     its accessible name. */
+  .wordmark[data-folded] {
+    gap: 0;
+  }
+  .wordmark[data-folded] svg {
+    width: 26px;
+  }
+  .wordmark[data-folded] .wordmark-name {
+    display: inline-block;
+    max-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    opacity: 0;
+  }
+  .wordmark[data-folded]:is(:hover, :focus-visible) .wordmark-name {
+    max-width: 8em;
+    padding-left: 8px;
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .wordmark[data-folded] .wordmark-name {
+      transition: max-width 200ms ease-out, padding-left 200ms ease-out, opacity 200ms ease-out;
+    }
+  }
   .site-nav ul {
     display: flex;
     gap: 4px 22px;
