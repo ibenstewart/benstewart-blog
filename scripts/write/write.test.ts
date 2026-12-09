@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import http from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -301,5 +302,31 @@ describe('the desk server', () => {
   it('serves its own files and nothing else from the repo', async () => {
     expect((await fetch(`${base}/__write/src/secret.txt`)).status).toBe(404);
     expect((await fetch(`${base}/__write/src/scripts/write/%2e%2e/%2e%2e/secret.txt`)).status).toBe(404);
+  });
+
+  it('lets the site it passes through be shown in the preview frame', async () => {
+    // The site forbids framing (next.config.ts); the preview is a frame.
+    const site = http.createServer((_req, res) => {
+      res.writeHead(200, {
+        'content-type': 'text/html',
+        'x-frame-options': 'DENY',
+        'content-security-policy': "default-src 'self'; frame-ancestors 'none'; base-uri 'self'",
+        'x-content-type-options': 'nosniff',
+      });
+      res.end('<h1>The site</h1>');
+    });
+    await new Promise<void>((done) => site.listen(0, '127.0.0.1', done));
+    const desk = createDesk({ repo: dir, claude: '', nextUrl: `http://127.0.0.1:${(site.address() as AddressInfo).port}` });
+    await new Promise<void>((done) => desk.listen(0, '127.0.0.1', done));
+    try {
+      const res = await fetch(`http://127.0.0.1:${(desk.address() as AddressInfo).port}/posts/my-post`);
+      expect(await res.text()).toBe('<h1>The site</h1>');
+      expect(res.headers.get('x-frame-options')).toBeNull();
+      expect(res.headers.get('content-security-policy')).toBe("default-src 'self'; base-uri 'self'");
+      expect(res.headers.get('x-content-type-options')).toBe('nosniff');
+    } finally {
+      await new Promise((done) => desk.close(done));
+      await new Promise((done) => site.close(done));
+    }
   });
 });

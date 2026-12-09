@@ -64,6 +64,8 @@ function run(command, args, { cwd, input, timeout = 15_000 } = {}) {
  * Builds the desk's server. `nextUrl` is where `next dev` is listening;
  * `claude` is the command for Ask Claude (null turns it off). Returns the
  * http.Server, not yet listening.
+ *
+ * @param {{ repo?: string, postsDir?: string, nextUrl?: string, claude?: string }} [options]
  */
 export function createDesk({ repo = REPO, postsDir = join(repo, 'app', 'posts'), nextUrl, claude = 'claude' } = {}) {
   const next = nextUrl ? new URL(nextUrl) : null;
@@ -213,6 +215,21 @@ export function createDesk({ repo = REPO, postsDir = join(repo, 'app', 'posts'),
     }
   }
 
+  /**
+   * The site tells browsers never to show it in a frame, and the preview is a
+   * frame. Drop that from what's passed through to this machine's own desk;
+   * the site's headers are untouched.
+   */
+  function framable(headers) {
+    const out = { ...headers };
+    delete out['x-frame-options'];
+    const csp = out['content-security-policy'];
+    if (typeof csp === 'string') {
+      out['content-security-policy'] = csp.split(';').filter((part) => !/^\s*frame-ancestors\b/i.test(part)).join(';');
+    }
+    return out;
+  }
+
   function proxy(req, res) {
     if (!next) {
       res.writeHead(502).end('No site to show.');
@@ -221,7 +238,7 @@ export function createDesk({ repo = REPO, postsDir = join(repo, 'app', 'posts'),
     const upstream = http.request(
       { host: next.hostname, port: next.port, path: req.url, method: req.method, headers: req.headers },
       (answer) => {
-        res.writeHead(answer.statusCode ?? 502, answer.headers);
+        res.writeHead(answer.statusCode ?? 502, framable(answer.headers));
         answer.pipe(res);
       }
     );
