@@ -9,6 +9,8 @@ import { PostHeader } from './app/components/PostHeader';
 import { textLinkClass } from './app/components/TextLink';
 import { CodeBlock } from './app/components/CodeBlock';
 import { HeroImage } from './app/components/HeroImage';
+import { PostImage } from './app/components/PostImage';
+import { getImageDimensions } from './lib/image-dimensions';
 import { Quadrant } from './app/components/Quadrant';
 import { Stats } from './app/components/Stats';
 import { TweetEmbed } from './app/components/TweetEmbed';
@@ -65,6 +67,13 @@ type EventProps = {
   title: string;
   children?: ReactNode;
 };
+
+/** The widest a Figure is shown, in CSS pixels: its `width` if that's in px, else its column. */
+function figureMaxWidth(width: string | undefined, screenshot: boolean | undefined): number {
+  const px = width?.match(/^(\d+(?:\.\d+)?)px$/);
+  if (px) return Math.min(Number(px[1]), screenshot ? 960 : 680);
+  return screenshot ? 960 : 680;
+}
 
 type FigureProps = {
   src: string;
@@ -178,9 +187,11 @@ const components = {
     );
   },
   // Markdown images arrive inside a <p>, so this is a span-based pseudo-figure.
-  img: ({ alt, ...props }: ImgProps) => (
+  img: ({ alt, src }: ImgProps) => (
     <span className="block text-center">
-      <img className="mx-auto h-auto max-w-[min(100%,680px)]" alt={alt} loading="lazy" decoding="async" {...props} />
+      {typeof src === 'string' && (
+        <PostImage src={src} alt={alt ?? ''} maxWidth={680} className="mx-auto h-auto max-w-[min(100%,680px)]" />
+      )}
       {alt && <span className="md-img-caption block">{alt}</span>}
     </span>
   ),
@@ -293,17 +304,16 @@ const components = {
     if (hero) {
       return (
         <figure className="hero-fig col-wide">
-          <HeroImage src={src} alt={alt} />
+          <HeroImage src={src} alt={alt} dims={getImageDimensions(src)} />
         </figure>
       );
     }
     return (
       <figure className={`prose-figure text-center ${screenshot ? 'col-wide' : ''}`}>
-        <img
+        <PostImage
           src={src}
           alt={alt}
-          loading="lazy"
-          decoding="async"
+          maxWidth={figureMaxWidth(width, screenshot)}
           className={`mx-auto h-auto ${screenshot ? 'shot' : ''}`}
           style={{ maxWidth: width ? `min(100%, ${width})` : screenshot ? '100%' : 'min(100%, 680px)' }}
         />

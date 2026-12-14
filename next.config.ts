@@ -39,6 +39,13 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   pageExtensions: ['mdx', 'ts', 'tsx'],
   poweredByHeader: false,
+  // Entry images go through next/image (app/components/PostImage.tsx): AVIF
+  // first, WebP as the fallback, resized per screen. Originals rarely change
+  // under the same name, so keep the optimised copies for a week.
+  images: {
+    formats: ['image/avif', 'image/webp'],
+    minimumCacheTTL: 604800,
+  },
   async headers() {
     return [
       { source: '/:path*', headers: securityHeaders },
