@@ -14,7 +14,7 @@ export default defineConfig({
     globals: true,
     setupFiles: ['./vitest.setup.ts'],
     include: ['**/*.test.{ts,tsx}'],
-    exclude: ['node_modules', '.next'],
+    exclude: ['node_modules', '.next', '.next-check'],
     // react-tweet imports CSS modules; let Vite process it instead of Node.
     server: { deps: { inline: ['react-tweet'] } },
   },

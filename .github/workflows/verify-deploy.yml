@@ -1,0 +1,27 @@
+name: Verify live site
+
+# After Checks pass on main, Vercel's Deployment Checks let the build go
+# live. This waits until www.benstewart.ai serves that commit, then checks
+# every listing and entry and that hidden entries stay hidden. A failure
+# here means: roll back in Vercel, then fix forward (CLAUDE.md, Shipping).
+
+on:
+  workflow_run:
+    workflows: [Checks]
+    types: [completed]
+    branches: [main]
+
+jobs:
+  verify:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Live site serves this commit and looks right
+        run: node scripts/verify-deploy.mjs https://www.benstewart.ai ${{ github.event.workflow_run.head_sha }}
