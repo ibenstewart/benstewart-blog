@@ -28,5 +28,6 @@ exports[`entry numbers on the real posts > match the snapshot 1`] = `
   "waist": "2.5",
   "what-level-does-this-task-deserve": "4.8",
   "you-cant-hum-while-holding-your-nose": "3.2",
+  "you-shall-not-pass": "4.10",
 }
 `;
