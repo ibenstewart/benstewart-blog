@@ -39,6 +39,9 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   pageExtensions: ['mdx', 'ts', 'tsx'],
   poweredByHeader: false,
+  // `npm run check` builds into .next-check so it can run while `next dev`
+  // (or the writing desk) is using .next; sharing one folder corrupts it.
+  distDir: process.env.NEXT_DIST_DIR || '.next',
   // Entry images go through next/image (app/components/PostImage.tsx): AVIF
   // first, WebP as the fallback, resized per screen. Originals rarely change
   // under the same name, so keep the optimised copies for a week.

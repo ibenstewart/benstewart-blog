@@ -23,6 +23,8 @@ npm run validate-posts   # Check all posts have required SEO metadata, themes an
 npm test                 # Unit and component tests (Vitest)
 npm run test:e2e         # After a build: every page at desktop and phone widths, plus axe-core (Playwright, e2e/)
 npm run og-cards         # Render every share card (add -- <slug> for one)
+npm run check            # Everything the pre-push hook runs before a push to main
+npm run verify-deploy    # Check the live site: every page answers, hidden entries stay hidden
 ```
 
 ## Blog Post Structure
@@ -113,7 +115,7 @@ Available components in `mdx-components.tsx`:
 3. Make the share card with `npm run og-cards -- [slug]` (needs Playwright's Chromium once: `npx playwright install chromium`). It renders `docs/og-card/template.html` with the entry number, chapter, title and `quote` into `public/images/posts/[slug]-og.png`. Open it to check; a long title shrinks to fit. Point `openGraph.images` and the `<PostSchema>` `image` prop at it
 4. It joins its chapter on the homepage and `/posts` automatically (the newest entry is also the Latest box on the homepage)
 5. Run `npm run validate-posts` to confirm all required SEO fields, themes and quote are present, then `npm test` (the entry-number snapshot will show the new number; update it with `npx vitest run -u` if that's the only change)
-6. Commit and push - Vercel auto-deploys
+6. Commit and push to `main` (see Shipping); a new entry goes in with `draft: true` unless Ben has said publish
 
 **IMPORTANT:** Posts are automatically included in the sitemap, the `/posts` listing page, and the RSS feed — all derived from the filesystem via `lib/posts.ts`. The listing shows each post's display title and the `subtitle` metadata as its blurb. If adding a new top-level page (not a post), add the route to the `routes` array in `app/sitemap.ts`.
 
@@ -170,8 +172,23 @@ Hard-won knowledge from working in this repo. Read before touching posts or meta
 - **Code blocks:** fences with a language are syntax-highlighted; unlabelled fences render as plain ink. Every block gets a Copy button.
 - Safe-area padding for the iPhone notch lives on the top bar, footer and `--gutter`.
 
-## Git Workflow
-Always commit changes with descriptive messages and push to trigger Vercel deployment.
+## Shipping (trunk-based, agreed with Ben 15 Dec 2026)
+Claude pushes straight to `main`. PRs are the exception, not the default. Four checks stand between a push and the live site:
+
+1. **Pre-push hook** (`.githooks/pre-push`, switched on by `npm install` via `prepare`): any push to `main` runs `npm run check` first (types, `validate-posts`, the publish guard, Vitest, and a build into `.next-check` so it's safe while `next dev` or the writing desk is running). It refuses to push from a dirty tree or a commit that isn't `HEAD`. Rebase on `origin/main` before pushing.
+2. **Production waits for CI.** Vercel Deployment Checks hold the production deploy until the GitHub Actions **Checks** job (`.github/workflows/ci.yml`) is green. Red means the site stays on the last good version.
+3. **Publish guard** (`scripts/publish-guard.mjs`, in CI and the hook): a push that makes an entry visible (drops `draft: true`, or adds a post without it) fails unless a commit message in the push has a `Publish: <slug>` line. **Only write that line after Ben has said "publish" for that entry.** Never to get a build green.
+4. **Live check** (`.github/workflows/verify-deploy.yml`, `scripts/verify-deploy.mjs`): after Checks pass on main, waits for www.benstewart.ai to serve the commit (`/version.txt`), then checks every listing and entry answers 200 and no hidden entry is listed. If it fails: roll production back in Vercel (instant rollback to the previous deploy), tell Ben, fix forward on main, then **promote** the fixed deploy, because Vercel stops auto-promoting after a manual rollback.
+
+| Change | How it ships |
+| --- | --- |
+| Hidden entries, typo fixes, edits Ben asked for, tooling, tests, docs, the writing desk | Straight to `main` |
+| Publishing an entry | Straight to `main` with `Publish: <slug>`, only after Ben says publish |
+| Design or layout changes Ben will want to see | Push a `claude/...` branch, send Ben its Vercel preview link, push to `main` when he says go |
+| Big redesigns, `next.config.ts`/CSP/security headers, Next or React upgrades, deleting entries | PR |
+| Anything Ben says "PR this" about | PR |
+
+End every commit message with a link to the thread or session that asked for it, and post the commit link back there once it's live. `git push --no-verify` skips the hook in an emergency; CI and Deployment Checks still apply.
 
 ## Images
 Store post images in `public/images/posts/` with naming convention: `[slug]-[n].jpg`. Share cards are `[slug]-og.png`, made by `npm run og-cards`.

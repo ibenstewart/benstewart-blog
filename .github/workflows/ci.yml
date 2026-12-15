@@ -11,6 +11,9 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The publish guard compares against the commit before this push.
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -20,6 +23,11 @@ jobs:
         run: npx tsc --noEmit -p .
       - name: Posts
         run: npm run validate-posts
+      - name: Publish guard (hidden entries stay hidden until Ben says publish)
+        run: node scripts/publish-guard.mjs
+        env:
+          PUBLISH_GUARD_BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+          PUBLISH_GUARD_HEAD: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
       - name: Unit and component tests
         run: npm test
       - name: Build

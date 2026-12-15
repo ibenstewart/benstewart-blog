@@ -1,0 +1,27 @@
+#!/bin/sh
+# Runs `npm run check` before anything is pushed to main (see "Shipping" in
+# CLAUDE.md). Pushes to other branches go straight through. Skip it in an
+# emergency with `git push --no-verify`; CI and Vercel's Deployment Checks
+# still stand between the push and the live site.
+
+zero=0000000000000000000000000000000000000000
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ "$remote_ref" = "refs/heads/main" ] || continue
+  [ "$local_sha" = "$zero" ] && continue
+
+  if [ "$local_sha" != "$(git rev-parse HEAD)" ]; then
+    echo "pre-push: you're pushing $local_ref, but HEAD is somewhere else. Check out what you're pushing so the checks test it." >&2
+    exit 1
+  fi
+  if ! git diff --quiet HEAD --; then
+    echo "pre-push: uncommitted changes would be checked instead of what's being pushed. Commit or stash them first." >&2
+    exit 1
+  fi
+
+  echo "pre-push: checking before main..."
+  PUBLISH_GUARD_BASE="$remote_sha" PUBLISH_GUARD_HEAD="$local_sha" npm run check || {
+    echo "pre-push: checks failed, nothing was pushed." >&2
+    exit 1
+  }
+done
+exit 0

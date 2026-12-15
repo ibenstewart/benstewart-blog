@@ -4,13 +4,16 @@
     "dev": "next dev --turbopack",
     "write": "node scripts/write/server.mjs",
     "build": "next build",
+    "check": "tsc --noEmit -p . && npm run validate-posts && node scripts/publish-guard.mjs && vitest run && NEXT_DIST_DIR=.next-check next build",
     "start": "next start",
     "validate-posts": "node scripts/validate-posts.mjs",
+    "verify-deploy": "node scripts/verify-deploy.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "og-cards": "node --experimental-strip-types --no-warnings scripts/og-cards.mts",
     "test:e2e": "playwright test",
-    "import-x": "node scripts/import-x-archive.mjs"
+    "import-x": "node scripts/import-x-archive.mjs",
+    "prepare": "git config core.hooksPath .githooks 2>/dev/null || true"
   },
   "dependencies": {
     "@next/mdx": "15.5.29",
