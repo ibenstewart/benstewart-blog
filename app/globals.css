@@ -673,6 +673,7 @@
   }
 
   .prose-figure figcaption,
+  .hero-fig figcaption,
   .md-img-caption {
     margin-top: 10px;
     font-size: 0.875rem;

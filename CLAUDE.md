@@ -94,7 +94,7 @@ Available components in `mdx-components.tsx`:
 | `<Event>` | `<Event year="2024" title="Role">Description</Event>` | Timeline entry |
 | `<PostNav>` | `<PostNav slug="[slug]" related={["slug-a"]} />` | The end of every entry: Also worth a read, newer/older and the author note |
 | `<PostHeader>` | `<PostHeader title="Post Title" slug="[slug]" />` | Opens the entry: chapter link, title, the `subtitle` as a standfirst, filed date and minutes. Everything but the title is resolved from `lib/posts.ts` by slug. Replaces the old `# Title` H1 |
-| `<Figure>` | `<Figure src="/images/posts/[slug]-0.png" alt="..." caption="..." credit="..." width="420px" />` | Image with optional caption and credit; `width` overrides the default max-width (capped at the column). Add `screenshot` for a framed screenshot in the wide column. Add `hero` for a full-width arched hero image (up to 960px, natural ratio, no visible caption, hidden if the image fails to load) |
+| `<Figure>` | `<Figure src="/images/posts/[slug]-0.png" alt="..." caption="..." credit="..." width="420px" />` | Image with optional caption and credit; `width` overrides the default max-width (capped at the column). Add `screenshot` for a framed screenshot in the wide column. Add `hero` for a full-width arched hero image (up to 960px, natural ratio, `caption` shown under it when given, hidden if the image fails to load) |
 | `<Lede>` | `<Lede>Opening paragraph...</Lede>` | Sets the opening paragraph larger, in ink, weight 500 |
 
 ## The Writing Desk

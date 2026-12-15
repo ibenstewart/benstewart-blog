@@ -305,6 +305,12 @@ const components = {
       return (
         <figure className="hero-fig col-wide">
           <HeroImage src={src} alt={alt} dims={getImageDimensions(src)} />
+          {caption && (
+            <figcaption>
+              {caption}
+              {credit && <span>{` · ${credit}`}</span>}
+            </figcaption>
+          )}
         </figure>
       );
     }
