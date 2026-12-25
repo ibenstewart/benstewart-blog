@@ -6,11 +6,9 @@ import { ProfilePageJsonLd } from '@/app/components/JsonLd';
 import { ShortBio } from '@/app/components/ShortBio';
 import { Cone } from '@/app/components/cone/Cone';
 
-const bioDescription = 'Ben Stewart, VP of Engineering at Skyscanner. Field reports on leading engineering teams through AI.';
-
 export const metadata: Metadata = pageMetadata({
   title: 'About Ben Stewart, VP of Engineering at Skyscanner',
-  description: bioDescription,
+  description: 'Ben Stewart, VP of Engineering at Skyscanner. Field reports on leading engineering teams through AI.',
   path: '/bio',
   absolute: true,
 });

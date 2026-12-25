@@ -24,7 +24,7 @@ export function getImageDimensions(src: string, publicDir = path.join(process.cw
       if (width && height) dims = { width, height };
     }
   } catch {
-    dims = null;
+    // Missing or unreadable: the caller falls back to a plain <img>.
   }
   cache.set(key, dims);
   return dims;

@@ -183,7 +183,6 @@ export function createDesk({ repo = REPO, postsDir = join(repo, 'app', 'posts'),
       // Only ever a page.mdx directly inside an existing post folder.
       if (!SLUG.test(slug) || !(await slugs()).includes(slug)) return json(res, 404, { error: 'no such entry' });
       const file = fileFor(slug);
-      if (!resolve(file).startsWith(resolve(postsDir) + sep)) return json(res, 404, { error: 'no such entry' });
 
       if (req.method === 'GET') {
         const content = await readFile(file, 'utf-8');
@@ -208,10 +207,10 @@ export function createDesk({ repo = REPO, postsDir = join(repo, 'app', 'posts'),
     return json(res, 404, { error: 'not found' });
   }
 
-  /** The desk's own files, plus the two shared modules they import. */
+  /** The desk's own files, plus lib/mdx-parsing.mjs, which they import. */
   async function asset(res, path) {
     const allowed = [join(repo, 'scripts', 'write') + sep, join(repo, 'lib', 'mdx-parsing.mjs')];
-    const file = path === '/' || path === '' ? join(repo, 'scripts', 'write', 'ui', 'index.html') : resolve(repo, '.' + path.replace(/^\/src/, ''));
+    const file = path === '/' ? join(repo, 'scripts', 'write', 'ui', 'index.html') : resolve(repo, '.' + path.replace(/^\/src/, ''));
     if (!allowed.some((root) => file === root || file.startsWith(root)) || !TYPES[extname(file)]) {
       res.writeHead(404).end('Not found');
       return;
@@ -248,7 +247,7 @@ export function createDesk({ repo = REPO, postsDir = join(repo, 'app', 'posts'),
     const upstream = http.request(
       { host: next.hostname, port: next.port, path: req.url, method: req.method, headers: req.headers },
       (answer) => {
-        res.writeHead(answer.statusCode ?? 502, framable(answer.headers));
+        res.writeHead(answer.statusCode, framable(answer.headers));
         answer.pipe(res);
       }
     );
@@ -296,42 +295,37 @@ export function createDesk({ repo = REPO, postsDir = join(repo, 'app', 'posts'),
   });
 
   // Tell the desk when a post changes on disk and it wasn't us.
-  let watcher = null;
   const pending = new Map();
-  try {
-    watcher = watch(postsDir, { recursive: true }, (_, name) => {
-      if (!name) return;
-      const parts = String(name).split(/[\\/]/);
-      if (parts.length !== 2 || parts[1] !== 'page.mdx' || !SLUG.test(parts[0])) return;
-      const slug = parts[0];
-      clearTimeout(pending.get(slug));
-      pending.set(
-        slug,
-        setTimeout(async () => {
-          pending.delete(slug);
-          let hash;
-          try {
-            hash = hashOf(await readFile(fileFor(slug), 'utf-8'));
-          } catch {
-            return;
-          }
-          if (ours.get(slug) === hash) return;
-          for (const stream of streams) stream.write(`data: ${JSON.stringify({ slug, hash })}\n\n`);
-        }, 120)
-      );
-    });
-  } catch {
-    // No recursive watch on this platform: the desk still catches outside edits when it saves.
-  }
+  const watcher = watch(postsDir, { recursive: true }, (_, name) => {
+    if (!name) return;
+    const parts = String(name).split(/[\\/]/);
+    if (parts.length !== 2 || parts[1] !== 'page.mdx' || !SLUG.test(parts[0])) return;
+    const slug = parts[0];
+    clearTimeout(pending.get(slug));
+    pending.set(
+      slug,
+      setTimeout(async () => {
+        pending.delete(slug);
+        let hash;
+        try {
+          hash = hashOf(await readFile(fileFor(slug), 'utf-8'));
+        } catch {
+          return;
+        }
+        if (ours.get(slug) === hash) return;
+        for (const stream of streams) stream.write(`data: ${JSON.stringify({ slug, hash })}\n\n`);
+      }, 120)
+    );
+  });
   server.on('close', () => {
-    watcher?.close();
+    watcher.close();
     for (const stream of streams) stream.end();
   });
 
   return server;
 }
 
-/** True when a Next dev server for this site answers at `url`. */
+/** True when a Next dev server answers `/posts` at `url` (any Next app with that route passes). */
 async function isNext(url) {
   try {
     const res = await fetch(new URL('/posts', url), { signal: AbortSignal.timeout(20_000) });

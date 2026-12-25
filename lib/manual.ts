@@ -2,7 +2,7 @@ import type { Post } from './posts';
 import * as data from './manual-data.mjs';
 
 /**
- * The Field manual's structure on top of the post index: chapters, entry
+ * The site's structure on top of the post index: chapters, entry
  * numbers, situations (reading orders) and tools. The copy lives in
  * lib/manual-data.mjs; this file types it and works things out from it.
  */
@@ -45,7 +45,6 @@ export function chapters(posts: Post[]): Chapter[] {
   });
 }
 
-/** Every entry number by slug. */
 export function entryNumbers(posts: Post[]): Map<string, string> {
   return new Map(chapters(posts).flatMap((c) => c.entries.map((e) => [e.post.slug, e.number] as const)));
 }
@@ -70,7 +69,6 @@ export function ordersFor(slug: string) {
   });
 }
 
-/** The tools that come from a post. */
 export function toolsFor(slug: string): Tool[] {
   return TOOLS.filter((t) => t.slug === slug);
 }

@@ -34,7 +34,7 @@ export function proseOnly(content) {
 }
 
 /** US spelling stems the guide's "UK English throughout" rules out, with their fix. */
-const IZE = 'organi|reali|recogni|prioriti|optimi|summari|emphasi|apologi|critici|minimi|maximi|standardi|normali|categori|finali|speciali|utili|visuali|memori|customi|personali|generali|centrali|moderni|formali|capitali|characteri|authori|synchroni|analy|paraly|cataly|sociali|internali|externali|rationali|familiari|scrutini|sympathi|empathi|strategi|energi|incentivi|revolutioni|stabili|mobili|monopoli|patroni|populari|polari|theori|hypothesi|synthesi|terrori|coloni|civili|legali|neutrali|weaponi|democrati|digiti|monetiz?|itemi|agoni|antagoni|jeopardi|initiali|seriali|tokeni|containeri|paralleli|vectori';
+const IZE = 'organi|reali|recogni|prioriti|optimi|summari|emphasi|apologi|critici|minimi|maximi|standardi|normali|categori|finali|speciali|utili|visuali|memori|customi|personali|generali|centrali|moderni|formali|capitali|characteri|authori|synchroni|analy|paraly|cataly|sociali|internali|externali|rationali|familiari|scrutini|sympathi|empathi|strategi|energi|incentivi|revolutioni|stabili|mobili|monopoli|patroni|populari|polari|theori|hypothesi|synthesi|terrori|coloni|civili|legali|neutrali|weaponi|democrati|digiti|moneti|itemi|agoni|antagoni|jeopardi|initiali|seriali|tokeni|containeri|paralleli|vectori';
 const OUR = 'col|behavi|fav|hon|hum|lab|neighb|rum|flav|harb|vig|endeav|sav|val|ard|cand|clam|ferv|glam|ranc|splend|tum|vap';
 const US_WORDS = {
   center: 'centre', centers: 'centres', centered: 'centred', centering: 'centring',
@@ -122,7 +122,6 @@ export function checkStyle(content) {
     add(start, start + m[2].length, 'opener', `Sentence starts with “${m[2]}”. Fold it into the one before, or use “though” or “yet”.`);
   }
 
-  // US spellings.
   const ize = new RegExp(`\\b((?:${IZE})z)(e|es|ed|er|ers|ing|ation|ations|able)\\b`, 'gi');
   for (const m of prose.matchAll(ize)) {
     const fix = m[1].slice(0, -1) + (m[1].slice(-1) === 'Z' ? 'S' : 's') + m[2];
@@ -130,7 +129,7 @@ export function checkStyle(content) {
   }
   const our = new RegExp(`\\b(${OUR})(or)(s|ed|ing|ite|ites|al|able|ful|less|ist|ists)?\\b`, 'gi');
   for (const m of prose.matchAll(our)) {
-    if (/^(?:hon|hum|lab|vig|glam|vap|val|clam|ranc|tum)$/i.test(m[1]) && /^(?:ist|ists|ous)$/i.test(m[3] ?? '')) continue;
+    if (/^(?:hon|hum|lab|vig|glam|vap|val|clam|ranc|tum)$/i.test(m[1]) && /^(?:ist|ists)$/i.test(m[3] ?? '')) continue;
     const fix = `${m[1]}ou${m[2].slice(1)}${m[3] ?? ''}`;
     add(m.index, m.index + m[0].length, 'spelling', `UK spelling: “${fix}”.`, fix);
   }
@@ -141,7 +140,6 @@ export function checkStyle(content) {
     add(m.index, m.index + m[0].length, 'spelling', `UK spelling: “${fix}”.`, fix);
   }
 
-  // Stock phrases.
   for (const [pattern, rule, message] of PHRASES) {
     for (const m of prose.matchAll(pattern)) add(m.index, m.index + m[0].length, rule, message);
   }

@@ -59,14 +59,12 @@
 @layer base {
   html {
     scrollbar-gutter: stable;
-    -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }
 
   body {
     background-color: var(--paper);
     color: var(--ink);
-    font-family: var(--font-sans);
     font-size: 1.125rem;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
@@ -87,10 +85,6 @@
     outline-offset: 3px;
   }
 
-  a {
-    text-decoration: none;
-  }
-
   strong {
     color: var(--ink);
   }
@@ -101,7 +95,6 @@
   }
 
   code {
-    font-family: var(--font-mono);
     font-size: 0.84em;
     padding: 0.08em 0.36em;
     background-color: var(--raise);
@@ -109,7 +102,6 @@
   }
 
   pre {
-    font-family: var(--font-mono);
     font-size: 0.875rem;
     line-height: 1.62;
     color: var(--ink);
@@ -172,7 +164,6 @@
     color: var(--cone-deep);
   }
 
-  /* The in-copy link: ink, 3px orange underline. */
   .text-link {
     color: var(--ink);
     text-decoration: underline;
@@ -212,12 +203,6 @@
   .btn-ink {
     background: var(--ink);
     color: #fff;
-  }
-
-  /* Cone stripes: the one ornament. */
-  .stripes {
-    height: 14px;
-    background: repeating-linear-gradient(90deg, var(--cone) 0 20px, transparent 20px 30px);
   }
 
   /* Arrows nudge toward where they lead. */
@@ -390,16 +375,11 @@
   .page-grid > :where(:not(script, .entry-head, .hero-fig) + *) {
     margin-top: 1.1em;
   }
-  .page-grid > .entry-head {
+  .page-grid > :is(.entry-head, .hero-fig) {
     margin-bottom: 44px;
   }
-  .page-grid > .hero-fig {
-    margin-bottom: 44px;
-  }
+  .page-grid > :is(.pull-quote, .code-block, .callout, .key-point, .prose-figure, .collapsible, .quadrant, .stats, .tweet-embed),
   .page-grid > :is(.pull-quote, .code-block, .callout, .key-point, .prose-figure, .collapsible, .quadrant, .stats, .tweet-embed) + * {
-    margin-top: 1.6em;
-  }
-  .page-grid > :is(.pull-quote, .code-block, .callout, .key-point, .prose-figure, .collapsible, .quadrant, .stats, .tweet-embed) {
     margin-top: 1.6em;
   }
   .page-grid > .tldr {
@@ -540,7 +520,6 @@
     color: var(--ink);
   }
 
-  /* KeyPoint: cone orange, ink text. */
   .key-point {
     background: var(--cone);
     padding: 26px 30px 28px;
@@ -718,9 +697,6 @@
     background: var(--cone);
     border-color: var(--cone);
   }
-  .code-block .copy[hidden] {
-    display: none;
-  }
   .code-block.has-copy pre {
     padding-top: 56px;
   }
@@ -728,9 +704,6 @@
     .code-block pre {
       padding: 22px 20px 24px;
       font-size: 0.8125rem;
-    }
-    .code-block.has-copy pre {
-      padding-top: 56px;
     }
   }
 

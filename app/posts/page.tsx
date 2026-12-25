@@ -4,11 +4,9 @@ import { pageMetadata } from '@/lib/site';
 import { formatUkDate, getAllPosts, groupPostsByYear } from '@/lib/posts';
 import { chapterOf } from '@/lib/manual';
 
-const postsDescription = "Every entry in Ben Stewart's field reports on leading engineering teams through AI, newest first.";
-
 export const metadata: Metadata = pageMetadata({
   title: 'Every entry on engineering leadership and AI',
-  description: postsDescription,
+  description: "Every entry in Ben Stewart's field reports on leading engineering teams through AI, newest first.",
   path: '/posts',
 });
 

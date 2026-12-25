@@ -66,7 +66,7 @@ async function checkPage(page: Page, path: string, status = 200) {
   const res = await page.goto(path, { waitUntil: 'load' });
   expect(res?.status(), `${path} status`).toBe(status);
   await scrollThrough(page);
-  await page.waitForLoadState('networkidle').catch(() => {});
+  await page.waitForLoadState('networkidle', { timeout: 5_000 }).catch(() => {});
 
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow, `${path} scrolls sideways by ${overflow}px`).toBeLessThanOrEqual(0);

@@ -86,7 +86,7 @@ Available components in `mdx-components.tsx`:
 | `<KeyPoint>` | `<KeyPoint>Important text</KeyPoint>` | Yellow panel labelled Key point, big bold ink text |
 | `<Callout>` | `<Callout type="insight\|warning\|tip\|story" label="Optional">` | White panel with a 2px ink border (20px radius) and a mono label (Insight/Worth knowing/Try this/Story, or `label` to override); blue for insight, red for warning, green for tip, grey for story |
 | `<Quadrant>` | `<Quadrant x={["Easy", "Hard"]} y={["Expensive", "Cheap"]} cells={[...4]} />` | 2x2 grid with axis labels; each cell has `level`, `title`, `example` and optional `off` (dashed, struck-through). Cells stack on mobile and name their own row and column |
-| `<Stats>` | `<Stats items={[{ value: "24", label: "sessions" }]} />` | Row of big accent numerals with labels under a 2px ink rule; 4 across, 2 on mobile |
+| `<Stats>` | `<Stats items={[{ value: "24", label: "sessions" }]} />` | Row of big accent numerals with labels under a 4px ink rule; 4 across, 2 on mobile |
 | `<PullQuote>` | `<PullQuote author="Name">Quote</PullQuote>` | Big bold ink line over a 2px ink rule, with a mono attribution |
 | `<Scenario>` | `<Scenario speaker="Name">Dialog</Scenario>` | Chat bubbles; `speaker="Me"` sits on the right in blue, everyone else on the left in white |
 | `<TLDR>` | `<TLDR>Summary</TLDR>` | Ink panel labelled "In short" (an h2) |
@@ -120,8 +120,7 @@ Available components in `mdx-components.tsx`:
 **IMPORTANT:** Posts are automatically included in the sitemap, the `/posts` listing page, and the RSS feed — all derived from the filesystem via `lib/posts.ts`. The listing shows each post's display title and the `subtitle` metadata as its blurb. If adding a new top-level page (not a post), add the route to `ROUTE_HINTS` in `app/sitemap.ts`.
 
 ## Key Files
-- `app/layout.tsx` - Main layout, font, metadata
-- `app/viewport.ts` - Viewport config (safe area support for iPhone)
+- `app/layout.tsx` - Main layout, font, metadata, viewport (safe area support for iPhone)
 - `app/page.tsx` - Homepage: the name with the cone as its A, the newest entry, every entry by chapter, and Notes once there are any. No client script
 - `app/bio/page.tsx` - About: photo, facts, Hello, Why the cone (`/bio#cone`, linked from the homepage), the route so far, short bio
 - `app/posts/page.tsx` - All entries by date (generated from the filesystem)

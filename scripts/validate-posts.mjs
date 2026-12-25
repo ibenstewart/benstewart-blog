@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Validates that all blog posts have required SEO metadata.
+ * Checks every post: SEO fields, themes and quote, header, schema, nav and OG images.
  * Run: npm run validate-posts
  */
 
@@ -47,9 +47,6 @@ function resolvePublicPath(url) {
   return join(PUBLIC_DIR, pathPart);
 }
 
-/**
- * Extract all OG image URLs from the images: [...] array in openGraph.
- */
 function extractOgImageUrls(metaBlock) {
   const imagesMatch = metaBlock.match(/images\s*:\s*\[([\s\S]*?)\]/);
   if (!imagesMatch) return [];
@@ -155,19 +152,16 @@ export async function checkPost(slug, content, postDirs) {
 
   if (!metaBlock) return { errors: ['no metadata export found'], draft: false };
 
-  // Check required top-level fields
   for (const field of ['title', 'date', 'description']) {
     if (!new RegExp(`\\b${field}\\s*:`).test(metaBlock)) {
       postErrors.push(`missing metadata.${field}`);
     }
   }
 
-  // Check alternates.canonical
   if (!metaBlock.includes('alternates') || !metaBlock.includes('canonical')) {
     postErrors.push('missing alternates.canonical');
   }
 
-  // Check openGraph and its required contents
   let ogImageUrls = [];
   if (!metaBlock.includes('openGraph')) {
     postErrors.push('missing openGraph');
@@ -193,9 +187,7 @@ export async function checkPost(slug, content, postDirs) {
     }
   }
 
-  // Check PostSchema component exists in the body (after metadata block)
-  const metaEnd = findMetadataBlockEnd(content);
-  const bodyContent = metaEnd === -1 ? content : content.slice(metaEnd);
+  const bodyContent = content.slice(findMetadataBlockEnd(content));
 
   postErrors.push(...checkPostHeaderFormat(bodyContent, slug));
   postErrors.push(...checkManualMetadata(metaBlock));
@@ -204,7 +196,6 @@ export async function checkPost(slug, content, postDirs) {
   if (!bodyContent.includes('<PostSchema')) {
     postErrors.push('missing <PostSchema> component');
   } else {
-    // Check PostSchema props match metadata values
     const metaTitle = matchQuoted(metaBlock, 'title');
     const schemaTitle = matchQuotedProp(content, 'PostSchema', 'title');
     if (metaTitle && schemaTitle && metaTitle !== schemaTitle) {
@@ -236,7 +227,6 @@ export async function checkPost(slug, content, postDirs) {
     }
   }
 
-  // Check PostNav component exists and points at this post.
   // The posts listing and prev/next navigation are generated from the
   // filesystem (lib/posts.ts), so each post only needs its own PostNav.
   const navSlugMatch = content.match(/<PostNav[^>]*\bslug\s*=\s*"([^"]+)"/);
@@ -313,9 +303,7 @@ async function main() {
   }
 }
 
-// Only run the validator when this file is executed directly (e.g. via
-// `npm run validate-posts`), not when it's imported (e.g. by tests that
-// just want checkPostHeaderFormat).
+// Run only when executed directly, not when imported (tests, the writing desk).
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
 if (isMain) {
   await main();

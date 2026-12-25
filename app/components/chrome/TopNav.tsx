@@ -15,7 +15,7 @@ export function currentHref(pathname: string): string | null {
 
 /** The top bar's links; the section you're in is underlined in orange and marked aria-current. */
 export function TopNav({ links }: { links: NavLink[] }) {
-  const current = currentHref(usePathname() ?? '/');
+  const current = currentHref(usePathname());
   return (
     <nav aria-label="Main" className="site-nav">
       <ul role="list">

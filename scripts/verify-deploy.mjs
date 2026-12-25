@@ -8,8 +8,7 @@
  *
  * Run: node scripts/verify-deploy.mjs [origin] [sha]
  *   origin defaults to https://www.benstewart.ai
- *   sha (optional) is the commit to wait for; without it, no waiting
- * Env: VERIFY_TIMEOUT_MS (default 15 minutes) for the wait.
+ *   sha (optional) is the commit to wait for (up to 15 minutes); without it, no waiting
  */
 
 import { readdir, readFile } from 'node:fs/promises';
@@ -41,7 +40,7 @@ async function posts() {
 }
 
 async function get(url) {
-  const res = await fetch(url, { headers: { 'cache-control': 'no-cache' }, redirect: 'follow' });
+  const res = await fetch(url, { headers: { 'cache-control': 'no-cache' } });
   return { status: res.status, body: await res.text() };
 }
 
@@ -64,12 +63,11 @@ async function waitForCommit(origin, sha, timeoutMs) {
 async function main() {
   const origin = (process.argv[2] || 'https://www.benstewart.ai').replace(/\/$/, '');
   const sha = process.argv[3];
-  const timeoutMs = Number(process.env.VERIFY_TIMEOUT_MS || 15 * 60_000);
   const failures = [];
 
   if (sha) {
     console.log(`Waiting for ${origin} to serve ${sha.slice(0, 7)}...`);
-    await waitForCommit(origin, sha, timeoutMs);
+    await waitForCommit(origin, sha, 15 * 60_000);
   }
 
   const { published, drafts } = await posts();

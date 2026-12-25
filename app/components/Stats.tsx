@@ -4,7 +4,7 @@ type StatsProps = {
 
 /**
  * A row of big numbers with short labels, for the figures a post rests on.
- * Directory-board styling: a 2px ink rule on top, numerals in accent.
+ * Directory-board styling: a 4px ink rule on top, numerals in cone-deep.
  */
 export function Stats({ items }: StatsProps) {
   return (

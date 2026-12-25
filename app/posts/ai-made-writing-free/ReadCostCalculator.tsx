@@ -46,7 +46,7 @@ export function ReadCostCalculator() {
               Recipients
             </label>
             <span className="text-sm tabular-nums text-muted">
-              {recipients} {recipients === 1 ? 'person' : 'people'}
+              {recipients} people
             </span>
           </div>
           <input

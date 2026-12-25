@@ -3,16 +3,12 @@ import Link from 'next/link';
 import { pageMetadata } from '@/lib/site';
 import { ShortBio } from '@/app/components/ShortBio';
 
-const speakingDescription = 'Talks by Ben Stewart on leading engineering teams through AI: the guardrail as a price, what level a task deserves, and sustainable pace.';
-
 export const metadata: Metadata = pageMetadata({
   title: 'Speaking on AI and engineering leadership',
-  description: speakingDescription,
+  description: 'Talks by Ben Stewart on leading engineering teams through AI: the guardrail as a price, what level a task deserves, and sustainable pace.',
   path: '/speaking',
 });
 
-// ============================================
-// ADD YOUR CONTENT HERE
 /** Talks ready to give. `minutes` is the shortest and longest version; `slug` is the entry it comes from, if any. */
 const talks: { title: string; abstract: string; formats: string[]; minutes: [number, number]; slug: string | null }[] = [
   {
@@ -52,8 +48,6 @@ const articles: { title: string; publication: string; url: string; date: string 
   // { title: 'Article Title', publication: 'Publication Name', url: 'https://...', date: 'Month YYYY' },
 ];
 
-const formats = ['Podcasts', 'Conference talks', 'Panels', 'Leadership offsites'];
-
 function LinkList({ items }: { items: { title: string; where: string; url: string; date: string }[] }) {
   return (
     <ul role="list" className="entry-list mt-4">
@@ -77,7 +71,7 @@ export default function SpeakingPage() {
           <p className="label">Talks</p>
           <h1 className="display">What I talk about.</h1>
           <p className="intro">
-            I talk to engineering and product leaders about what AI is actually doing to the way teams work. I&apos;ll do {formats.slice(0, -1).join(', ').toLowerCase()} and {formats.at(-1)!.toLowerCase()}.
+            I talk to engineering and product leaders about what AI is actually doing to the way teams work. I&apos;ll do podcasts, conference talks, panels and leadership offsites.
           </p>
         </header>
 

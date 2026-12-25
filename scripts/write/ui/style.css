@@ -1,5 +1,5 @@
-/* The writing desk. Same paper, ink, blue and highlighter as the site
-   (docs/design/field-manual/DESIGN.md), light theme only. */
+/* The writing desk. It keeps its own palette and fonts, not the site's;
+   light theme only. */
 :root {
   color-scheme: light;
   --paper: #F6F5F0;
@@ -62,8 +62,7 @@ button { cursor: pointer; }
 
 /* The two panes */
 .desk { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); }
-.desk[data-view='write'] { grid-template-columns: minmax(0, 1fr); }
-.desk[data-view='read'] { grid-template-columns: minmax(0, 1fr); }
+.desk[data-view='write'], .desk[data-view='read'] { grid-template-columns: minmax(0, 1fr); }
 .desk[data-view='write'] .read, .desk[data-view='read'] .write { display: none; }
 
 .write { position: relative; display: flex; flex-direction: column; min-height: 0; background: var(--card); border-right: 2px solid var(--ink); }
@@ -112,7 +111,7 @@ button { cursor: pointer; }
 .backdrop .t { color: var(--accent); }
 .backdrop .h { color: var(--ink); text-decoration: underline 2px var(--ink); text-underline-offset: 0.3em; }
 .backdrop .s { color: var(--ink); }
-.backdrop .c, .backdrop .d { color: var(--faint); }
+.backdrop .d { color: var(--faint); }
 .backdrop .n { text-decoration: underline wavy var(--red) 1.5px; text-underline-offset: 0.25em; text-decoration-skip-ink: none; }
 .backdrop .f { background: var(--hi); border-radius: 3px; }
 

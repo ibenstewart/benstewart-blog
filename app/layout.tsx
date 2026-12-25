@@ -1,5 +1,5 @@
 import './globals.css';
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Antonio, Libre_Franklin } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
 import { PersonJsonLd, WebsiteJsonLd } from './components/JsonLd';
@@ -7,10 +7,8 @@ import { SiteFooter } from './components/chrome/SiteFooter';
 import { TopBar } from './components/chrome/TopBar';
 import { SITE_DESCRIPTION, SITE_TITLE } from '@/lib/site';
 
-export { viewport } from './viewport';
-
-// Two variable fonts and nothing else: Libre Franklin for everything you
-// read, Antonio for headlines and labels. Code uses the system mono.
+// Two fonts and nothing else: Libre Franklin (variable) for everything you
+// read, Antonio 700 for headlines and labels. Code uses the system mono.
 const franklin = Libre_Franklin({
   subsets: ['latin'],
   weight: 'variable',
@@ -41,13 +39,20 @@ export const metadata: Metadata = {
     type: 'website',
     siteName: 'Ben Stewart',
     url: '/',
-    description: SITE_DESCRIPTION,
     images: [{ url: '/images/og-default.png', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     creator: '@benstewart__',
   },
+};
+
+export const viewport: Viewport = {
+  viewportFit: 'cover',
+  width: 'device-width',
+  initialScale: 1,
+  colorScheme: 'light',
+  themeColor: '#FFFFFF',
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -75,7 +75,7 @@ export function lineAt(lines, at) {
 }
 
 /**
- * Where in `line` (a raw source line) the rendered text `around` sits: used
+ * Where in `raw` (a raw source line) the rendered text `around` sits: used
  * to drop the cursor on the word that was clicked. Returns an offset into the
  * line, 0 when it can't tell.
  */

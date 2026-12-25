@@ -26,7 +26,7 @@ export type Post = {
   readingMinutes: number;
   /** `draft: true` in the metadata export: built, but hidden from every listing. */
   draft: boolean;
-  /** Field manual themes from the metadata export, first one is the chapter. */
+  /** Themes from the metadata export; the first one is the chapter. */
   themes: string[];
   /** One pull line from the post, from the metadata export's `quote`. */
   quote: string | null;
@@ -68,7 +68,6 @@ export async function getAllPosts(
 
   const files = entries
     .filter((entry) => entry.isFile() && entry.name === 'page.mdx')
-    .filter((entry) => path.resolve(entry.parentPath) !== path.resolve(dir))
     .map((entry) => ({
       slug: path.basename(entry.parentPath),
       filePath: path.join(entry.parentPath, entry.name),
@@ -122,11 +121,10 @@ export function pickPosts(posts: Post[], slugs: string[]): Post[] {
   });
 }
 
-/** Group label for posts with no date. */
 export const UNDATED = 'Undated';
 
 /**
- * Groups posts by publication year for the homepage archive (plan KTD6).
+ * Groups posts by publication year for the /posts listing.
  * Years run newest first; posts keep their input order within a year; posts
  * with no date go in a final "Undated" group.
  */

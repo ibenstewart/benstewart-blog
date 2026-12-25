@@ -2,8 +2,6 @@ import { Feed } from 'feed';
 import { getAllPosts } from '@/lib/posts';
 import { SITE_DESCRIPTION, SITE_URL } from '@/lib/site';
 
-const MAX_ITEMS = 50;
-
 // Built once at deploy from the files in app/posts; nothing here changes per request.
 export const dynamic = 'force-static';
 
@@ -31,7 +29,7 @@ export async function GET() {
     author,
   });
 
-  for (const post of posts.slice(0, MAX_ITEMS)) {
+  for (const post of posts.slice(0, 50)) {
     const url = `${SITE_URL}/posts/${post.slug}`;
     feed.addItem({
       title: post.metaTitle,

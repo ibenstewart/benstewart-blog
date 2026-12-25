@@ -3,12 +3,14 @@ import { pageMetadata } from '@/lib/site';
 import { formatNoteDate, getNotes, HANDLE, noteUrl } from '@/lib/notes';
 import { NoteText } from './NoteText';
 
-const notesDescription = "Ben Stewart's shorter thoughts from X on engineering leadership and AI, newest first.";
-
 const notes = getNotes();
 
 export const metadata: Metadata = notes.length
-  ? pageMetadata({ title: 'Notes', description: notesDescription, path: '/notes' })
+  ? pageMetadata({
+      title: 'Notes',
+      description: "Ben Stewart's shorter thoughts from X on engineering leadership and AI, newest first.",
+      path: '/notes',
+    })
   : { title: 'Notes', robots: { index: false, follow: false } };
 
 /**
