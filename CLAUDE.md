@@ -117,7 +117,7 @@ Available components in `mdx-components.tsx`:
 5. Run `npm run validate-posts` to confirm all required SEO fields, themes and quote are present, then `npm test` (the entry-number snapshot will show the new number; update it with `npx vitest run -u` if that's the only change)
 6. Commit and push to `main` (see Shipping); a new entry goes in with `draft: true` unless Ben has said publish
 
-**IMPORTANT:** Posts are automatically included in the sitemap, the `/posts` listing page, and the RSS feed — all derived from the filesystem via `lib/posts.ts`. The listing shows each post's display title and the `subtitle` metadata as its blurb. If adding a new top-level page (not a post), add the route to the `routes` array in `app/sitemap.ts`.
+**IMPORTANT:** Posts are automatically included in the sitemap, the `/posts` listing page, and the RSS feed — all derived from the filesystem via `lib/posts.ts`. The listing shows each post's display title and the `subtitle` metadata as its blurb. If adding a new top-level page (not a post), add the route to `ROUTE_HINTS` in `app/sitemap.ts`.
 
 ## Key Files
 - `app/layout.tsx` - Main layout, font, metadata

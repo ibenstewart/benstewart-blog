@@ -1,22 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { chapters, chapterOf, entryNumbers, locate, ordersFor, SITUATIONS, THEMES, toolsFor } from './manual';
 import { getAllPosts, type Post } from './posts';
+import { makePost } from './test-post';
 
-const post = (slug: string, date: string, themes: string[], extra: Partial<Post> = {}): Post => ({
-  slug,
-  title: slug,
-  metaTitle: slug,
-  subtitle: null,
-  description: null,
-  date,
-  readingMinutes: 3,
-  draft: false,
-  words: 600,
-  themes,
-  quote: null,
-  importDate: false,
-  ...extra,
-});
+const post = (slug: string, date: string, themes: string[], extra: Partial<Post> = {}) =>
+  makePost(slug, { date, themes, readingMinutes: 3, ...extra });
 
 describe('chapters', () => {
   it('files each post under its first theme and numbers by date within the chapter', () => {

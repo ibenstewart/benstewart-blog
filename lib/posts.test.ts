@@ -3,6 +3,7 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { getAllPosts, groupPostsByYear, pickPosts, type Post } from './posts';
+import { makePost } from './test-post';
 
 async function setupPostsDir() {
   const root = await mkdtemp(join(tmpdir(), 'posts-test-'));
@@ -136,6 +137,13 @@ describe('getAllPosts', () => {
     expect(posts.map((p) => p.slug)).toEqual(['new', 'tie-a', 'tie-b', 'old']);
   });
 
+  it('reads single-quoted dates and lastModified from the metadata block', async () => {
+    await writePost(postsDir, 'quoted', `export const metadata = { title: "Q", date: '2024-03-03', lastModified: '2024-09-09' };`);
+
+    const [post] = await getAllPosts(postsDir);
+    expect(post).toMatchObject({ date: '2024-03-03', lastModified: '2024-09-09' });
+  });
+
   it('returns a null date when metadata has no date', async () => {
     await writePost(postsDir, 'undated', `# Just a heading`);
 
@@ -201,7 +209,7 @@ describe('getAllPosts', () => {
     await writePost(
       postsDir,
       'tagged',
-      `export const metadata = { title: "T", date: "2023-09-18", themes: ["ai", "words"], quote: "Say \\"less\\"." };\n\nquote: "not this one"`,
+      `// quote: "not this one", themes: ["self"]\nexport const metadata = { title: "T", date: "2023-09-18", themes: ["ai", "words"], quote: "Say \\"less\\"." };`,
     );
     await writePost(postsDir, 'bare', `export const metadata = { title: "B", date: "2024-01-01" };`);
 
@@ -249,7 +257,8 @@ describe('getAllPosts', () => {
     it('excludes the metadata block, JSX tags, and fenced code blocks from the word count', async () => {
       const bodyWords = new Array(230).fill('word').join(' '); // exactly 1 min of real body words
       const codeFillerWords = new Array(1000).fill('codefiller').join(' '); // would alone push well past 1 min if counted
-      const descriptionFillerWords = new Array(100).fill('padding').join(' ');
+      const descriptionFillerWords = new Array(300).fill('padding').join(' '); // each filler alone would make it 2 min
+      const propFillerWords = new Array(300).fill('prop').join(' ');
       await writePost(
         postsDir,
         'stripped',
@@ -262,7 +271,7 @@ describe('getAllPosts', () => {
           '',
           '<PostHeader title="Title" slug="stripped" />',
           '',
-          '<PostSchema title="T" description="d" date="2024-01-01" slug="stripped" />',
+          `<PostSchema title="T" description="${propFillerWords}" date="2024-01-01" slug="stripped" />`,
           '',
           '```js',
           codeFillerWords,
@@ -273,28 +282,15 @@ describe('getAllPosts', () => {
       );
 
       const [post] = await getAllPosts(postsDir);
-      // If the metadata block, JSX tags, or fenced code block leaked into the
-      // count, 1000+ extra words would push this well past 1 minute.
+      // If the metadata block, a JSX tag or the code block leaked into the
+      // count, at least 300 extra words would make this 2 minutes or more.
       expect(post.readingMinutes).toBe(1);
     });
   });
 });
 
 describe('groupPostsByYear', () => {
-  const post = (slug: string, date: string | null): Post => ({
-    slug,
-    title: slug,
-    metaTitle: slug,
-    subtitle: null,
-    description: null,
-    date,
-    readingMinutes: 1,
-    draft: false,
-    words: 600,
-    themes: [],
-    quote: null,
-    importDate: false,
-  });
+  const post = (slug: string, date: string | null) => makePost(slug, { date });
 
   it('returns an empty array for no posts', () => {
     expect(groupPostsByYear([])).toEqual([]);
@@ -331,23 +327,9 @@ describe('groupPostsByYear', () => {
 });
 
 describe('pickPosts', () => {
-  const post = (slug: string): Post => ({
-    slug,
-    title: slug,
-    metaTitle: slug,
-    subtitle: null,
-    description: null,
-    date: '2024-01-01',
-    readingMinutes: 1,
-    draft: false,
-    words: 600,
-    themes: [],
-    quote: null,
-    importDate: false,
-  });
 
   it('returns posts in slug order and skips unknown slugs', () => {
-    const all = [post('a'), post('b'), post('c')];
+    const all = ['a', 'b', 'c'].map((slug) => makePost(slug));
     expect(pickPosts(all, ['c', 'missing', 'a']).map((p) => p.slug)).toEqual(['c', 'a']);
   });
 });

@@ -18,6 +18,8 @@ export type Post = {
   subtitle: string | null;
   description: string | null;
   date: string | null;
+  /** `lastModified` from the metadata export, for the sitemap when an entry has been updated. */
+  lastModified: string | null;
   /** Estimated reading time in minutes, floored at 1. */
   readingMinutes: number;
   /** `draft: true` in the metadata export: built, but hidden from every listing. */
@@ -110,6 +112,7 @@ export async function getAllPosts(
         subtitle: matchQuoted(content, 'subtitle'),
         description: matchQuoted(content, 'description'),
         date,
+        lastModified: metaBlock.match(/lastModified:\s*["'](\d{4}-\d{2}-\d{2})["']/)?.[1] ?? null,
         readingMinutes: readingMinutesFor(words),
         draft: isDraft(content),
         words,
