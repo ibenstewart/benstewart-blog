@@ -13,8 +13,8 @@ while read -r local_ref local_sha remote_ref remote_sha; do
     echo "pre-push: you're pushing $local_ref, but HEAD is somewhere else. Check out what you're pushing so the checks test it." >&2
     exit 1
   fi
-  if ! git diff --quiet HEAD --; then
-    echo "pre-push: uncommitted changes would be checked instead of what's being pushed. Commit or stash them first." >&2
+  if [ -n "$(git status --porcelain)" ]; then
+    echo "pre-push: uncommitted or untracked files would be checked instead of what's being pushed. Commit, stash or delete them first." >&2
     exit 1
   fi
 

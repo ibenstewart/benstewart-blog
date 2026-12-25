@@ -39,7 +39,7 @@ export function visibility(files) {
 export function approvedSlugs(messages) {
   const slugs = new Set();
   for (const message of messages) {
-    for (const match of message.matchAll(/^Publish:\s*([a-z0-9-]+)\s*$/gim)) {
+    for (const match of message.matchAll(/^Publish:[ \t]*([a-z0-9-]+)[ \t]*$/gim)) {
       slugs.add(match[1].toLowerCase());
     }
   }

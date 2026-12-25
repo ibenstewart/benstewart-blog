@@ -18,7 +18,6 @@
   "dependencies": {
     "@next/mdx": "15.5.29",
     "@tailwindcss/postcss": "^4.1.8",
-    "@types/mdx": "^2.0.13",
     "@vercel/analytics": "^1.6.1",
     "feed": "^5.2.1",
     "image-size": "^2.3.0",

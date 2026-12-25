@@ -42,4 +42,8 @@ describe('publish guard', () => {
   it('reads Publish lines only at the start of a line', () => {
     expect([...approvedSlugs(['We should Publish: a later', 'publish: B\nPublish: c'])].sort()).toEqual(['b', 'c']);
   });
+
+  it('needs the slug on the same line as Publish:', () => {
+    expect([...approvedSlugs(['Publish:\nmy-entry'])]).toEqual([]);
+  });
 });

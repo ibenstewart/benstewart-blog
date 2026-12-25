@@ -1,35 +1,12 @@
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fleerob%2Fnext-mdx-blog)
+# benstewart.ai
 
-# next-mdx-blog
-
-This is a blog template built with:
-
-- **Framework**: [Next.js](https://nextjs.org)
-- **Deployment**: [Vercel](https://vercel.com)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com)
-- **Analytics**: [Vercel Analytics](https://vercel.com/analytics)
-- **Database** (Optional): [Postgres](https://vercel.com/postgres)
-
-## Running Locally
-
-This application requires Node.js v18.17+.
+Ben Stewart's site: field reports on leading engineering teams through AI. Next.js 15 (App Router), MDX entries in `app/posts/<slug>/page.mdx`, Tailwind CSS v4, deployed on Vercel.
 
 ```bash
-git clone https://github.com/leerob/next-mdx-blog.git
-cd next-mdx-blog
-pnpm install
-pnpm dev
+npm install
+npm run dev     # the site on localhost:3000
+npm run write   # the writing desk: edit an entry with the page live beside it
+npm run check   # everything the pre-push hook runs before a push to main
 ```
 
-## Database (Optional)
-
-Create a `.env.local` file with your `POSTGRES_URL` environment variable to store redirects.
-
-```sql
-CREATE TABLE redirects (
-  id SERIAL PRIMARY KEY,
-  source VARCHAR(255) NOT NULL,
-  destination VARCHAR(255) NOT NULL,
-  permanent BOOLEAN NOT NULL
-);
-```
+How the site is built, the house style and how changes ship are in [CLAUDE.md](CLAUDE.md).
