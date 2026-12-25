@@ -1,13 +1,18 @@
 import { SITE_DESCRIPTION, SITE_URL } from '@/lib/site';
 
-export const PERSON_ID = 'https://www.benstewart.ai/#person';
-export const WEBSITE_ID = 'https://www.benstewart.ai/#website';
+export const PERSON_ID = `${SITE_URL}/#person`;
+export const WEBSITE_ID = `${SITE_URL}/#website`;
 
 const SAME_AS = [
   'https://www.linkedin.com/in/ben-stewart-90944595/',
   'https://github.com/ibenstewart',
   'https://x.com/benstewart__',
 ];
+
+/** One JSON-LD block. `<` is escaped so no string in it can close the script. */
+function JsonLdScript({ data }: { data: object }) {
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />;
+}
 
 type ArticleJsonLdProps = {
   title: string;
@@ -39,14 +44,14 @@ export function ArticleJsonLd({ title, description, date, lastModified, url, ima
       '@type': 'Person',
       '@id': PERSON_ID,
       name: 'Ben Stewart',
-      url: 'https://www.benstewart.ai/bio',
+      url: `${SITE_URL}/bio`,
       sameAs: SAME_AS,
     },
     publisher: {
       '@type': 'Person',
       '@id': PERSON_ID,
       name: 'Ben Stewart',
-      url: 'https://www.benstewart.ai',
+      url: SITE_URL,
     },
     isPartOf: { '@type': 'WebSite', '@id': WEBSITE_ID },
     inLanguage: 'en-GB',
@@ -55,12 +60,7 @@ export function ArticleJsonLd({ title, description, date, lastModified, url, ima
     ...(keywords && keywords.length > 0 ? { keywords: keywords.join(', ') } : {}),
   };
 
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
-    />
-  );
+  return <JsonLdScript data={jsonLd} />;
 }
 
 type FAQItem = { question: string; answer: string };
@@ -76,12 +76,7 @@ export function FAQJsonLd({ faqs }: FAQJsonLdProps) {
       acceptedAnswer: { '@type': 'Answer', text: answer },
     })),
   };
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
-    />
-  );
+  return <JsonLdScript data={jsonLd} />;
 }
 
 export function PersonJsonLd() {
@@ -90,7 +85,7 @@ export function PersonJsonLd() {
     '@type': 'Person',
     '@id': PERSON_ID,
     name: 'Ben Stewart',
-    url: 'https://www.benstewart.ai',
+    url: SITE_URL,
     description: 'Engineering leader in Glasgow. Writes field reports on leading engineering teams through AI.',
     knowsAbout: ['Engineering leadership', 'AI adoption in engineering teams', 'Software delivery'],
     jobTitle: 'VP of Engineering',
@@ -101,12 +96,7 @@ export function PersonJsonLd() {
     sameAs: SAME_AS,
   };
 
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
-    />
-  );
+  return <JsonLdScript data={jsonLd} />;
 }
 
 export function WebsiteJsonLd() {
@@ -115,7 +105,7 @@ export function WebsiteJsonLd() {
     '@type': 'WebSite',
     '@id': WEBSITE_ID,
     name: 'Ben Stewart',
-    url: 'https://www.benstewart.ai',
+    url: SITE_URL,
     inLanguage: 'en-GB',
     description: SITE_DESCRIPTION,
     author: {
@@ -125,12 +115,7 @@ export function WebsiteJsonLd() {
     },
   };
 
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
-    />
-  );
+  return <JsonLdScript data={jsonLd} />;
 }
 
 /**
@@ -147,10 +132,5 @@ export function ProfilePageJsonLd() {
     isPartOf: { '@id': WEBSITE_ID },
   };
 
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
-    />
-  );
+  return <JsonLdScript data={jsonLd} />;
 }

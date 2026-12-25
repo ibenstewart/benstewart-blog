@@ -24,9 +24,9 @@ import net from 'node:net';
 import { dirname, extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { THEMES, parseThemes } from '../../lib/manual-data.mjs';
-import { extractMetadataBlock, isDraft, matchQuoted, matchQuotedProp } from '../../lib/mdx-parsing.mjs';
+import { countWords, extractMetadataBlock } from '../../lib/mdx-parsing.mjs';
+import { getFields } from './fields.mjs';
 import { checkPost } from '../validate-posts.mjs';
-import { countWords } from './house-style.mjs';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const PREFIX = '/__write';
@@ -111,13 +111,13 @@ export function createDesk({ repo = REPO, postsDir = join(repo, 'app', 'posts'),
     const all = await Promise.all(
       (await slugs()).map(async (slug) => {
         const content = await readFile(fileFor(slug), 'utf-8');
-        const block = extractMetadataBlock(content) ?? '';
-        const theme = (parseThemes(block) ?? [])[0];
+        const fields = getFields(content);
+        const theme = (parseThemes(extractMetadataBlock(content) ?? '') ?? [])[0];
         return {
           slug,
-          title: matchQuotedProp(content, 'PostHeader', 'title') ?? matchQuoted(block, 'title') ?? slug,
-          date: block.match(/date:\s*["'](\d{4}-\d{2}-\d{2})["']/)?.[1] ?? null,
-          draft: isDraft(content),
+          title: fields.displayTitle ?? fields.seoTitle ?? slug,
+          date: fields.date,
+          draft: fields.draft,
           words: countWords(content),
           chapter: THEMES.find((t) => t.id === theme)?.name ?? null,
         };

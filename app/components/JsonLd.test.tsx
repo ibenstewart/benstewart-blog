@@ -11,9 +11,7 @@ import {
 function readJsonLd(container: HTMLElement) {
   const script = container.querySelector('script[type="application/ld+json"]');
   if (!script) throw new Error('no JSON-LD script tag rendered');
-  // Reverse the < escape so JSON.parse can read it back.
-  const text = script.innerHTML.replace(/\\u003c/g, '<');
-  return { raw: script.innerHTML, parsed: JSON.parse(text) };
+  return { raw: script.innerHTML, parsed: JSON.parse(script.innerHTML) };
 }
 
 describe('ArticleJsonLd', () => {

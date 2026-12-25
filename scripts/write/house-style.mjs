@@ -6,7 +6,8 @@
  *
  * Runs in the browser (the writing desk) and under Node (tests).
  */
-import { extractMetadataBlock, findMetadataBlockEnd, matchQuoted } from '../../lib/mdx-parsing.mjs';
+import { countWords, extractMetadataBlock, findMetadataBlockEnd, matchQuoted, readingMinutes } from '../../lib/mdx-parsing.mjs';
+import { norm } from './locate.mjs';
 
 /** Same length as `text`, with everything matching `pattern` blanked to spaces (newlines kept). */
 function blank(text, pattern) {
@@ -101,24 +102,7 @@ export function openComponent(content) {
 }
 
 /** Lowercase, straight quotes, no markdown emphasis, single spaces: for "is this line in the post?". */
-export function flatten(text) {
-  return text
-    .replace(/[‘’]/g, "'")
-    .replace(/[“”]/g, '"')
-    .replace(/[*_`]/g, '')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .toLowerCase();
-}
-
-/** Body words, counted the way lib/posts.ts counts them for the entry's meta line. */
-export function countWords(content) {
-  let body = content;
-  const block = extractMetadataBlock(content);
-  if (block) body = body.replace(block, '');
-  body = body.replace(/```[\s\S]*?```/g, ' ').replace(/<[^>]+>/g, ' ');
-  return body.split(/\s+/).filter(Boolean).length;
-}
+export const flatten = (text) => norm(text.replace(/[*_`]/g, ''));
 
 /**
  * Checks a post against the guide. Returns:
@@ -188,7 +172,7 @@ export function checkStyle(content) {
     notes,
     stats: {
       words,
-      minutes: Math.max(1, Math.round(words / 230)),
+      minutes: readingMinutes(words),
       swears: [...prose.matchAll(SWEARS)].length,
       emphasis: [...content.matchAll(/<(?:KeyPoint|Callout)\b/g)].length,
       hasTLDR: /<TLDR\b/.test(content),

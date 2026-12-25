@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { extractMetadataBlock } from '../lib/mdx-parsing.mjs';
+import { isDraft } from '../lib/mdx-parsing.mjs';
 
 /**
  * Every page loads with no console errors, no sideways scroll and no broken
@@ -16,7 +16,7 @@ function publishedSlugs() {
   return readdirSync(dir, { withFileTypes: true })
     .filter((d) => d.isDirectory() && existsSync(path.join(dir, d.name, 'page.mdx')))
     .map((d) => d.name)
-    .filter((slug) => !/\bdraft:\s*true\b/.test(extractMetadataBlock(readFileSync(path.join(dir, slug, 'page.mdx'), 'utf-8')) ?? ''))
+    .filter((slug) => !isDraft(readFileSync(path.join(dir, slug, 'page.mdx'), 'utf-8')))
     .sort();
 }
 

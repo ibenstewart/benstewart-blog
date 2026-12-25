@@ -9,6 +9,8 @@
 import {
   extractMetadataBlock,
   findMetadataBlockEnd,
+  isDraft,
+  matchDate,
   matchQuoted,
   matchQuotedProp,
 } from '../../lib/mdx-parsing.mjs';
@@ -40,8 +42,8 @@ export function getFields(content) {
     subtitle: matchQuoted(block, 'subtitle'),
     description: matchQuoted(block, 'description'),
     quote: matchQuoted(block, 'quote'),
-    date: block.match(/date:\s*["'](\d{4}-\d{2}-\d{2})["']/)?.[1] ?? null,
-    draft: /\bdraft:\s*true\b/.test(block),
+    date: matchDate(block),
+    draft: isDraft(content),
   };
 }
 

@@ -2,11 +2,13 @@ import { promises as fs } from 'fs';
 import path from 'path';
 import { parseThemes } from './manual-data.mjs';
 import {
+  countWords,
   extractMetadataBlock,
   isDraft,
+  matchDate,
   matchQuoted,
   matchQuotedProp,
-  stripFencedCodeBlocks,
+  readingMinutes,
 } from './mdx-parsing.mjs';
 
 export type Post = {
@@ -49,25 +51,6 @@ export function formatUkDate(date: string | null): string | null {
 }
 
 /**
- * Counts the words in the post body: strips the metadata export block, JSX
- * tags, and fenced code blocks first.
- */
-function countWords(content: string): number {
-  let body = content;
-  const metaBlock = extractMetadataBlock(content);
-  if (metaBlock) body = body.replace(metaBlock, '');
-
-  body = stripFencedCodeBlocks(body).replace(/<[^>]+>/g, ' ');
-
-  return body.split(/\s+/).filter(Boolean).length;
-}
-
-/** Reading time at 230 wpm, rounded to the nearest minute with a floor of 1. */
-function readingMinutesFor(words: number): number {
-  return Math.max(1, Math.round(words / 230));
-}
-
-/**
  * Reads every post's page.mdx and returns the parsed frontmatter-style
  * metadata, sorted newest first (ties broken by title). This is the single
  * source of truth for the posts listing, the RSS feed, and post navigation.
@@ -100,8 +83,7 @@ export async function getAllPosts(
       const title = postHeaderTitle ?? (headingMatch ? headingMatch[1] : metaTitle);
       if (!title) return null;
       const metaBlock = extractMetadataBlock(content) ?? '';
-      const words = countWords(content);
-      const date = content.match(/date:\s*["'](\d{4}-\d{2}-\d{2})["']/)?.[1] ?? null;
+      const date = matchDate(metaBlock);
 
       return {
         slug,
@@ -111,7 +93,7 @@ export async function getAllPosts(
         description: matchQuoted(content, 'description'),
         date,
         lastModified: metaBlock.match(/lastModified:\s*["'](\d{4}-\d{2}-\d{2})["']/)?.[1] ?? null,
-        readingMinutes: readingMinutesFor(words),
+        readingMinutes: readingMinutes(countWords(content)),
         draft: isDraft(content),
         themes: parseThemes(metaBlock) ?? [],
         quote: matchQuoted(metaBlock, 'quote'),

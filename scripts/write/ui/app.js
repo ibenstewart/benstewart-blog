@@ -10,6 +10,7 @@ import { diffParagraphs, diffWords } from '../diff.mjs';
 import { bodyStart, getFields, setField } from '../fields.mjs';
 import { RULE_NAMES, checkStyle, openComponent } from '../house-style.mjs';
 import { findLine, lineAt, norm, offsetInLine, visibleLines } from '../locate.mjs';
+import { findMetadataBlockEnd } from '../../../lib/mdx-parsing.mjs';
 
 const $ = (id) => document.getElementById(id);
 const body = $('body');
@@ -220,10 +221,9 @@ function paint() {
   for (const m of text.matchAll(/\]\([^)\n]*\)|!\[/g)) mark(m.index, m.index + m[0].length, DIM);
   for (const m of text.matchAll(/<\/?[A-Za-z][^>]*>/g)) mark(m.index, m.index + m[0].length, TAG);
   for (const m of text.matchAll(/```[\s\S]*?(?:```|$)/g)) mark(m.index, m.index + m[0].length, DIM);
-  if (S.head === 0) {
-    const meta = bodyStart(S.content);
-    const from = S.content.indexOf('export const metadata');
-    if (meta !== -1 && $('raw').checked) mark(from, text.indexOf('};', from) + 2, DIM);
+  if (S.head === 0 && $('raw').checked) {
+    const end = findMetadataBlockEnd(S.content);
+    if (end !== -1) mark(S.content.indexOf('export const metadata'), end, DIM);
   }
   for (const note of S.notes) if (note.start >= 0) or(note.start - S.head, note.end - S.head, NOTE);
   if (S.flash) or(S.flash.start, S.flash.end, FLASH);
@@ -714,16 +714,20 @@ function moveChoice(list, by) {
 
 $('insert-btn').onclick = () => openInsert();
 $('insert-filter').addEventListener('input', listInserts);
-$('insert-filter').addEventListener('keydown', (event) => {
-  if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-    event.preventDefault();
-    moveChoice($('insert-list'), event.key === 'ArrowDown' ? 1 : -1);
-  } else if (event.key === 'Enter') {
-    event.preventDefault();
-    const chosen = $('insert-list').querySelector('[aria-selected="true"]');
-    if (chosen) insert(chosen.item);
-  }
-});
+/** Up, Down and Enter in a filter box move through its list and pick from it. */
+function listKeys(list, choose) {
+  return (event) => {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      moveChoice(list, event.key === 'ArrowDown' ? 1 : -1);
+    } else if (event.key === 'Enter') {
+      event.preventDefault();
+      const chosen = list.querySelector('[aria-selected="true"]');
+      if (chosen) choose(chosen);
+    }
+  };
+}
+$('insert-filter').addEventListener('keydown', listKeys($('insert-list'), (chosen) => insert(chosen.item)));
 $('insert-filter').addEventListener('blur', () => {
   $('insert').hidden = true;
 });
@@ -760,16 +764,7 @@ function pick(slug) {
 
 $('entry-btn').onclick = openPicker;
 $('picker-filter').addEventListener('input', listEntries);
-$('picker-filter').addEventListener('keydown', (event) => {
-  if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-    event.preventDefault();
-    moveChoice($('picker-list'), event.key === 'ArrowDown' ? 1 : -1);
-  } else if (event.key === 'Enter') {
-    event.preventDefault();
-    const chosen = $('picker-list').querySelector('[aria-selected="true"]');
-    if (chosen) pick(chosen.slug);
-  }
-});
+$('picker-filter').addEventListener('keydown', listKeys($('picker-list'), (chosen) => pick(chosen.slug)));
 $('picker').addEventListener('click', (event) => event.target === $('picker') && $('picker').close());
 
 /* ---------- The preview ---------- */
@@ -778,12 +773,7 @@ const BLOCKS = 'p,li,h1,h2,h3,h4,h5,h6,blockquote,figcaption,pre,td,th,summary';
 
 /** Called on a timer: the frame's document is replaced on every full navigation. */
 function hookPreview() {
-  let doc;
-  try {
-    doc = frame.contentDocument;
-  } catch {
-    return;
-  }
+  const doc = frame.contentDocument;
   if (!doc?.body) return;
   if (!doc.__desk) {
     doc.__desk = true;
@@ -851,12 +841,7 @@ function setHere(el) {
 
 /** Marks, and scrolls to, the paragraph in the preview that the cursor is in. */
 function markPreview({ follow = true } = {}) {
-  let doc;
-  try {
-    doc = frame.contentDocument;
-  } catch {
-    return;
-  }
+  const doc = frame.contentDocument;
   const main = doc?.querySelector('main');
   if (!main || document.activeElement !== body) return;
   const lines = visibleLines(body.value);
@@ -913,8 +898,7 @@ for (const button of document.querySelectorAll('[data-width]')) {
     layoutFrame();
   };
 }
-for (const button of document.querySelectorAll('[data-view]')) {
-  if (button.tagName !== 'BUTTON') continue;
+for (const button of document.querySelectorAll('button[data-view]')) {
   button.onclick = () => {
     document.querySelector('main.desk').dataset.view = button.dataset.view;
     document.querySelectorAll('button[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b === button)));

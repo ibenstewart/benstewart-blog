@@ -9,7 +9,6 @@ export function norm(text) {
   return text
     .replace(/[‘’]/g, "'")
     .replace(/[“”]/g, '"')
-    .replace(/ /g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
     .toLowerCase();

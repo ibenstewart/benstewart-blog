@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import {
   extractMetadataBlock,
   findMetadataBlockEnd,
+  isDraft,
   matchQuoted,
   matchQuotedProp,
   matchQuotedPropInTag,
@@ -150,7 +151,7 @@ export function checkManualRefs(postDirs, published) {
  */
 export async function checkPost(slug, content, postDirs) {
   const postErrors = [];
-  const metaBlock = extractMetadataBlock(content, { includeExportPrefix: false });
+  const metaBlock = extractMetadataBlock(content);
 
   if (!metaBlock) return { errors: ['no metadata export found'], draft: false };
 
@@ -198,7 +199,7 @@ export async function checkPost(slug, content, postDirs) {
 
   postErrors.push(...checkPostHeaderFormat(bodyContent, slug));
   postErrors.push(...checkManualMetadata(metaBlock));
-  const draft = /\bdraft:\s*true\b/.test(metaBlock);
+  const draft = isDraft(content);
 
   if (!bodyContent.includes('<PostSchema')) {
     postErrors.push('missing <PostSchema> component');
