@@ -15,7 +15,8 @@ const item = (over: Record<string, unknown>) => ({
 describe('import-x-archive', () => {
   it('reads the archive file format', () => {
     const src = 'window.YTD.tweets.part0 = [' + JSON.stringify(item({})) + ']';
-    expect(parseArchive(src)).toHaveLength(1);
+    const [parsed] = parseArchive(src);
+    expect(parsed.tweet.full_text).toBe('Test note one');
   });
 
   it('keeps own posts and self-replies, drops reposts, replies to others and bare links', () => {

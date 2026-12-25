@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { chapters, chapterOf, entryNumbers, locate, ordersFor, SITUATIONS, THEMES, toolsFor } from './manual';
+import { chapters, chapterOf, entryNumbers, locate, ordersFor, SITUATIONS, toolsFor } from './manual';
 import { getAllPosts, type Post } from './posts';
 import { makePost } from './test-post';
 
@@ -14,7 +14,7 @@ describe('chapters', () => {
       post('p', '2023-01-01', ['people']),
     ];
     const chs = chapters(posts);
-    expect(chs.map((c) => c.theme.id)).toEqual(THEMES.map((t) => t.id));
+    expect(chs.map((c) => c.theme.id)).toEqual(['people', 'words', 'breaks', 'ai', 'self']);
     const ai = chs.find((c) => c.theme.id === 'ai')!;
     expect(ai.entries.map((e) => [e.post.slug, e.number])).toEqual([['a', '4.1'], ['b', '4.2']]);
     expect(entryNumbers(posts).get('p')).toBe('1.1');
@@ -32,7 +32,7 @@ describe('chapters', () => {
   });
 
   it('sends a post with no known theme to the first chapter', () => {
-    expect(chapterOf(post('x', '2024-01-01', [])).id).toBe(THEMES[0].id);
+    expect(chapterOf(post('x', '2024-01-01', [])).id).toBe('people');
   });
 });
 

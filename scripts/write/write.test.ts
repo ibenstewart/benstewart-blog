@@ -251,6 +251,9 @@ describe('the desk server', () => {
     await mkdir(path.join(dir, 'app', 'posts', 'my-post'), { recursive: true });
     await writeFile(file(), POST);
     await writeFile(path.join(dir, 'secret.txt'), 'keep out');
+    await writeFile(path.join(dir, 'secret.mjs'), 'export const keepOut = true;');
+    await mkdir(path.join(dir, 'scripts', 'write'), { recursive: true });
+    await writeFile(path.join(dir, 'scripts', 'write', 'ok.mjs'), 'export const ok = true;');
     server = createDesk({ repo: dir, claude: '' });
     await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));
     base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
@@ -320,8 +323,14 @@ describe('the desk server', () => {
   });
 
   it('serves its own files and nothing else from the repo', async () => {
-    expect((await fetch(`${base}/__write/src/secret.txt`)).status).toBe(404);
-    expect((await fetch(`${base}/__write/src/scripts/write/%2e%2e/%2e%2e/secret.txt`)).status).toBe(404);
+    // A raw request, so the client can't tidy the .. segments away first.
+    const raw = (path: string) =>
+      new Promise<number>((done, fail) => {
+        http.get({ host: '127.0.0.1', port: new URL(base).port, path }, (res) => (res.resume(), done(res.statusCode ?? 0))).on('error', fail);
+      });
+    expect(await raw('/__write/src/secret.mjs')).toBe(404);
+    expect(await raw('/__write/src/scripts/write/../../secret.mjs')).toBe(404);
+    expect(await raw('/__write/src/scripts/write/ok.mjs')).toBe(200);
   });
 
   it('lets the site it passes through be shown in the preview frame', async () => {

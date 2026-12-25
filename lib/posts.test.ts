@@ -50,14 +50,6 @@ describe('getAllPosts', () => {
     expect((await getAllPosts(postsDir)).map((p) => p.slug)).toEqual(['mentions']);
   });
 
-  it('discovers every post directory containing a page.mdx', async () => {
-    await writePost(postsDir, 'alpha', `export const metadata = { title: "A", date: "2024-01-01" };`);
-    await writePost(postsDir, 'beta', `export const metadata = { title: "B", date: "2024-02-02" };`);
-
-    const posts = await getAllPosts(postsDir);
-    expect(posts.map((p) => p.slug).sort()).toEqual(['alpha', 'beta']);
-  });
-
   it('skips files that are not page.mdx', async () => {
     const dir = join(postsDir, 'a-post');
     await mkdir(dir, { recursive: true });

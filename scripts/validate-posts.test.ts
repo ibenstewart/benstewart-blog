@@ -1,4 +1,7 @@
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { isDraft } from '../lib/mdx-parsing.mjs';
 import { checkManualMetadata, checkManualRefs, checkPostHeaderFormat } from './validate-posts.mjs';
 
 describe('checkPostHeaderFormat', () => {
@@ -97,8 +100,12 @@ describe('checkManualMetadata', () => {
 describe('checkManualRefs', () => {
   it('passes against the real posts and fails for a missing or draft post', async () => {
     const { manualSlugRefs } = await import('../lib/manual-data.mjs');
+    const postsDir = path.join(process.cwd(), 'app', 'posts');
+    const dirs = readdirSync(postsDir).filter((d) => existsSync(path.join(postsDir, d, 'page.mdx')));
+    const published = new Set(dirs.filter((d) => !isDraft(readFileSync(path.join(postsDir, d, 'page.mdx'), 'utf-8'))));
+    expect(checkManualRefs(dirs, published)).toEqual([]);
+
     const slugs = [...new Set(manualSlugRefs().map((r: { slug: string }) => r.slug))] as string[];
-    expect(checkManualRefs(slugs, new Set(slugs))).toEqual([]);
 
     const [gone, drafted, ...rest] = slugs;
     const errors = checkManualRefs([drafted, ...rest], new Set(rest));
