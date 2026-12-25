@@ -299,6 +299,26 @@ describe('the desk server', () => {
     expect((await put('my-post', { content: 'x', force: true }, { 'content-type': 'text/plain' })).status).toBe(403);
   });
 
+  it('refuses a site that has pointed its own name at this machine', async () => {
+    // fetch() can't set Host, so speak HTTP directly, as a rebound page would.
+    const { port } = new URL(base);
+    const send = (method: string, headers: Record<string, string>) =>
+      new Promise<number>((done, fail) => {
+        const req = http.request({ host: '127.0.0.1', port, method, path: '/__write/api/entry/my-post', headers }, (res) => {
+          res.resume();
+          done(res.statusCode ?? 0);
+        });
+        req.on('error', fail);
+        req.end(method === 'PUT' ? JSON.stringify({ content: 'pwned', force: true }) : undefined);
+      });
+    const evil = `evil.example:${port}`;
+    expect(await send('GET', { host: evil })).toBe(403);
+    expect(await send('PUT', { host: evil, origin: `http://${evil}`, 'content-type': 'application/json' })).toBe(403);
+    expect(await send('PUT', { host: `127.0.0.1:${port}`, origin: 'null', 'content-type': 'application/json' })).toBe(403);
+    expect(await send('GET', { host: `localhost:${port}` })).toBe(200);
+    expect(await readFile(file(), 'utf-8')).not.toBe('pwned');
+  });
+
   it('serves its own files and nothing else from the repo', async () => {
     expect((await fetch(`${base}/__write/src/secret.txt`)).status).toBe(404);
     expect((await fetch(`${base}/__write/src/scripts/write/%2e%2e/%2e%2e/secret.txt`)).status).toBe(404);

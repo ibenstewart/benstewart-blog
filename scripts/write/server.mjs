@@ -33,6 +33,17 @@ const PREFIX = '/__write';
 const SLUG = /^[a-z0-9][a-z0-9-]*$/;
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml' };
 
+const LOOPBACK = new Set(['localhost', '127.0.0.1', '[::1]']);
+
+/** True when a URL (an Origin, or http:// plus a Host header) names this machine. */
+function isLocal(url) {
+  try {
+    return LOOPBACK.has(new URL(url).hostname);
+  } catch {
+    return false;
+  }
+}
+
 const hashOf = (text) => createHash('sha1').update(text).digest('hex');
 
 function json(res, status, body) {
@@ -140,8 +151,7 @@ export function createDesk({ repo = REPO, postsDir = join(repo, 'app', 'posts'),
     const mutating = req.method !== 'GET';
     if (mutating) {
       // A page on another site must not be able to write files through this server.
-      const origin = req.headers.origin;
-      if (!origin || new URL(origin).host !== req.headers.host || !/application\/json/.test(req.headers['content-type'] ?? '')) {
+      if (!isLocal(req.headers.origin) || new URL(req.headers.origin).host !== req.headers.host || !/application\/json/.test(req.headers['content-type'] ?? '')) {
         return json(res, 403, { error: 'forbidden' });
       }
     }
@@ -251,6 +261,9 @@ export function createDesk({ repo = REPO, postsDir = join(repo, 'app', 'posts'),
   }
 
   const server = http.createServer(async (req, res) => {
+    // DNS rebinding: a hostile site can point its own name at 127.0.0.1, so its
+    // requests arrive with a matching Origin and Host. Only answer loopback names.
+    if (!isLocal(`http://${req.headers.host}`)) return json(res, 403, { error: 'forbidden' });
     const path = new URL(req.url, 'http://x').pathname;
     try {
       if (path === PREFIX) {
@@ -270,7 +283,7 @@ export function createDesk({ repo = REPO, postsDir = join(repo, 'app', 'posts'),
 
   // Fast Refresh talks over a websocket; pass the upgrade straight through.
   server.on('upgrade', (req, socket, head) => {
-    if (!next) return socket.destroy();
+    if (!next || !isLocal(`http://${req.headers.host}`)) return socket.destroy();
     const upstream = net.connect(Number(next.port), next.hostname, () => {
       const lines = [`${req.method} ${req.url} HTTP/1.1`];
       for (let i = 0; i < req.rawHeaders.length; i += 2) lines.push(`${req.rawHeaders[i]}: ${req.rawHeaders[i + 1]}`);
@@ -352,7 +365,7 @@ async function main() {
     while (!(await portFree(nextPort))) nextPort++;
     nextUrl = `http://127.0.0.1:${nextPort}`;
     console.log(`  Starting the site (next dev) on port ${nextPort}…`);
-    child = spawn(process.execPath, [join(REPO, 'node_modules', 'next', 'dist', 'bin', 'next'), 'dev', '--turbopack', '-p', String(nextPort)], {
+    child = spawn(process.execPath, [join(REPO, 'node_modules', 'next', 'dist', 'bin', 'next'), 'dev', '--turbopack', '-p', String(nextPort), '-H', '127.0.0.1'], {
       cwd: REPO,
       stdio: ['ignore', 'pipe', 'pipe'],
       env: process.env,
