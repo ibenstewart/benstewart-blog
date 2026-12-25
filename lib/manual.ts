@@ -8,7 +8,7 @@ import * as data from './manual-data.mjs';
  */
 
 export type ThemeId = 'people' | 'words' | 'breaks' | 'ai' | 'self';
-export type Theme = { id: ThemeId; name: string; colour: string };
+export type Theme = { id: ThemeId; name: string };
 export type Situation = { id: string; label: string; path: [slug: string, why: string][] };
 export type Tool = { id: string; name: string; slug: string; line: string };
 
@@ -74,6 +74,3 @@ export function ordersFor(slug: string) {
 export function toolsFor(slug: string): Tool[] {
   return TOOLS.filter((t) => t.slug === slug);
 }
-
-/** Where an entry lives. */
-export const entryHref = (slug: string) => `/posts/${slug}`;

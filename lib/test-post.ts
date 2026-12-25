@@ -11,7 +11,6 @@ export const makePost = (slug: string, extra: Partial<Post> = {}): Post => ({
   lastModified: null,
   readingMinutes: 1,
   draft: false,
-  words: 600,
   themes: [],
   quote: null,
   importDate: false,

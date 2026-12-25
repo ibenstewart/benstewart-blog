@@ -19,9 +19,9 @@ import { isDraft } from '../lib/mdx-parsing.mjs';
 const POSTS_DIR = fileURLToPath(new URL('../app/posts', import.meta.url));
 const LISTINGS = ['/', '/posts', '/feed.xml', '/sitemap.xml', '/sitemap.md'];
 
-/** Hidden slugs that appear in a listing's body. */
-export function leakedDrafts(body, drafts) {
-  return drafts.filter((slug) => body.includes(`/posts/${slug}`));
+/** Hidden slugs linked from a listing's body (a link to foo-bar is not a link to foo). */
+function leakedDrafts(body, drafts) {
+  return drafts.filter((slug) => new RegExp(`/posts/${slug}(?![a-z0-9-])`).test(body));
 }
 
 async function posts() {

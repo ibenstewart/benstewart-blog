@@ -166,7 +166,7 @@ Hard-won knowledge from working in this repo. Read before touching posts or meta
 - **Breakpoints:** use the inclusive custom variants `tab` (1080px), `cards` (960px), `mob` (760px) and `tight` (380px). Do not use `sm`/`md`/`lg` or `max-[...]`.
 - **CSS layering:** custom CSS that targets elements which also carry utilities goes in `@layer components` or `@layer base`; unlayered CSS beats every Tailwind utility in v4.
 - **Motion:** colour changes on hover and arrows nudge 4px (`nudge`, plus `nudge-back` when it points left). Nothing else moves. Any new animation needs a `prefers-reduced-motion` variant.
-- **Links:** `.text-link` (`textLinkClass` in `app/components/TextLink.tsx`): ink text, 3px cone underline, `cone-deep` on hover.
+- **Links:** `.text-link` in `globals.css`: ink text, 3px cone underline, `cone-deep` on hover.
 - **Colour tokens:** `paper`, `raise`, `ink`, `body`, `grey`, `rule`, `cone`, `cone-deep`, `pale`. `cone` is a fill only (3:1 on white); orange text is always `cone-deep`. Text on a `cone` fill is `ink`.
 - **Security headers and CSP** live in `next.config.ts`. A new embed, image host or script must be added to the CSP or production will block it.
 - **Code blocks:** fences with a language are syntax-highlighted; unlabelled fences render as plain ink. Every block gets a Copy button.

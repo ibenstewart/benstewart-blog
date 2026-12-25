@@ -70,12 +70,11 @@ describe('mdx-components <a>', () => {
 
 describe('mdx-components <pre> (fenced code)', () => {
   const Pre = components.pre;
-  const Code = components.code;
 
   function renderFence(source: string, className?: string) {
     const { container } = render(
       <Pre>
-        <Code className={className}>{source}</Code>
+        <code className={className}>{source}</code>
       </Pre>,
     );
     const pre = container.querySelector('pre');

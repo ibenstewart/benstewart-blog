@@ -24,8 +24,6 @@ export type Post = {
   readingMinutes: number;
   /** `draft: true` in the metadata export: built, but hidden from every listing. */
   draft: boolean;
-  /** Body word count (metadata, JSX and code blocks left out). */
-  words: number;
   /** Field manual themes from the metadata export, first one is the chapter. */
   themes: string[];
   /** One pull line from the post, from the metadata export's `quote`. */
@@ -115,7 +113,6 @@ export async function getAllPosts(
         lastModified: metaBlock.match(/lastModified:\s*["'](\d{4}-\d{2}-\d{2})["']/)?.[1] ?? null,
         readingMinutes: readingMinutesFor(words),
         draft: isDraft(content),
-        words,
         themes: parseThemes(metaBlock) ?? [],
         quote: matchQuoted(metaBlock, 'quote'),
         importDate: date === SUBSTACK_IMPORT_DATE,
