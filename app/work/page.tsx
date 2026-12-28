@@ -6,7 +6,7 @@ import { PostImage } from '@/app/components/PostImage';
 /*
  * PROTOTYPE (28 Dec 2026): the hire-me page, for Ben to review on a preview.
  * Hidden on purpose until he says go: noindex, not in the nav, the sitemap or
- * llms.txt. Copy in [square brackets] is his to fill in.
+ * llms.txt.
  */
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -20,6 +20,7 @@ export const metadata: Metadata = {
 };
 
 const EMAIL = 'ben@benstewart.ai';
+const LINKEDIN = 'https://www.linkedin.com/in/ben-stewart-90944595/';
 
 type Entry = { slug: string; title: string };
 type Problem = {
@@ -142,11 +143,11 @@ export default function WorkPage() {
           <p className="label">Available for work</p>
           <h1 className="display">Call me when&hellip;</h1>
           <p className="intro">
-            I&apos;m Ben. I&apos;ve been in engineering for 20 years, most recently as VP of Engineering at Skyscanner, running a 250-engineer org through the AI transition. I&apos;m looking for a permanent leadership role and I&apos;m open to fractional work too. If any of these six sound like your week, get in touch.
+            I&apos;m Ben. I&apos;ve been in engineering for 20 years, most recently as VP of Engineering at Skyscanner, running a 250-engineer org through the AI transition. I&apos;m looking for a permanent leadership role and I&apos;m open to fractional work too. If any of these six sound like your week, give me a shout.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <a href={`mailto:${EMAIL}?subject=Working%20together`} className="btn btn-ink">Email me</a>
-            <a href="#doors" className="text-link font-semibold">Permanent or fractional?</a>
+            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="btn btn-ink">Message me on LinkedIn</a>
+            <a href={`mailto:${EMAIL}?subject=Working%20together`} className="text-link font-semibold">or email me</a>
           </div>
         </header>
 
@@ -212,23 +213,14 @@ export default function WorkPage() {
           </ul>
         </section>
 
-        <section id="doors" aria-labelledby="doors-title" className="mt-20 scroll-mt-6">
-          <h2 id="doors-title" className="display section-title">Two ways to work together</h2>
-          <div className="mt-8 grid grid-cols-2 gap-8 cards:grid-cols-1">
-            <div className="border-l-[10px] border-ink bg-raise px-8 py-8 mob:px-6">
-              <h3 className="display text-[clamp(2rem,4vw,2.75rem)] leading-[0.95]">A permanent role</h3>
-              <p className="mt-4 text-[1.1875rem] leading-[1.55]">
-                [What you&apos;re after: VP or head of engineering, the size of org, the kind of company.] Remote from Glasgow, and happy to travel.
-              </p>
-              <a href={`mailto:${EMAIL}?subject=A%20role`} className="btn btn-ink mt-6">Email me about a role</a>
-            </div>
-            <div className="border-l-[10px] border-cone bg-pale px-8 py-8 mob:px-6">
-              <h3 className="display text-[clamp(2rem,4vw,2.75rem)] leading-[0.95]">Fractional</h3>
-              <p className="mt-4 text-[1.1875rem] leading-[1.55]">
-                [What a fractional engagement looks like: days a week, how long, and the kind of company it suits.]
-              </p>
-              <a href={`mailto:${EMAIL}?subject=Fractional%20work`} className="btn mt-6">Email me about fractional work</a>
-            </div>
+        <section aria-labelledby="contact-title" className="mt-20 border-l-[10px] border-cone bg-pale px-8 py-8 mob:px-6">
+          <h2 id="contact-title" className="display text-[clamp(2rem,4vw,3rem)] leading-[0.95]">Permanent or fractional</h2>
+          <p className="mt-4 max-w-[56ch] text-[1.1875rem] leading-[1.55]">
+            I&apos;m open to either. Tell me which of the six you&apos;re dealing with and what kind of help you&apos;re after, and we can work out the rest from there. I&apos;m in Glasgow, I work remotely and I&apos;m happy to travel.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="btn btn-ink">Message me on LinkedIn</a>
+            <a href={`mailto:${EMAIL}?subject=Working%20together`} className="text-link font-semibold">or email me</a>
           </div>
         </section>
 
