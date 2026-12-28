@@ -102,7 +102,8 @@ export default async function WorkPage() {
   const facts: [string, string][] = [
     ['20', 'years in engineering'],
     ['250', 'engineers in my last org'],
-    ['3', 'countries I’ve run teams in'],
+    // UK, US, Malaysia, China (Shenzhen) and Spain (Barcelona), per Ben 28 Dec 2026.
+    ['5', 'countries I’ve run teams in'],
     [String(count), 'entries filed here'],
   ];
 
