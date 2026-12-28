@@ -182,7 +182,7 @@ export default async function WorkPage() {
             <div className="border-l-[10px] border-ink bg-raise px-8 py-8 mob:px-6">
               <h3 className="display text-[clamp(2rem,4vw,2.75rem)] leading-[0.95]">A permanent role</h3>
               <p className="mt-4 text-[1.1875rem] leading-[1.55]">
-                [What you&apos;re after: VP or head of engineering, the size of org, the kind of company, based in Glasgow or remote.]
+                [What you&apos;re after: VP or head of engineering, the size of org, the kind of company.] Remote from Glasgow, and happy to travel.
               </p>
               <a href={`mailto:${EMAIL}?subject=A%20role`} className="btn btn-ink mt-6">Email me about a role</a>
             </div>
