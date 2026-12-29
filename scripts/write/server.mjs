@@ -128,7 +128,7 @@ export function createDesk({ repo = REPO, postsDir = join(repo, 'app', 'posts'),
 
   async function askClaude({ passage, instruction, content }) {
     const prompt = [
-      'You are helping Ben edit one passage of a post on his blog. The tone of voice guide in CLAUDE.md applies in full: UK English, direct, no sentences starting with And, But or Because, nothing that reads as machine-written.',
+      'You are helping Ben edit one passage of a post on his blog. Write in UK English, direct, no sentences starting with And, But or Because, nothing that reads as machine-written.',
       'Rewrite ONLY the passage, following the instruction. Keep his meaning, his facts and his voice; do not add claims, examples or flourishes that are not already there. Keep any MDX or markdown markup that is in the passage.',
       'Change as little as the instruction needs. If the passage already does what is asked, return it unchanged.',
       'Reply with the rewritten passage and nothing else: no preamble, no quotes around it, no explanation.',

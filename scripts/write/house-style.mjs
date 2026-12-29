@@ -1,6 +1,6 @@
 /**
- * The mechanical half of the tone guide in CLAUDE.md, as a checker: the
- * things a regex can spot (a sentence opening on "But", a US spelling, a
+ * Mechanical style checks for a post: the things a regex can spot
+ * (a sentence opening on "But", a US spelling, a
  * pull quote that isn't in the post). It can't judge the writing; every note
  * is a nudge to look, never a failure.
  *
