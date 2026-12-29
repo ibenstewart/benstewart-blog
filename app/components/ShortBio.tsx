@@ -25,7 +25,7 @@ export function ShortBio({ children }: { children?: React.ReactNode }) {
         <button type="button" onClick={copy} className="btn btn-ink">
           {copied ? 'Copied' : 'Copy short bio'}
         </button>
-        <a href="/images/ben-stewart.jpg" download className="btn">Download photo</a>
+        <a href="/images/ben-stewart-2.jpg" download className="btn">Download photo</a>
         {children}
       </div>
       <span className="sr-only" aria-live="polite">{copied ? 'Short bio copied to the clipboard' : ''}</span>

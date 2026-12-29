@@ -49,7 +49,7 @@ export default async function BioPage() {
             <p className="stand">I run engineering teams that are working out AI in real time, and I write about it here while it&apos;s still messy.</p>
           </div>
           <div className="bio-photo">
-            <img src="/images/ben-stewart.jpg" alt="Ben Stewart" width={280} height={350} fetchPriority="high" />
+            <img src="/images/ben-stewart-2.jpg" alt="Ben Stewart" width={960} height={1200} fetchPriority="high" />
             <span className="hat" aria-hidden="true"><Cone tilt={8} /></span>
           </div>
         </section>
