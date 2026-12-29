@@ -710,7 +710,7 @@
   /* ---------- Home ---------- */
   .home-head {
     border-bottom: 4px solid var(--ink);
-    padding-block: clamp(56px, 8vw, 110px) clamp(40px, 5vw, 64px);
+    padding-block: clamp(36px, 4vw, 56px) 0;
   }
   .home-head h1 {
     font-size: clamp(2.75rem, 14vw, 11.5rem);
@@ -738,6 +738,16 @@
     margin-top: 16px;
     font-size: 0.9375rem;
     font-weight: 600;
+  }
+  /* The drawing runs edge to edge and stands on the ink rule. On a phone it
+     keeps its height and crops to the statue, which is dead centre. */
+  .home-head .street {
+    display: block;
+    width: 100%;
+    height: max(250px, 25vw);
+    margin-top: 8px;
+    object-fit: cover;
+    object-position: 50% 100%;
   }
 
   .latest {
@@ -773,6 +783,22 @@
     padding-bottom: 8px;
     border-bottom: 4px solid var(--cone);
     scroll-margin-top: 24px;
+  }
+  /* On the home page the rule runs under the heading and its drawing. */
+  .chapter-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 4px solid var(--cone);
+  }
+  .chapter-grid .chapter-head h2 {
+    border-bottom: 0;
+  }
+  .chapter-head img {
+    flex: none;
+    width: auto;
+    height: 124px;
   }
   .entry-list a {
     display: block;

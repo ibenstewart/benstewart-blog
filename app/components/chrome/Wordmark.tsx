@@ -11,8 +11,7 @@ import { Cone } from '../cone/Cone';
  * screen readers always hear "Ben Stewart".
  */
 export function Wordmark() {
-  const path = usePathname();
-  const isHome = path === '/' || path.startsWith('/proto');
+  const isHome = usePathname() === '/';
   return (
     <Link href="/" className="wordmark" data-folded={isHome ? '' : undefined}>
       <Cone tilt={-10} />

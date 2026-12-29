@@ -70,8 +70,11 @@ Links in prose are ink with a 3px cone underline (`.text-link`). Buttons are
 ## 6. Pages
 
 - **Home**: the name with the cone as its A, the site line, Why the cone?,
-  the newest entry in a pale box, every entry by chapter (three columns),
-  then Notes once the X archive is imported.
+  a full-width Glasgow street standing on the ink rule, the newest entry in a
+  pale box, every entry by chapter (three columns, each heading with its own
+  small cone drawing), then Notes once the X archive is imported. The art is
+  in `public/images/home/`; a new chapter needs a `chapter-<id>.png` and a
+  line in `DRAWINGS` in `app/page.tsx`.
 - **Entry**: chapter link, title, standfirst, date and minutes, a 4px ink
   rule, the prose, related entries, newer and older, the author note.
 - **Entries** (`/posts`): every entry by year, the Substack imports grouped.
