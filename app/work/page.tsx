@@ -10,9 +10,9 @@ import { PostImage } from '@/app/components/PostImage';
  */
 export const metadata: Metadata = {
   ...pageMetadata({
-    title: 'Work with Ben Stewart: engineering leadership, permanent or fractional',
+    title: 'Ben Stewart: looking for a permanent engineering leadership role',
     description:
-      'Engineering leader with 20 years in, most recently running a 250-engineer org through the AI transition. Looking for a permanent role or fractional work.',
+      'Engineering leader with 20 years in, most recently running a 250-engineer org through the AI transition. Looking for a permanent leadership role.',
     path: '/work',
     absolute: true,
   }),
@@ -143,7 +143,7 @@ export default function WorkPage() {
           <p className="label">Available for work</p>
           <h1 className="display">Call me when&hellip;</h1>
           <p className="intro">
-            I&apos;m Ben. I&apos;ve been in engineering for 20 years, most recently as VP of Engineering at Skyscanner, running a 250-engineer org through the AI transition. I&apos;m looking for a permanent leadership role and I&apos;m open to fractional work too. If any of these six sound like your week, give me a shout.
+            I&apos;m Ben. I&apos;ve been in engineering for 20 years, most recently as VP of Engineering at Skyscanner, running a 250-engineer org through the AI transition. I&apos;m looking for a permanent leadership role. If any of these six sound like your week, give me a shout.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
             <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="btn btn-ink">Message me on LinkedIn</a>
@@ -214,9 +214,9 @@ export default function WorkPage() {
         </section>
 
         <section aria-labelledby="contact-title" className="mt-20 border-l-[10px] border-cone bg-pale px-8 py-8 mob:px-6">
-          <h2 id="contact-title" className="display text-[clamp(2rem,4vw,3rem)] leading-[0.95]">Permanent or fractional</h2>
+          <h2 id="contact-title" className="display text-[clamp(2rem,4vw,3rem)] leading-[0.95]">Looking for a permanent role</h2>
           <p className="mt-4 max-w-[56ch] text-[1.1875rem] leading-[1.55]">
-            I&apos;m open to either. Tell me which of the six you&apos;re dealing with and what kind of help you&apos;re after, and we can work out the rest from there. I&apos;m in Glasgow, I work remotely and I&apos;m happy to travel.
+            Tell me about the job and which of the six you&apos;re dealing with. I&apos;m in Glasgow, I work remotely and I&apos;m happy to travel. A permanent role comes first for me, though if you only need fractional help it&apos;s still worth a message.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
             <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="btn btn-ink">Message me on LinkedIn</a>
