@@ -47,7 +47,7 @@ const PROBLEMS: Problem[] = [
       { slug: 'sustainable', title: 'Sustainable pace just got faster' },
     ],
     image: {
-      src: '/images/posts/find-where-the-work-waits-3.png',
+      src: '/images/work/faster-ink.jpg',
       alt: 'A factory sends pull requests up a conveyor belt onto a huge heap, beside a tiny booth marked Review with one person in the doorway.',
     },
   },
@@ -61,8 +61,8 @@ const PROBLEMS: Problem[] = [
       { slug: 'ralph-isnt-the-point', title: "Ralph isn't the point. The PRD is." },
     ],
     image: {
-      src: '/images/work/trust.jpg',
-      alt: 'A grinning robot takes wire cutters to a cartoon bomb on an office desk while three colleagues on the sofa react: one thumbs up, one covering their eyes, one bracing.',
+      src: '/images/work/trust-ink.jpg',
+      alt: 'A grinning robot takes wire cutters to a cartoon bomb, a traffic cone beside it, while three colleagues behind the sofa react: one thumbs up, one covering their eyes, one reaching out to stop it.',
     },
   },
   {
@@ -72,8 +72,8 @@ const PROBLEMS: Problem[] = [
     start: 'Agree what only engineers should touch (infrastructure, databases and security), then build the guardrails for everything else.',
     reading: [{ slug: 'you-shall-not-pass', title: 'You shall not pass' }],
     image: {
-      src: '/images/posts/you-shall-not-pass-8.png',
-      alt: 'A builder fits guardrails to a wide arched gate as people carrying ideas walk through, while app icons and pop-ups tip into a skip labelled Feature bloat.',
+      src: '/images/work/gate-ink.jpg',
+      alt: 'An engineer fixes the hinge on a wide open gate as a crowd carrying light bulbs and model rockets walks through, past a traffic cone.',
     },
   },
   {
@@ -87,7 +87,7 @@ const PROBLEMS: Problem[] = [
       { slug: 'leadership-as-a-service', title: 'Leadership as a service' },
     ],
     image: {
-      src: '/images/work/managers.jpg',
+      src: '/images/work/managers-ink.jpg',
       alt: 'A nervous engineer in a hoodie wobbles on a unicycle on a high wire, juggling three hats, with a single traffic cone below instead of a safety net.',
     },
   },
@@ -101,8 +101,8 @@ const PROBLEMS: Problem[] = [
       { slug: 'managing-up-up-down-down-left-right', title: 'Managing up, up, down, down, left, right' },
     ],
     image: {
-      src: '/images/work/watermelon.jpg',
-      alt: 'A boardroom applauds a shiny green watermelon on the table while the one person who can see the cut side stares at the fire inside it.',
+      src: '/images/work/watermelon-ink.jpg',
+      alt: 'A boardroom applauds a huge watermelon while the two people who can see the cut side stare at the fire inside it. A traffic cone stands on the table.',
     },
   },
   {
@@ -115,7 +115,7 @@ const PROBLEMS: Problem[] = [
       { slug: 'you-cant-hum-while-holding-your-nose', title: "You can't hum while holding your nose" },
     ],
     image: {
-      src: '/images/work/incidents.jpg',
+      src: '/images/work/incidents-ink.jpg',
       alt: 'A cheerful worker wheels a server rack towards a cliff edge, past a knocked-over traffic cone, with a heap of smashed racks smoking below.',
     },
   },
@@ -139,7 +139,8 @@ export default function WorkPage() {
   return (
     <div className="col-full">
       <div className="wrap">
-        <header className="page-head">
+        <header className="page-head grid grid-cols-[minmax(0,7fr)_minmax(0,6fr)] items-center gap-x-10 gap-y-10 cards:grid-cols-1">
+          <div>
           <p className="label">Available for work</p>
           <h1 className="display">Call me when&hellip;</h1>
           <p className="intro">
@@ -149,14 +150,14 @@ export default function WorkPage() {
             <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="btn btn-ink">Message me on LinkedIn</a>
             <a href={`mailto:${EMAIL}?subject=Working%20together`} className="text-link font-semibold">or email me</a>
           </div>
+          </div>
+          <PostImage
+            src="/images/work/hero-ink.jpg"
+            alt="A statue of a general on horseback in a rainy Glasgow square, traffic cone on his head, answering an old telephone while a pigeon looks on."
+            maxWidth={680}
+            className="w-full"
+          />
         </header>
-
-        <PostImage
-          src="/images/work/hero.jpg"
-          alt="A bronze general on horseback in a rainy Glasgow square, traffic cone on his head, leaning down to answer a red telephone."
-          maxWidth={1160}
-          className="mt-12 w-full"
-        />
 
         <dl className="mt-12 grid grid-cols-3 border-t-4 border-ink">
           {facts.map(([n, what]) => (
