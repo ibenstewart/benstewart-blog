@@ -11,6 +11,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "og-cards": "node --experimental-strip-types --no-warnings scripts/og-cards.mts",
+    "finish-image": "node scripts/finish-image.mjs",
     "test:e2e": "playwright test",
     "import-x": "node scripts/import-x-archive.mjs",
     "prepare": "git config core.hooksPath .githooks 2>/dev/null || true"

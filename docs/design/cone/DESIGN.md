@@ -99,3 +99,58 @@ The site card is the name with the cone A. `npm run og-cards` renders them.
 
 Colour changes on hover; arrows nudge 4px. Nothing else moves, and reduced
 motion keeps only the colour.
+
+## 10. Drawn images: ink and cone
+
+Ben picked this style on 29 December 2026. It covers every illustration and
+diagram that goes out under his name: entries, `/work`, LinkedIn banners and
+posts, framework cards and slides. This section is the only copy of the rules.
+
+**Every image has:**
+
+1. **An orange traffic cone**, drawn into the scene. No exceptions.
+2. **The `benstewart.ai` watermark**: lower case, Libre Franklin 600, `grey`,
+   no box behind it. Type is 1.4% of the image width (at least 14px), inset
+   2% of the width. Bottom right, or the next clear white corner if the
+   drawing is in the way. Added after the drawing is made, never drawn by the
+   image model. A design that already sets `benstewart.ai` as part of its
+   layout (a share card, a framework card) doesn't get a second one.
+
+**The drawing:**
+
+- Loose hand-inked lines in `ink` on pure white `paper`, like a magazine
+  cartoon, with plenty of white space.
+- `cone` is the only strong fill. Lettering drawn in the scene is `cone-deep`.
+  At most one `pale` wash behind it. No other colours.
+- The scene is a visual joke about the idea, not a decoration beside it.
+- People are a mixed group. No real people's faces, no logos, no characters or
+  artwork that belong to someone else.
+- Very few words in the picture, and check the spelling of each one.
+- Glasgow when it fits: the Wellington statue, tenements, sandstone.
+
+**Making one:**
+
+1. Generate with Nano Banana Pro (`gemini-3-pro-image`). Send
+   `public/images/posts/meeting-rooms-are-now-free-2.jpg` as the style
+   reference: it has a cone and no lettering. The model copies any words it
+   sees in a reference, so tell it to leave the watermark out.
+2. Start from this prompt: *[The scene, with an orange and white traffic cone
+   in it.] Loose hand-inked line drawing in charcoal #1E2226 on plain white
+   #FFFFFF, lots of white space, matching the style of the reference image but
+   not its scene. Flat traffic-cone orange #FF5A1F is the only strong fill. Any
+   lettering is #C93D0A. At most one pale #FFF1EA wash behind the scene. No
+   other colours, no gradients. Leave the bottom-right corner empty. No
+   watermark, no signature, no web address, no other words.*
+3. `npm run finish-image -- raw.png public/images/posts/<slug>-1.jpg` cleans
+   the paper to pure white and adds the watermark. Look at the result. For a
+   LinkedIn banner add `--corner top-left`: the profile photo covers the bottom
+   left.
+
+The API key is never in this repo. Ask Ben for access.
+
+**Coded figures** (such as `docs/figures/what-level-does-this-task-deserve-1.html`)
+follow the same rules with the site's own fonts: a cone, the colours above, the
+watermark.
+
+**Exempt:** screenshots, Ben's own hand-drawn sketches, photos of Ben, and
+images that are deliberately someone else's work, such as a quoted post.
