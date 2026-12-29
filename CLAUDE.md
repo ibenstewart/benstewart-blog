@@ -192,6 +192,14 @@ End every commit message with a link to the thread or session that asked for it,
 ## Images
 Store post images in `public/images/posts/` with naming convention: `[slug]-[n].jpg`. Share cards are `[slug]-og.png`, made by `npm run og-cards`.
 
+**House style for drawn images (Ben, 29 Dec 2026): ink and cone.** Every illustration or diagram made for an entry follows these rules:
+- Loose ink line drawing in `ink` (#1E2226) on pure white (#FFFFFF), `cone` (#FF5A1F) as the only fill, any lettering in `cone-deep` (#C93D0A), at most one `pale` (#FFF1EA) wash. No other colours.
+- **Every image has an orange traffic cone in it.** No exceptions.
+- **Every image carries the watermark** `benstewart.ai`: Libre Franklin 600, `grey` (#63676C), bottom-right, font size 1.4% of the image width (at least 14px), inset 2% of the width, no box behind it. Add it after generation (HTML overlay in Playwright, or Pillow with the real font), never ask the image model to draw it.
+- Made with Nano Banana Pro (`gemini-3-pro-image`) from a style reference in the project's `brand-plan/` folder. Snap near-white pixels to #FFFFFF afterwards; the model draws off-white paper. People are a mixed group.
+- Coded figures (like `docs/figures/what-level-does-this-task-deserve-1.html`) follow the same rules: site fonts and colours, a cone, the watermark.
+- Screenshots, Ben's own hand-drawn sketches and images that are deliberately other people's work (a quoted tweet, a joke about AI images) are exempt.
+
 ## Conversion Script
 `scripts/convert-substack.mjs` - Converts Substack HTML exports to MDX (used for initial import)
 
