@@ -122,7 +122,7 @@ Available components in `mdx-components.tsx`:
 
 ## Key Files
 - `app/layout.tsx` - Main layout, font, metadata, viewport (safe area support for iPhone)
-- `app/page.tsx` - Homepage: the name with the cone as its A, the newest entry, every entry by chapter, and Notes once there are any. No client script
+- `app/page.tsx` - Homepage: the name with the cone as its A, the Glasgow street, the newest entry, every entry by chapter with a drawing each (art in `public/images/home/`), and Notes once there are any. No client script
 - `app/bio/page.tsx` - About: photo, facts, Hello, Why the cone (`/bio#cone`, linked from the homepage), the route so far, short bio
 - `app/posts/page.tsx` - All entries by date (generated from the filesystem)
 - `lib/posts.ts` - Shared post index (powers the listing, RSS feed, PostHeader, and PostNav)

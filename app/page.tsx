@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { getAllPosts } from '@/lib/posts';
 import { chapters } from '@/lib/manual';
@@ -6,9 +7,19 @@ import { SITE_DESCRIPTION } from '@/lib/site';
 import { ConeA } from './components/cone/Cone';
 import { NoteText } from './notes/NoteText';
 
+/** Each chapter's drawing in public/images/home/, with its size in pixels. */
+const DRAWINGS: Record<string, [width: number, height: number]> = {
+  people: [548, 600],
+  words: [600, 560],
+  breaks: [510, 600],
+  ai: [444, 600],
+  self: [560, 600],
+};
+
 /**
  * The home page: the name with the cone as its A, the line about what the
- * site is, the newest entry, then every entry by chapter. Notes from X show
+ * site is, a Glasgow street with the coned Duke of Wellington, the newest
+ * entry, then every entry by chapter, each with its drawing. Notes from X show
  * underneath once the archive has been imported. No client script.
  */
 export default async function HomePage() {
@@ -30,6 +41,15 @@ export default async function HomePage() {
             <Link href="/bio#cone" className="text-link">Why the cone?</Link>
           </p>
         </div>
+        <Image
+          className="street"
+          src="/images/home/street.jpg"
+          alt="A rainy Glasgow street. The Duke of Wellington statue sits outside the Gallery of Modern Art with a traffic cone on its head."
+          width={3088}
+          height={810}
+          sizes="(max-width: 960px) 960px, 100vw"
+          priority
+        />
       </section>
 
       <div className="wrap">
@@ -45,7 +65,18 @@ export default async function HomePage() {
           {chapters(posts).map(({ theme, entries }) =>
             entries.length === 0 ? null : (
               <section key={theme.id} id={theme.id} className="scroll-mt-6" aria-labelledby={`ch-${theme.id}`}>
-                <h2 id={`ch-${theme.id}`} className="display">{theme.name}</h2>
+                <div className="chapter-head">
+                  <h2 id={`ch-${theme.id}`} className="display">{theme.name}</h2>
+                  {DRAWINGS[theme.id] && (
+                    <Image
+                      src={`/images/home/chapter-${theme.id}.png`}
+                      alt=""
+                      width={DRAWINGS[theme.id][0]}
+                      height={DRAWINGS[theme.id][1]}
+                      sizes="140px"
+                    />
+                  )}
+                </div>
                 <ol role="list" className="entry-list">
                   {[...entries].reverse().map(({ post }) => (
                     <li key={post.slug}>
