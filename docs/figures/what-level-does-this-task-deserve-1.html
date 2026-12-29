@@ -1,0 +1,79 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@700&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1E2226;--body:#3A3F44;--grey:#63676C;--rule:#D9DADB;--cone:#FF5A1F;--deep:#C93D0A;--pale:#FFF1EA}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1300px;height:800px;background:#fff;color:var(--ink);font-family:'Libre Franklin',sans-serif}
+.d{font-family:Antonio,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+.lab{font-family:Antonio,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:13px;color:var(--grey)}
+.wrap{position:relative;width:1300px;height:800px;padding:46px 54px}
+.main{position:absolute;left:54px;top:40px;width:400px;height:720px;display:flex;flex-direction:column;border:3px solid var(--ink);padding:26px 28px;background:#fff}
+.top{display:flex;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.who{margin-top:16px}
+.lv{display:flex;align-items:center;gap:14px;margin-top:4px}
+.lv .d{font-size:72px;line-height:.9}
+.lv .n{width:72px;height:72px;background:var(--cone);display:grid;place-items:center;font-size:56px;border:3px solid var(--ink)}
+.name{font-size:34px;line-height:1;margin-top:6px}
+.range{font-size:14px;color:var(--grey);margin-top:8px}
+.track{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-top:12px}
+.track div{height:30px;border:2px solid var(--ink);display:grid;place-items:center;font:700 14px Antonio}
+.track .u{background:var(--pale)}.track .me{background:var(--cone)}
+.track .off{background:repeating-linear-gradient(135deg,#fff 0 4px,var(--rule) 4px 7px);color:var(--grey);border-color:var(--grey)}
+.tk{display:flex;justify-content:space-between;font-size:12px;color:var(--grey);margin-top:5px}
+.big{margin-top:14px;background:var(--ink);color:#fff;padding:14px 16px}
+.big .d{font-size:22px;line-height:1.05;color:#fff}.big p{font-size:13.5px;margin-top:6px;line-height:1.4;color:#E4E5E6}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.cols .lab{color:var(--deep);margin-bottom:6px}
+.cols li{list-style:none;font-size:12.5px;line-height:1.32;margin-bottom:5px;padding-left:12px;position:relative;color:var(--body)}
+.cols li:before{content:"";position:absolute;left:0;top:6px;width:6px;height:6px;background:var(--cone)}
+.habit{margin-top:8px;border-top:4px solid var(--cone);padding-top:8px}
+.habit .lab{color:var(--deep)}.habit p{font-size:13.5px;line-height:1.4;margin-top:4px;color:var(--body)}
+.foot{margin-top:auto;padding-top:10px;font-size:11px;line-height:1.45;color:var(--grey)}
+.right{position:absolute;left:510px;top:46px;right:54px}
+.h{font-size:40px;line-height:1}
+.intro{font-size:17px;line-height:1.45;color:var(--body);margin-top:10px;max-width:660px}
+.hand{position:relative;height:410px;margin-top:28px}
+.c{position:absolute;top:0;width:142px;height:360px;border:3px solid var(--ink);background:#fff;padding:14px 13px;display:flex;flex-direction:column}
+.c .n{width:44px;height:44px;border:2px solid var(--ink);display:grid;place-items:center;font:700 28px Antonio;background:var(--pale)}
+.c.me .n{background:var(--cone)}
+.c .lab{margin-top:12px;font-size:11.5px}
+.c .t{font-size:21px;line-height:1.02;margin-top:3px}
+.c .q{font-size:13px;line-height:1.38;margin-top:10px;color:var(--body);font-style:italic}
+.c .s{margin-top:auto;border-top:2px solid var(--ink);padding-top:8px;font-size:11.5px;line-height:1.4;color:var(--grey)}
+.c .s b{color:var(--ink);font-weight:600}
+.c.off{border-color:var(--grey);background:repeating-linear-gradient(135deg,#fff 0 6px,#F1F1F2 6px 10px)}
+.c.off .n{border-color:var(--grey);color:var(--grey);background:#fff}
+.c.off .t,.c.off .q{color:var(--grey)}
+.end{position:absolute;left:510px;right:54px;bottom:46px;border-top:4px solid var(--ink);padding-top:14px}
+.end .d{font-size:30px}.end p{font-size:16px;color:var(--body);margin-top:6px}
+.stripe{position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(90deg,var(--cone) 0 40px,#fff 40px 60px)}
+</style></head><body><div class="wrap">
+<div class="main">
+ <div class="top"><span class="lab">AI field notes</span><span class="lab">Eight levels of AI adoption</span></div>
+ <div class="lab who" style="color:var(--ink)">Ben Stewart</div>
+ <div class="lv"><span class="d">Level</span><span class="n d">5</span></div>
+ <div class="d name">Workflows</div>
+ <div class="range">Range 3 to 7 · Level 6: none, by choice</div>
+ <div class="track"><div>1</div><div>2</div><div class="u">3</div><div class="u">4</div><div class="me">5</div><div class="off">6</div><div class="u">7</div><div>8</div></div>
+ <div class="tk"><span>Used this month</span><span>Hatched: switched off</span></div>
+ <div class="big"><div class="d">I build the checks. I'm still the clipboard.</div><p>Workflows make the agent reliable. Context still arrives by paste, one session at a time.</p></div>
+ <div class="cols">
+  <div><div class="lab">Superpowers</div><ul><li>Checks every claim before leaders see it</li><li>Turns each failure into a standing rule</li><li>Picks the model mix and watches the cost</li></ul></div>
+  <div><div class="lab">Working style</div><ul><li>Steers turn by turn when the answer is unclear</li><li>Lets go in bursts once the direction is trusted</li><li>Runs the orchestration himself, per task</li></ul></div>
+ </div>
+ <div class="habit"><div class="lab">Next good habit</div><p>Stop being the clipboard. One read-only refresh that runs without me, and a diff I review before using it.</p></div>
+ <div class="foot">Assessed from 24 session transcripts, not self-report. Confidence: medium-high. Framework: Every's Eight Levels. Inspired by Jaatster's AI Field Notes card. 30 Sep 2026</div>
+</div>
+<div class="right">
+ <div class="d h">Or, honestly: a hand</div>
+ <p class="intro">The level on the card is an average. Each task has its own level, set by what it costs if the output is wrong and by whether I can check the output. One month, five tasks.</p>
+ <div class="hand">
+  <div class="c" style="left:0;transform:rotate(-4deg);top:14px"><div class="n">3</div><div class="lab">Agent</div><div class="d t">Thinking it through</div><div class="q">“Tell me what you'd do. Don't do it.”</div><div class="s"><b>Stakes:</b> high<br><b>Can I check it?</b> Only by thinking</div></div>
+  <div class="c" style="left:148px;transform:rotate(-1.5deg);top:4px"><div class="n">4</div><div class="lab">Autopilot</div><div class="d t">Finishing the pattern</div><div class="q">“Do everything that's left.”</div><div class="s"><b>Stakes:</b> medium<br><b>Can I check it?</b> Yes, at a glance</div></div>
+  <div class="c me" style="left:296px;top:0"><div class="n">5</div><div class="lab" style="color:var(--deep)">Workflows</div><div class="d t">Anything leaders read</div><div class="q">“I need every single number and claim checked.”</div><div class="s"><b>Stakes:</b> high<br><b>Can I check it?</b> Yes, with a registry</div></div>
+  <div class="c" style="left:444px;transform:rotate(1.5deg);top:4px"><div class="n">7</div><div class="lab">Multi-agent</div><div class="d t">Mechanical fan-out</div><div class="q">“One model manages, a cheaper one does the linking. Be smart about tokens.”</div><div class="s"><b>Stakes:</b> low per piece<br><b>Can I check it?</b> By sampling · 37 subagents</div></div>
+  <div class="c off" style="left:592px;transform:rotate(4deg);top:14px"><div class="n">6</div><div class="lab">Assistant</div><div class="d t">Switched off</div><div class="q">“A weekly research sweep, retired. Nothing it found was worth reading unprompted.”</div><div class="s"><b>Stakes:</b> my attention<br><b>Can I check it?</b> Not worth it</div></div>
+ </div>
+</div>
+<div class="end"><div class="d">Levels describe tasks, not people.</div><p>Stop asking “what level are you?” Ask “what level does this task deserve, and can I review what comes back?”</p></div>
+</div><div class="stripe"></div></body></html>
